@@ -1,0 +1,24 @@
+{
+  "timeZone": "{{TIMEZONE}}",
+  "trackFrom": "{{TRACK_FROM}}",
+  "idleGapMinutes": 20,
+  "hoursMultiplier": {{HOURS_MULTIPLIER}},
+  "subagentMultiplier": 1.2,
+  "multiplierHistory": [
+    { "from": "{{TRACK_FROM}}", "hoursMultiplier": {{HOURS_MULTIPLIER}}, "subagentMultiplier": 1.2 }
+  ],
+  "monthlyHours": {{MONTHLY_HOURS}},
+  "dailyHours": null,
+  "workdays": [0, 1, 2, 3, 4, 5, 6],
+  "sentinel": "TIME-TRACKER-AUTOMATION",
+  "categories": [
+    "Design",
+    "Development",
+    "Research",
+    "Content",
+    "QA/Testing",
+    "Meetings",
+    "Project management",
+    "Other"
+  ]
+}

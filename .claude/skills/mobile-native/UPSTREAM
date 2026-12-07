@@ -1,0 +1,7 @@
+# Where this skill comes from: the files here are a copy of that folder at the commit below.
+# `aistack upstream` checks it for changes and replaces the copy only when you accept them.
+url: https://github.com/emilkowalski/skills/tree/main/skills/mobile-native
+# One of Emil Kowalski's skills: aistack shows them as one row (skills/_groups/emil.md).
+group: emil
+commit: 0f2e23b32bb1265e84cff8d3e75785fec953fb1b
+date: 2026-11-13T17:46:26Z

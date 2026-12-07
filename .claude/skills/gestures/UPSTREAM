@@ -1,0 +1,9 @@
+# Where this skill comes from: the files here are a copy of that folder at the commit below.
+# `aistack upstream` checks it for changes and replaces the copy only when you accept them.
+url: https://github.com/emilkowalski/skills/tree/main/skills/gestures
+# One of Emil Kowalski's skills: aistack shows them as one row (skills/_groups/emil.md).
+group: emil
+# Its files link to these skills' files by relative path, so adding it adds them.
+needs: pick-ui-library
+commit: f2a50de0df80919bea4a498af1c7d2b38bce5ebf
+date: 2026-12-02T15:34:16Z

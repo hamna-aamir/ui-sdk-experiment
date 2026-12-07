@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "nova": "2.2.0",
+  "generatedAt": "2026-12-07T09:44:43.155Z",
+  "project": {
+    "name": "sdk-experiment",
+    "noRequester": "Sdk-experiment",
+    "owner": "Hamna Amir",
+    "team": [
+      "Hamna Amir"
+    ],
+    "client": ""
+  },
+  "columns": [
+    {
+      "id": "backlog",
+      "title": "Backlog"
+    },
+    {
+      "id": "in-progress",
+      "title": "In progress"
+    },
+    {
+      "id": "in-review",
+      "title": "In review"
+    },
+    {
+      "id": "client",
+      "title": "Client approval"
+    },
+    {
+      "id": "done",
+      "title": "Done"
+    }
+  ],
+  "prdStages": [
+    {
+      "id": "draft",
+      "title": "Draft"
+    },
+    {
+      "id": "team",
+      "title": "Team review"
+    },
+    {
+      "id": "client",
+      "title": "Client"
+    },
+    {
+      "id": "approved",
+      "title": "Approved"
+    }
+  ],
+  "people": [
+    "Hamna Amir"
+  ],
+  "cards": [],
+  "prds": []
+}

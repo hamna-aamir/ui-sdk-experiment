@@ -1,0 +1,5 @@
+# Where this skill comes from: the files here are a copy of that folder at the commit below.
+# `aistack upstream` checks it for changes and replaces the copy only when you accept them.
+url: https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk
+commit: 0bb3e628d3175bd6a6b41bdadb85ea48f01486dc
+date: 2026-12-03T13:41:33Z
