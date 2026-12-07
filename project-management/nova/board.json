@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:06:50.112Z",
+  "generatedAt": "2026-12-07T10:09:58.110Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -255,6 +255,100 @@
         }
       ],
       "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-004",
+      "title": "CRM: row lines and table border broken at the Actions column",
+      "type": "bug",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "done: table row lines and border line up",
+      "summary": "Hamna's words: \"fix a little bit of issues\", with a screenshot of the table's Status and Actions columns on desktop: each row's bottom line under Actions sits about 2px lower than under Status, and the table's bottom border stops where the Actions column starts. Likely cause: `td.row-actions { display:flex; }` (crm.html line 31) takes the cell out of table layout.",
+      "brief": "Hamna's words: \"fix a little bit of issues\", with a screenshot of the table's Status and Actions columns on desktop: each row's bottom line under Actions sits about 2px lower than under Status, and the table's bottom border stops where the Actions column starts. Likely cause: `td.row-actions { display:flex; }` (crm.html line 31) takes the cell out of table layout.",
+      "acceptance": [
+        {
+          "text": "On desktop every row's bottom line is one straight line across all columns, Actions included",
+          "done": false
+        },
+        {
+          "text": "The table's outer border is unbroken all the way round",
+          "done": false
+        },
+        {
+          "text": "Edit and Delete stay side by side with the same gap, aligned with the row's text",
+          "done": false
+        },
+        {
+          "text": "The phone layout (cards under 640px) looks and works as before",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-004.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-005",
+      "title": "CRM: audit crm.html for issues",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "BUILD QA",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "full review of crm.html in progress",
+      "summary": "Hamna's words: \"fix a little bit of issues\" then \"run check i have no issues\" (she has no list; 2026-12-07 she confirmed: the reviewer finds them). A full review of crm.html after T-004 lands: layout and visual polish at 1440 and 390, every state (default, empty, no results, form errors, edit, delete confirm, pagination ends, dropdown open), keyboard and screen-reader basics, against R-001 and T-002/T-003's acceptance. Findings become fix cards.",
+      "brief": "Hamna's words: \"fix a little bit of issues\" then \"run check i have no issues\" (she has no list; 2026-12-07 she confirmed: the reviewer finds them). A full review of crm.html after T-004 lands: layout and visual polish at 1440 and 390, every state (default, empty, no results, form errors, edit, delete confirm, pagination ends, dropdown open), keyboard and screen-reader basics, against R-001 and T-002/T-003's acceptance. Findings become fix cards.",
+      "acceptance": [
+        {
+          "text": "A severity-ranked list of findings with evidence, under ## Build QA",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-005.md",
+      "shots": [],
+      "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [
