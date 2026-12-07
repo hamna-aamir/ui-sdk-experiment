@@ -1,0 +1,37 @@
+sdkcrm.html · agent bridge, used in Orca's browser · 2026-12-07T11:04:15Z · http://127.0.0.1:8741/sdkcrm.html (fresh port), 1440
+Bridge: createAgent + registerTools from @ui-sdk/web@0.1.0-beta.24/agent via esm.sh, created once at the end of the page's module script; window.agent for a console or test.
+Each line: what was done → what the read after it showed (orca eval).
+
+## agent.snapshot() at load (ref | kind | label | value | actions), 29 entries
+c8 | button | Add client | press
+c16 | input | Search clients | setValue/clear
+c1 | select | Filter by Status | All | open=false | setOpen/setValue/clear/setQuery
+c9 | button | Name | press
+c10 | button | Company | press
+c11 | button | Email | press
+c12 | button | Phone | press
+c13 | button | Status | press
+c24 | button | Edit Ayesha Khan | press
+c25 | button | Delete Ayesha Khan | press
+  … Edit/Delete for each of the 10 rows on the page, each with its row text …
+c15 | pagination | Pagination | setPage/next/previous/first/last
+labels all unique; the form dialog's controls join the snapshot once Add client or Edit opens it:
+  dialog "Add client" (setOpen/press), input "Name *", "Company", "Email *", "Phone", select "Status", button "Save"; page behind listed as disabled
+
+## agent.act
+search: [Search clients setValue "Nordvik"] → ok, rows: Jonas Berg, "Showing 1–1 of 1"
+filter: [Search clients clear, Status setValue "Inactive"] → ok, every row Inactive, "Showing 1–8 of 8", trigger shows Inactive
+add: [Add client press, Name "Agent Person", Company "Bridge Co", Email "agent@bridge.co", dialog > Status "Active", Save press] → ok, first row "Agent Person|Bridge Co|agent@bridge.co||Active", 42 saved under sdkcrm.clients, crm.clients null, dialog closed, focus "Edit Agent Person", in view
+  (plain "Status" in the open dialog is refused as ambiguous: the filter and the Status sort button behind the modal still count; "dialog > Status" is the bridge's place syntax for it)
+edit: [Edit Jonas Berg press, Company "Nordvik AS", dialog > Status "Active", Save press] → ok, row "Jonas Berg|Nordvik AS|jonas@nordvik.example|+47 555 50 118|Active", focus "Edit Jonas Berg", in view
+pager: [Pagination setPage 3], [Pagination last] → ok, "Showing 41–41 of 41", page 5 current, Next aria-disabled, opacity 0.45
+empty list: [Add client press, Name "First One", Email "first@one.co", Save press] → ok (the empty state's own Add client is data-agent-hidden, so the name is not ambiguous), 1 row, pager flex, focus "Edit First One"
+
+## Delete needs a person
+confirm button carries data-agent-confirm="Deletes <name> from the client list for good", set from app state when the confirmation opens
+[Delete Agent Person press, Delete client? press "Delete"] → after ~2 s the page's own "Allow the assistant?" alert dialog opens: "Deletes Agent Person from the client list for good. Let the assistant do this?", focus on Not now; agent.snapshot() does not list it (data-agent-hidden)
+person clicks Not now (real click) → act ok:false, "The person said no to \"Deletes Agent Person from the client list for good\"", client kept, delete confirmation still open, focus on its Cancel
+again, person clicks Allow → act ok:true, Agent Person gone from sdkcrm.clients, "Showing 1–10 of 41", all dialogs closed, focus "Edit Ayesha Khan", in view
+
+## WebMCP
+registerTools(agent, { allow: () => true }) runs on load; Orca's browser has no document.modelContext, so it registers nothing and throws nothing (console errors: 0). The bridge's own allow already asks the person, so the WebMCP allow does not ask twice.

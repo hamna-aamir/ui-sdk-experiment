@@ -1,4 +1,4 @@
-sdkcrm.html · every flow, used in Orca's browser · 2026-12-07 · http://localhost:8737/sdkcrm.html (fresh port) and file://
+sdkcrm.html · every flow, used in Orca's browser · 2026-12-07 (pager, search, empty and file lines re-run 11:00Z after the bridge round) · http://localhost:8737/sdkcrm.html (fresh port) and file://
 Each line: what was done → what the read after it showed (orca eval).
 
 ## ui-sdk parts (no hand-written roles)
@@ -6,6 +6,7 @@ upgrade → ui-select, ui-dialog, ui-alert-dialog, ui-field, ui-input, ui-button
 filter trigger → data-slot=select-trigger, role=combobox (ui-select); its list role=listbox, popover=manual (ui-select-content)
 form dialog → role=dialog, aria-labelledby=form-title (ui-dialog-content); delete confirm → role=alertdialog (ui-alert-dialog-content)
 grep 'role=' sdkcrm.html → only role="status" on the live region
+row Edit/Delete, the sort headers and the pager are ui-sdk parts now (ui-button, ui-pagination), so the agent bridge sees them
 
 ## Desktop 1440
 filter: click, ArrowDown → list under trigger (x 1124 = trigger x, width 130), Lead highlighted: bg rgb(43,89,195) white text; All selected: weight 600 accent
@@ -21,8 +22,10 @@ edit: company "Edited Co", Save → row shows Edited Co; focus "Edit Test Person
 delete: Delete → alertdialog "Test Person will be removed. This can't be undone.", focus on Cancel; Escape → 10 rows kept, focus "Delete Test Person", visible
 delete: Delete → Delete → 41 total, first row Ayesha Khan, focus "Edit Ayesha Khan", visible
 sort: Company twice → aria-sort descending, Volga Data, Vistula Robotics, Verde Studio
-pager: Next → "Showing 11–20 of 41", page 2 current, focus stays on Next, visible
-pager: page 5 → "Showing 41–41 of 41", Next disabled, focus "Page 5", visible
+pager (ui-pagination, keyboard): focus Next, Enter, Enter → "Showing 21–30 of 41", page 3 current, focus stays on Next, visible
+pager: Shift+Tab twice, Enter → "Showing 31–40 of 41", page 4 current, focus on "4", visible
+pager: last page → "Showing 41–41 of 41", Next aria-disabled, opacity 0.45
+search typed by a person ("harbor") → Mei Chen only, "Showing 1–1 of 1" (ui-input valuechange)
 no results: search "Zebra Holdings" → computed display: table none, pager none, empty block "No clients found"; live region says it
 refresh → list kept, 41, Ayesha Khan first
 empty: sdkcrm.clients = [] and reload → table none, pager none, "No clients yet." + Add client
@@ -36,4 +39,4 @@ edit Jonas: dialog at 16,177 358x491; Status menu presents as popover at 40,595 
 refresh → "Jonas Berg|Nordvik AS|jonas@nordvik.example|+47 555 50 118|Active"
 
 ## From the file
-file:///…/sdkcrm.html → elements upgraded, 10 rows, Add client opens the dialog
+file:///…/sdkcrm.html → ui-button, ui-select, ui-dialog, ui-alert-dialog, ui-pagination, ui-field, ui-input defined, 10 rows, agent snapshot 29 entries, Add client opens the dialog with focus in Name, console errors 0

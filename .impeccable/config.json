@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "sdkcrm.html"
+        ],
+        "createdAt": "2026-12-07T11:03:05.095Z",
+        "reason": "Only hit is the Status popup listbox inside the form dialog, same as the approved T-007 mock: a popup, not a card"
+      }
+    ]
+  }
+}

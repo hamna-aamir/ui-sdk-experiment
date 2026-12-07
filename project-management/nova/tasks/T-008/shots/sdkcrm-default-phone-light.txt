@@ -1,58 +1,48 @@
-sdkcrm.html · default · phone · light · 2026-12-07T10:46:07Z · http://localhost:8737/sdkcrm.html, empty sdkcrm.clients
+sdkcrm.html · default · phone · light · 2026-12-07T11:03:55Z · 390x844 mobile, touch · http://127.0.0.1:8741/sdkcrm.html, empty sdkcrm.clients
 
-## Structure (orca snapshot, main + toolbar, first rows)
-page: 570119a0-f187-48ee-b2f2-e1dd62ca3bc9
-Clients · CRM (ui-sdk) — http://localhost:8737/sdkcrm.html
-- heading "Clients" [level=1, ref=e1791]
-- button "Add client" [ref=e1794]
-- searchbox "Search clients" [ref=e1792]
-- combobox "Status" [expanded=false, ref=e1793]: All
-- columnheader "Name" [ref=e1802]
-  - button "Name" [ref=e1868]
-- columnheader "Company" [ref=e1803]
-  - button "Company" [ref=e1869]
-- columnheader "Email" [ref=e1804]
-  - button "Email" [ref=e1870]
-- columnheader "Phone" [ref=e1805]
-  - button "Phone" [ref=e1871]
-- columnheader "Status" [ref=e1806]
-  - button "Status" [ref=e1872]
-- cell "Name Ayesha Khan" [ref=e1808]
-- cell "Company Northwind Traders" [ref=e1809]
-- cell "Email ayesha@northwind.com" [ref=e1810]
-- cell "Phone +1 415 555 0101" [ref=e1811]
-- cell "Status Active" [ref=e1812]
-- cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e1813]
-  - button "Edit Ayesha Khan" [ref=e1873]
-  - button "Delete Ayesha Khan" [ref=e1874]
-- cell "Name Jonas Berg" [ref=e1814]
-- cell "Email jonas@nordvik.example" [ref=e1816]
-- cell "Phone +47 555 50 118" [ref=e1817]
-- cell "Status Lead" [ref=e1818]
-- cell "Edit Jonas Berg Delete Jonas Berg" [ref=e1819]
-  - button "Edit Jonas Berg" [ref=e1875]
-  - button "Delete Jonas Berg" [ref=e1876]
-- cell "Name Daniel Ortiz" [ref=e1820]
-- cell "Company Bluepeak Labs" [ref=e1821]
-- cell "Email daniel.ortiz@bluepeak.io" [ref=e1822]
-- cell "Status Lead" [ref=e1824]
-- cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e1825]
-  - button "Edit Daniel Ortiz" [ref=e1877]
-  - button "Delete Daniel Ortiz" [ref=e1878]
-- cell "Name Mei Chen" [ref=e1826]
-- cell "Company Harbor & Co." [ref=e1827]
+## Structure (orca snapshot --interactive, first card, pager)
+page: 9525871a-3766-4f32-a3cf-bdc0111642d9
+Clients · CRM (ui-sdk) — http://127.0.0.1:8741/sdkcrm.html
+- heading "Clients" [level=1, ref=e1429]
+- button "Add client" [ref=e1433]
+- searchbox "Search clients" [ref=e1430]
+- combobox "Filter by Status" [expanded=false, ref=e1431]: All
+- columnheader "Name" [ref=e1434]
+  - button "Name" [ref=e1500]
+- columnheader "Company" [ref=e1435]
+  - button "Company" [ref=e1501]
+- columnheader "Email" [ref=e1436]
+  - button "Email" [ref=e1502]
+- columnheader "Phone" [ref=e1437]
+  - button "Phone" [ref=e1503]
+- columnheader "Status" [ref=e1438]
+  - button "Status" [ref=e1504]
+- cell "Name Ayesha Khan" [ref=e1440]
+- cell "Company Northwind Traders" [ref=e1441]
+- cell "Email ayesha@northwind.com" [ref=e1442]
+- cell "Phone +1 415 555 0101" [ref=e1443]
+- cell "Status Active" [ref=e1444]
+- cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e1445]
+  - button "Edit Ayesha Khan" [ref=e1505]
+  - button "Delete Ayesha Khan" [ref=e1506]
+  …
+- navigation "Pagination" [ref=e1432]
+  - button "Previous" [disabled, ref=e1525]
+  - button "1" [ref=e1526]
+  - button "2" [ref=e1527]
+  - button "3" [ref=e1528]
+  - button "4" [ref=e1529]
+  - button "5" [ref=e1530]
+  - button "Next" [ref=e1531]
 
 ## Values
-add button.primary: color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/400/22.5px · pad 8px 14px · radius 6px · border 1px solid rgb(43, 89, 195) · box 99x41
-search input: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/400/22.5px · pad 8px 10px · radius 6px · border 1px solid rgb(138, 138, 138) · box 358x41
-filter trigger .combo: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/400/22.5px · pad 8px 10px · radius 6px · border 1px solid rgb(138, 138, 138) · box 130x41
-table: color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/400/22.5px · pad 0px · radius 8px · border 0px none rgb(26, 26, 26) · box 358x2320
-th: color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/600/19.5px · pad 0px · radius 0px · border 0px none rgb(102, 102, 102) · box 81x40
-row td: color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/400/22.5px · pad 4px 12px · radius 0px · border 0px none rgb(26, 26, 26) · box 356x31
-row Edit: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14px/400/21px · pad 0px 16px · radius 6px · border 1px solid rgb(227, 227, 227) · box 59x40
-status pill: color rgb(29, 107, 53) · bg rgb(220, 243, 226) · font 13px/400/19.5px · pad 2px 8px · radius 999px · border 0px none rgb(29, 107, 53) · box 53x24
-current page: color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/400/22.5px · pad 6px 12px · radius 6px · border 1px solid rgb(43, 89, 195) · box 38x37
-Previous (disabled): color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/400/22.5px · pad 6px 12px · radius 6px · border 1px solid rgb(227, 227, 227) · box 85x37
+sort Name: color rgb(102, 102, 102) · bg rgb(255, 255, 255) · font 13px/600/19.5px · pad 0px 14px · radius 999px · border 1px solid rgb(227, 227, 227) · margin-left 0px · box 81x40
+row Edit: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14px/400/21px · pad 0px 16px · radius 6px · border 1px solid rgb(227, 227, 227) · margin-left 0px · box 59x40
+row Delete: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14px/400/21px · pad 0px 16px · radius 6px · border 1px solid rgb(227, 227, 227) · margin-left 0px · box 76x40
+pager Previous (page 1, aria-disabled): color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/400/22.5px · pad 6px 12px · radius 6px · border 1px solid rgb(227, 227, 227) · margin-left 0px · box 85x37
+current page: color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/400/22.5px · pad 6px 12px · radius 6px · border 1px solid rgb(43, 89, 195) · margin-left 0px · box 38x37
+page 2: color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/400/22.5px · pad 6px 12px · radius 6px · border 1px solid rgb(227, 227, 227) · margin-left 0px · box 38x37
+pagination list: color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/400/22.5px · pad 0px · radius 0px · border 0px none rgb(26, 26, 26) · margin-left 0px · box 358x79
 
 ## Faults
-faults: none (P.sr-only #live is clipped on purpose: the screen-reader live region)
+faults: none
