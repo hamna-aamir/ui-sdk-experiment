@@ -1,0 +1,89 @@
+# crm-form-errors-desktop-light · crm.html · 2026-12-07T10:41:06Z
+Did: form open, real click on Save with every field empty
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active INPUT · :hover chain DIV.actions>BUTTON.primary
+
+## Structure (orca snapshot --selector #form)
+- form
+  - heading "Add client" [level=2, ref=e467]
+  - LabelText
+    - StaticText "Name *"
+    - textbox "Name *" [required, ref=e471]
+  - StaticText "Name is required"
+  - LabelText
+    - StaticText "Company"
+    - textbox "Company" [ref=e472]
+  - LabelText
+    - StaticText "Email *"
+    - textbox "Email *" [required, ref=e473]
+  - StaticText "Email is required"
+  - LabelText
+    - StaticText "Phone"
+    - textbox "Phone" [ref=e474]
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e468]: Lead
+    - StaticText "Lead"
+  - button "Cancel" [ref=e469]
+  - button "Save" [ref=e470]
+
+## Values (computed)
+Name input: display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(198, 40, 40) · outline solid 2px rgb(43, 89, 195) · box 392x39 @524,264
+Email input: display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(198, 40, 40) · outline none 3px rgb(0, 0, 0) · box 392x39 @524,440
+Company input: display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(0, 0, 0) · box 392x39 @524,364
+name-error: display block · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(198, 40, 40) · outline none 3px rgb(198, 40, 40) · box 392x19.5 @524,307
+email-error: display block · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(198, 40, 40) · outline none 3px rgb(198, 40, 40) · box 392x19.5 @524,483
+name-error text "Name is required" · email-error "Email is required" · active name · --err on white 5.62:1
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-form-errors-desktop-light · crm.html · 2026-12-07T10:41:08Z
+Did: real hover on the invalid Name field: the red must stay
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active INPUT · :hover chain LABEL>INPUT
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Name input (invalid, hovered): display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(198, 40, 40) · outline solid 2px rgb(43, 89, 195) · box 392x39 @524,264 · aria-invalid true
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-form-errors-desktop-light · crm.html · 2026-12-07T10:41:10Z
+Did: real hover on the valid Company field
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active INPUT · :hover chain LABEL>INPUT
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Company input (hovered): display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(92, 92, 92) · outline none 3px rgb(0, 0, 0) · box 392x39 @524,364
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-form-errors-desktop-light · crm.html · 2026-12-07T10:41:12Z
+Did: real hover on Save (primary)
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active INPUT · :hover chain DIV.actions>BUTTON.primary
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Save: display block · color rgb(255, 255, 255) · bg rgb(35, 75, 176) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(35, 75, 176) · outline none 3px rgb(255, 255, 255) · box 63x40.5 @853,666
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-form-errors-desktop-light · crm.html · 2026-12-07T10:41:14Z
+Did: real hover on Cancel (secondary)
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active INPUT · :hover chain DIV.actions>BUTTON#cancel
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Cancel: display block · color rgb(0, 0, 0) · bg rgb(236, 238, 242) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 77.1x40.5 @768,666
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

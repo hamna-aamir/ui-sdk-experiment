@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients · CRM (ui-sdk)</title>
+<!-- ui-sdk web components, no install; its web.css is left out so the page keeps the T-007 look -->
+<script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+<style>
+  :root {
+    --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --bg:#fafafa; --accent:#2b59c3; --err:#c62828;
+    --field-line:#8a8a8a;        /* input + select border: 3.45:1 on white, 3.31:1 on --bg (WCAG 1.4.11) */
+    --field-line-hover:#5c5c5c;  /* field border under the pointer */
+    --hover:#eceef2;             /* secondary button and sort chip background under the pointer */
+    --row-hover:#f5f7fb;         /* table row under the pointer (text on it: --fg 16.2:1, --muted 5.35:1) */
+    --accent-hover:#234bb0;      /* primary button under the pointer (white text 7.76:1) */
+    --err-hover:#a51f1f;         /* danger button under the pointer (white text 7.46:1) */
+    --radius-box:8px;            /* table, empty box, phone cards, menus */
+    --radius-control:6px;        /* buttons and fields */
+    --touch:40px;                /* phone: row buttons and sort chips, min height */
+    color-scheme:light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; } /* author display rules (.pager flex, phone table block) must not beat hidden */
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  h1 { margin:0; font-size:24px; }
+  button { font:inherit; padding:8px 14px; border-radius:var(--radius-control); border:1px solid var(--line); background:#fff; color:var(--fg); cursor:pointer; transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { background:var(--err); border-color:var(--err); color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  input { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; color:var(--fg); transition:border-color .15s ease-out; }
+  input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  ui-input { display:block; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
+  .toolbar > ui-input { flex:1 1 240px; }
+  .filter { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+  .filter .combo { width:130px; color:var(--fg); font-size:15px; }
+  table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); table-layout:fixed; }
+  /* separate borders so the radius shows; the table's own border closes the last row */
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:last-child td:first-child { border-bottom-left-radius:calc(var(--radius-box) - 1px); }
+  tbody tr:last-child td:last-child { border-bottom-right-radius:calc(var(--radius-box) - 1px); }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; vertical-align:top; }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  th.status-h { width:110px; }
+  th.actions-h { width:150px; }
+  .sort { padding:0; border:none; background:none; color:inherit; font-weight:inherit; display:inline-flex; gap:4px; align-items:center; }
+  .sort .arrow { width:10px; }
+  td { transition:background-color .15s ease-out; }
+  td.row-actions { white-space:nowrap; } /* stays a table cell so row lines and the border line up */
+  td.row-actions button + button { margin-left:6px; }
+  td.row-actions button { padding:3px 10px; font-size:13px; }
+  .status { display:inline-block; justify-self:start; padding:2px 8px; border-radius:999px; font-size:13px; }
+  .Lead { background:#fff4d6; color:#7a5200; }
+  .Active { background:#dcf3e2; color:#1d6b35; }
+  .Inactive { background:#eee; color:#555; }
+  .empty { padding:32px 16px; text-align:center; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); }
+  .empty p { margin:0 0 12px; }
+  .pager { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:16px; }
+  .pager p { margin:0; color:var(--muted); font-size:14px; }
+  .pages { display:flex; flex-wrap:wrap; gap:6px; }
+  .pages button { padding:6px 12px; min-width:38px; }
+  .pages button[aria-current="page"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  /* ui-dialog and ui-alert-dialog content: the mock's <dialog> look */
+  .dialog { position:fixed; inset:0; margin:auto; height:fit-content; max-height:calc(100dvh - 32px); overflow:auto; border:none; border-radius:10px; padding:24px; width:min(440px, calc(100vw - 32px)); background:#fff; color:var(--fg); box-shadow:0 12px 40px rgba(0,0,0,.2); }
+  [data-slot$="dialog-backdrop"] { position:fixed; inset:0; background:rgba(0,0,0,.35); }
+  .dialog h2 { display:block; margin:0 0 16px; font-size:20px; font-weight:700; }
+  .dialog p { margin:0 0 16px; }
+  ui-field { display:block; margin-bottom:12px; font-size:14px; }
+  ui-field-label { display:block; margin-bottom:4px; }
+  .error { display:block; color:var(--err); font-size:13px; margin-top:4px; }
+  input[aria-invalid="true"] { border-color:var(--err); }
+  /* ui-select trigger: the mock's .combo */
+  .combo { display:flex; justify-content:space-between; align-items:center; width:100%; padding:8px 10px; text-align:left; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; cursor:pointer; transition:border-color .15s ease-out; }
+  .combo::after { content:''; width:7px; height:7px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+  .combo[data-open]::after { transform:translateY(2px) rotate(-135deg); }
+  /* ui-select content: the mock's .listbox */
+  .listbox { margin:0; padding:4px; min-width:var(--anchor-width); background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); box-shadow:0 8px 24px rgba(0,0,0,.14); color:var(--fg); font-size:15px; }
+  .listbox ui-select-item { display:block; padding:6px 10px; border-radius:4px; cursor:pointer; outline:none; } /* the fill below marks it */
+  .listbox ui-select-item[data-selected] { font-weight:600; color:var(--accent); }
+  /* the option the arrow keys (or the pointer) are on: a solid fill, 6.33:1 against the white list */
+  .listbox ui-select-item[data-highlighted] { background:var(--accent); color:#fff; }
+  .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+
+  /* Hover: only for pointers that can hover, so a tap on a phone never leaves a stuck state */
+  @media (hover:hover) {
+    button:not(:disabled):hover { background:var(--hover); }
+    button.primary:not(:disabled):hover, .pages button[aria-current="page"]:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+    button.danger:not(:disabled):hover { background:var(--err-hover); border-color:var(--err-hover); }
+    .sort:not(:disabled):hover { background:none; color:var(--fg); }
+    .sort:hover .arrow:empty::before { content:'↕'; color:var(--muted); } /* says the column sorts; ↑/↓ replace it once sorted */
+    input:not([aria-invalid="true"]):hover, .combo:not(:disabled):hover { background:#fff; border-color:var(--field-line-hover); }
+    tbody tr:hover td { background:var(--row-hover); }
+  }
+
+  /* Phone: rows become stacked cards so nothing scrolls sideways; headers become sort chips */
+  @media (max-width: 640px) {
+    table, thead, tbody, tr, td { display:block; width:100%; }
+    table { border:none; background:none; }
+    thead tr { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    th { border:none; padding:0; width:auto !important; }
+    th.actions-h { display:none; }
+    th .sort { border:1px solid var(--line); border-radius:999px; padding:0 14px; min-height:var(--touch); background:#fff; }
+    tbody tr { background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); margin-bottom:10px; padding:6px 0; }
+    td { border:none; padding:4px 12px; display:grid; grid-template-columns:84px 1fr; gap:8px; }
+    td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
+    td.row-actions { display:flex; gap:8px; justify-content:flex-end; padding-top:8px; }
+    td.row-actions button { min-height:var(--touch); padding:0 16px; font-size:14px; }
+    td.row-actions button + button { margin-left:0; }
+    td:empty { display:none; } /* no company or phone: the line is left out of the card */
+    tbody tr:hover td { background:none; } /* cards: no row hover, the buttons and chips carry it */
+    @media (hover:hover) { th .sort:not(:disabled):hover { background:var(--hover); } }
+    td.row-actions::before { content:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clients</h1>
+    <ui-button id="add-btn"><button class="primary" type="button">Add client</button></ui-button>
+  </header>
+  <div class="toolbar">
+    <ui-input><input id="search" type="search" placeholder="Search by name, company or email" aria-label="Search clients"></ui-input>
+    <ui-select class="filter" id="filter" default-value="All">
+      <ui-select-label>Status</ui-select-label>
+      <ui-select-trigger><button type="button" class="combo"><ui-select-value></ui-select-value></button></ui-select-trigger>
+      <ui-select-content class="listbox" side-offset="4" hidden>
+        <ui-select-item value="All">All</ui-select-item>
+        <ui-select-item value="Lead">Lead</ui-select-item>
+        <ui-select-item value="Active">Active</ui-select-item>
+        <ui-select-item value="Inactive">Inactive</ui-select-item>
+      </ui-select-content>
+    </ui-select>
+  </div>
+  <table id="table">
+    <thead><tr>
+      <th data-key="name"><button type="button" class="sort">Name<span class="arrow" aria-hidden="true"></span></button></th>
+      <th data-key="company"><button type="button" class="sort">Company<span class="arrow" aria-hidden="true"></span></button></th>
+      <th data-key="email"><button type="button" class="sort">Email<span class="arrow" aria-hidden="true"></span></button></th>
+      <th data-key="phone"><button type="button" class="sort">Phone<span class="arrow" aria-hidden="true"></span></button></th>
+      <th data-key="status" class="status-h"><button type="button" class="sort">Status<span class="arrow" aria-hidden="true"></span></button></th>
+      <th class="actions-h">Actions</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+  <p class="sr-only" id="live" role="status"></p>
+  <nav class="pager" id="pager" aria-label="Pagination">
+    <p id="range"></p>
+    <div class="pages">
+      <ui-button id="prev"><button type="button">Previous</button></ui-button>
+      <span class="pages" id="page-nums"></span>
+      <ui-button id="next"><button type="button">Next</button></ui-button>
+    </div>
+  </nav>
+</main>
+
+<ui-dialog id="dialog">
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-content class="dialog" initial-focus="input[name=name]" hidden>
+    <ui-dialog-title id="form-title">Add client</ui-dialog-title>
+    <form id="form">
+      <ui-field>
+        <ui-field-label>Name *</ui-field-label>
+        <ui-input><input name="name" required pattern=".*\S.*" autocomplete="off"></ui-input>
+        <ui-field-error class="error" match="valueMissing">Name is required</ui-field-error>
+        <ui-field-error class="error" match="patternMismatch">Name is required</ui-field-error>
+      </ui-field>
+      <ui-field>
+        <ui-field-label>Company</ui-field-label>
+        <ui-input><input name="company" autocomplete="off"></ui-input>
+      </ui-field>
+      <ui-field>
+        <ui-field-label>Email *</ui-field-label>
+        <!-- pattern only (no type=email), so one problem shows one message -->
+        <ui-input><input name="email" required inputmode="email" pattern="\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*" autocomplete="off"></ui-input>
+        <ui-field-error class="error" match="valueMissing">Email is required</ui-field-error>
+        <ui-field-error class="error" match="patternMismatch">Enter a valid email, like name@company.com</ui-field-error>
+      </ui-field>
+      <ui-field>
+        <ui-field-label>Phone</ui-field-label>
+        <ui-input><input name="phone" type="tel" autocomplete="off"></ui-input>
+      </ui-field>
+      <ui-field>
+        <ui-field-label>Status</ui-field-label>
+        <ui-select id="status" name="status" default-value="Lead">
+          <ui-select-trigger><button type="button" class="combo"><ui-select-value></ui-select-value></button></ui-select-trigger>
+          <ui-select-content class="listbox" side-offset="4" hidden>
+            <ui-select-item value="Lead">Lead</ui-select-item>
+            <ui-select-item value="Active">Active</ui-select-item>
+            <ui-select-item value="Inactive">Inactive</ui-select-item>
+          </ui-select-content>
+        </ui-select>
+      </ui-field>
+      <div class="actions">
+        <ui-dialog-close><button type="button">Cancel</button></ui-dialog-close>
+        <ui-button><button type="submit" class="primary">Save</button></ui-button>
+      </div>
+    </form>
+  </ui-dialog-content>
+</ui-dialog>
+
+<ui-alert-dialog id="confirm">
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content class="dialog" hidden>
+    <ui-alert-dialog-title>Delete client?</ui-alert-dialog-title>
+    <ui-alert-dialog-description id="confirm-text"></ui-alert-dialog-description>
+    <div class="actions">
+      <ui-alert-dialog-close><button>Cancel</button></ui-alert-dialog-close>
+      <ui-alert-dialog-close value="confirm"><button class="danger">Delete</button></ui-alert-dialog-close>
+    </div>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+
+<script>
+const KEY = 'sdkcrm.clients'; // own key: never shares crm.html's 'crm.clients'
+const SAMPLE = `Ayesha Khan|Northwind Traders|ayesha@northwind.com|+1 415 555 0101|Active
+Jonas Berg||jonas@nordvik.example|+47 555 50 118|Lead
+Daniel Ortiz|Bluepeak Labs|daniel.ortiz@bluepeak.io||Lead
+Mei Chen|Harbor & Co.|mei@harborco.com|+44 20 7946 0958|Active
+Omar Farouk|Sandline Logistics|omar@sandline.ae|+971 4 555 0199|Inactive
+Sofia Rossi|Verde Studio|sofia.rossi@verdestudio.it|+39 02 555 0123|Lead
+Liam O'Brien|Cliffside Media|liam@cliffside.ie|+353 1 555 0172|Active
+Priya Nair|Monsoon Analytics|priya.nair@monsoon.in|+91 80 5550 1234|Lead
+Lucas Martin|Atelier Nord|lucas@ateliernord.fr|+33 1 55 50 12 34|Active
+Hana Suzuki|Kumo Systems|hana.suzuki@kumo.jp|+81 3 5550 0147|Inactive
+Mateo García|Sierra Foods|mateo@sierrafoods.es|+34 91 555 0198|Active
+Grace Mensah|Gold Coast Energy|grace@goldcoast.com.gh|+233 30 555 0110|Lead
+Noah Fischer|Brücke Engineering|noah.fischer@bruecke.de|+49 30 5550 1188|Active
+Fatima Zahra|Atlas Textiles|fatima@atlastextiles.ma|+212 522 555 019|Lead
+Ethan Walker|Redwood Capital|ethan.walker@redwoodcap.com|+1 650 555 0133|Inactive
+Isabella Costa|Lumen Design|isabella@lumendesign.br|+55 11 5550 0192|Active
+Yusuf Demir|Bosphorus Trade|yusuf@bosphorustrade.tr|+90 212 555 0177|Lead
+Chloe Dubois|Maison Claire|chloe.dubois@maisonclaire.fr|+33 4 55 50 77 21|Active
+Arjun Mehta|Copperleaf Software|arjun@copperleaf.dev|+91 22 5550 9921|Active
+Emma Johansson|Fjord Outdoor|emma@fjordoutdoor.se|+46 8 555 012 34|Inactive
+Kwame Asante|Baobab Health|kwame.asante@baobabhealth.org|+233 24 555 0166|Lead
+Olivia Brown|Maple Street Bakery|olivia@maplestreet.ca|+1 604 555 0108|Active
+Ravi Shankar|Indigo Freight|ravi@indigofreight.in|+91 44 5550 4410|Inactive
+Zara Ahmed|Crescent Interiors|zara@crescentinteriors.pk|+92 42 3555 0123|Lead
+Jakub Nowak|Vistula Robotics|jakub.nowak@vistula.pl|+48 22 555 0139|Active
+Amara Okafor|Lagoon Fintech|amara@lagoonfintech.ng|+234 1 555 0185|Lead
+Henry Clarke|Thames Legal|henry.clarke@thameslegal.co.uk|+44 20 7946 0321|Active
+Lucía Fernández|Pampa Wines|lucia@pampawines.ar|+54 11 5550 0144|Inactive
+Kenji Watanabe|Sakura Robotics|kenji@sakurarobotics.jp|+81 6 5550 0190|Lead
+Nadia Petrova|Volga Data|nadia.petrova@volgadata.com|+7 495 555 0115|Active
+Samuel Lee|Pinecrest Clinics|samuel.lee@pinecrest.health|+1 312 555 0170|Active
+Aisha Bello|Savanna Retail|aisha@savannaretail.ke|+254 20 555 0106|Lead
+Felix Wagner|Alpenglow Travel|felix@alpenglow.at|+43 1 5550 0193|Inactive
+Maya Patel|Tidewater Marine|maya.patel@tidewater.co|+1 757 555 0127|Active
+Oscar Lindqvist|Northern Lights AB|oscar@northernlights.se|+46 31 555 0151|Lead
+Leila Haddad|Cedar Pharma|leila@cedarpharma.lb|+961 1 555 012|Active
+Thomas Müller|Rheinwerk GmbH|thomas.mueller@rheinwerk.de|+49 89 5550 1100|Inactive
+Ana Silva|Oceano Seafood|ana.silva@oceano.pt|+351 21 555 0148|Lead
+Benjamin Cohen|Olive Branch Ventures|ben@olivebranch.vc|+972 3 555 0129|Active
+Sara Lindgren|Birch & Pine|sara@birchandpine.fi|+358 9 5550 0171|Lead
+David Kim|Han River Studio|david.kim@hanriver.kr|+82 2 5550 0186|Active`
+  .split('\n').map(l => { const [name, company, email, phone, status] = l.split('|'); return { name, company, email, phone, status }; });
+
+// localStorage can throw (private mode, file:// in some browsers): fall back to memory for the visit.
+// Saved data always wins over the samples, so an earlier list is never overwritten.
+function load() {
+  try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : SAMPLE; }
+  catch { return SAMPLE; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(clients)); } catch {} }
+
+let clients = load();
+const PER_PAGE = 10;
+let page = 1, sortKey = null, sortDir = 1, editing = null, statusFilter = 'All';
+const $ = id => document.getElementById(id);
+const rows = $('rows'), table = $('table'), empty = $('empty'), search = $('search'), pager = $('pager');
+const dialog = $('dialog'), form = $('form'), f = form.elements, confirmDlg = $('confirm'), statusSel = $('status'), filter = $('filter');
+const ths = [...table.tHead.rows[0].cells].filter(th => th.dataset.key);
+
+function view() {
+  const q = search.value.trim().toLowerCase();
+  const list = clients.filter(c => (statusFilter === 'All' || c.status === statusFilter) &&
+    [c.name, c.company, c.email].some(v => (v || '').toLowerCase().includes(q)));
+  if (sortKey) list.sort((a, b) => sortDir * (a[sortKey] || '').localeCompare(b[sortKey] || '', undefined, { sensitivity: 'base' }));
+  return list;
+}
+
+function render() {
+  const list = view(), pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  page = Math.min(Math.max(page, 1), pages); // also steps back a page when its last row is deleted
+  const start = (page - 1) * PER_PAGE, shown = list.slice(start, start + PER_PAGE);
+  rows.replaceChildren(...shown.map(c => {
+    const tr = document.createElement('tr');
+    tr.client = c;
+    for (const [label, key] of [['Name','name'],['Company','company'],['Email','email'],['Phone','phone'],['Status','status']]) {
+      const td = document.createElement('td');
+      td.dataset.label = label;
+      if (key === 'status') {
+        const b = document.createElement('span');
+        b.className = 'status ' + c.status;
+        b.textContent = c.status;
+        td.append(b);
+      } else td.textContent = c[key] || ''; // stays truly empty so the phone card's td:empty drops the line
+      tr.append(td);
+    }
+    const td = document.createElement('td');
+    td.className = 'row-actions';
+    for (const [text, fn] of [['Edit', openForm], ['Delete', askDelete]]) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = text;
+      b.setAttribute('aria-label', text + ' ' + c.name);
+      b.onclick = () => fn(c);
+      td.append(b);
+    }
+    tr.append(td);
+    return tr;
+  }));
+  ths.forEach(th => {
+    const on = th.dataset.key === sortKey;
+    on ? th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
+    th.querySelector('.arrow').textContent = on ? (sortDir > 0 ? '↑' : '↓') : '';
+  });
+  table.hidden = pager.hidden = list.length === 0;
+  empty.hidden = list.length > 0;
+  if (!list.length) {
+    empty.innerHTML = clients.length ? '<p>No clients found</p>'
+      : '<p>No clients yet.</p><ui-button><button class="primary" type="button">Add client</button></ui-button>';
+    empty.querySelector('ui-button')?.addEventListener('action', () => openForm());
+  }
+  $('range').textContent = `Showing ${start + 1}–${start + shown.length} of ${list.length}`;
+  // one live region: the pager is hidden when the list is empty, so it can't carry the news
+  $('live').textContent = list.length ? $('range').textContent : empty.querySelector('p').textContent;
+  // attributes, not properties: this first runs before the elements upgrade
+  $('prev').toggleAttribute('disabled', page === 1);
+  $('next').toggleAttribute('disabled', page === pages);
+  // shortcut: every page number is listed, fine for a few hundred clients; add ellipses if lists grow past ~10 pages
+  $('page-nums').replaceChildren(...Array.from({ length: pages }, (_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = i + 1;
+    b.setAttribute('aria-label', 'Page ' + (i + 1));
+    if (i + 1 === page) b.setAttribute('aria-current', 'page');
+    b.onclick = () => goTo(i + 1);
+    return b;
+  }));
+}
+
+function goTo(p) {
+  page = p;
+  render();
+  const a = document.activeElement;
+  (a && !a.disabled && pager.contains(a) ? a : $('page-nums').querySelector('[aria-current]')).focus();
+}
+$('prev').addEventListener('action', () => goTo(page - 1));
+$('next').addEventListener('action', () => goTo(page + 1));
+
+ths.forEach(th => th.querySelector('button').onclick = () => {
+  sortDir = sortKey === th.dataset.key ? -sortDir : 1;
+  sortKey = th.dataset.key;
+  page = 1;
+  render();
+});
+
+// Focus the given client's row button after a re-render (the old one is gone).
+function focusRow(c, i) {
+  const trs = [...rows.rows], tr = trs.find(r => r.client === c) || trs[Math.min(i, trs.length - 1)];
+  (tr ? tr.querySelector('.row-actions button') : empty.querySelector('button') || search).focus();
+}
+
+filter.addEventListener('valuechange', e => { statusFilter = e.detail.value || 'All'; page = 1; render(); });
+search.oninput = () => { page = 1; render(); };
+
+function openForm(c) {
+  editing = c || null;
+  form.reset(); // also clears the fields' shown errors and puts Status back to Lead
+  $('form-title').textContent = editing ? 'Edit client' : 'Add client';
+  for (const k of ['name', 'company', 'email', 'phone']) f[k].value = editing?.[k] || '';
+  statusSel.value = editing?.status || 'Lead';
+  dialog.api.open();
+}
+$('add-btn').addEventListener('action', () => openForm());
+
+// The browser checks required and pattern first; ui-field shows the messages and focuses the first bad field.
+form.onsubmit = async e => {
+  e.preventDefault();
+  const data = { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), phone: f.phone.value.trim(), status: statusSel.value };
+  const c = editing;
+  if (c) Object.assign(c, data);
+  else {
+    clients.unshift(data);
+    // show the new client: first row of the full, unsorted list
+    search.value = ''; filter.value = 'All'; statusFilter = 'All'; sortKey = null; page = 1;
+  }
+  save();
+  render();
+  await closed(dialog);
+  focusRow(c || data, 0);
+};
+
+async function askDelete(c) {
+  $('confirm-text').textContent = `${c.name} will be removed. This can't be undone.`;
+  const { returnValue } = await confirmDlg.api.open();
+  if (returnValue !== 'confirm') return; // Cancel and Escape: focus goes back to the row's Delete button
+  const i = [...rows.rows].findIndex(r => r.client === c);
+  clients.splice(clients.indexOf(c), 1);
+  save();
+  render();
+  await new Promise(requestAnimationFrame); // after the dialog's own focus return, so ours wins
+  focusRow(null, i);
+}
+
+// Close, then wait until the dialog has finished returning focus, so focusRow() has the last word.
+function closed(d) {
+  return new Promise(res => {
+    d.addEventListener('openchangecomplete', () => requestAnimationFrame(res), { once: true });
+    d.api.close();
+  });
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# crm-hover-field-desktop-light · crm.html · 2026-12-07T10:39:43Z
+Did: real hover on the search field
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain DIV.toolbar>INPUT#search
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+search: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(92, 92, 92) · outline none 3px rgb(0, 0, 0) · box 876.6x40.5 @186,81
+filter combo (not hovered): display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(26, 26, 26) · box 130x40.5 @1124,81
+--field-line-hover on white 6.69:1
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-hover-field-desktop-light · crm.html · 2026-12-07T10:39:44Z
+Did: real hover on the Status filter combobox
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain DIV.filter>DIV#filter-btn.combo
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+filter combo: display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(92, 92, 92) · outline none 3px rgb(26, 26, 26) · box 130x40.5 @1124,81
+search (not hovered): display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(0, 0, 0) · box 876.6x40.5 @186,81
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-hover-field-desktop-light · crm.html · 2026-12-07T10:39:46Z
+Did: real hover on the current page button (1) in the pager, and then Next
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain SPAN#page-nums.pages>BUTTON
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+page 1 (current): display block · color rgb(255, 255, 255) · bg rgb(35, 75, 176) · font 15px/22.5px w400 · pad 6px 12px · gap normal · radius 6px · border 1px solid rgb(35, 75, 176) · outline none 3px rgb(255, 255, 255) · box 38x36.5 @976,680
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-hover-field-desktop-light · crm.html · 2026-12-07T10:39:49Z
+Did: real hover on Next (secondary)
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain DIV.pages>BUTTON#next
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Next: display block · color rgb(0, 0, 0) · bg rgb(236, 238, 242) · font 15px/22.5px w400 · pad 6px 12px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 57.8x36.5 @1196,680
+Previous (disabled, not hovered) disabled=true: display block · color rgba(16, 16, 16, 0.3) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 6px 12px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgba(16, 16, 16, 0.3) · box 84.9x36.5 @885,680
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-hover-field-desktop-light · crm.html · 2026-12-07T10:39:50Z
+Did: real hover on Previous while disabled (page 1): no change expected
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain DIV.pages>BUTTON#prev
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Previous disabled=true: display block · color rgba(16, 16, 16, 0.3) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 6px 12px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgba(16, 16, 16, 0.3) · box 84.9x36.5 @885,680
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

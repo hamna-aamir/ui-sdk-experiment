@@ -1,0 +1,5 @@
+crm.html · no results · phone 393x852 (closest preset to 390), mobile
+Action: search "zzzz"
+Values: table display none 0x0 · thead (sort chips) 0x0 · pager display none 0x0 · live "No clients found"
+Back: search cleared → 10 rows, table display block, pager flex
+Faults: documentElement.scrollWidth > innerWidth: false

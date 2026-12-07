@@ -1,0 +1,9 @@
+crm.html · add form · desktop 1440
+Snapshot (submit empty):
+  LabelText: "Name *" · textbox "Name *" [required]      (name no longer includes the error)
+  StaticText "Name is required"                         (input aria-describedby="name-error")
+  textbox "Email *" [required] · StaticText "Email is required" (aria-describedby="email-error")
+  StaticText "Status" · combobox "Status": Lead          (div.field, aria-labelledby status-label)
+No <label> contains a div or ul: true
+Email: "a@b" refused "Enter a valid email, like name@company.com" (aria-invalid true, focus on email) · "a@b." refused · " a@b.co<tab>" saved a@b.co · "x@y.z" saved
+Add from empty state: focus after save = BUTTON "Edit Test One", visible; done twice (Round 1, Round 2) with delete between, same result

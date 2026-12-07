@@ -1,0 +1,4 @@
+crm.html · default · phone 393x852
+Status pill "Active": 53x24, justify-self start, inside cell 359x32 (was 243 wide in T-005)
+Desktop 1440: same pill 53x24, display inline-block (unchanged)
+Faults: no sideways scroll

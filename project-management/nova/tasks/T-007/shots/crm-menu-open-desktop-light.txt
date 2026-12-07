@@ -1,0 +1,55 @@
+# crm-menu-open-desktop-light · crm.html · 2026-12-07T10:40:31Z
+Did: focused Status filter, real Enter then ArrowDown
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active filter-btn · :hover chain HTML>BODY
+
+## Structure (orca snapshot --selector #filter-list)
+- listbox "Status" [ref=e462]
+  - option "All" [selected, ref=e463]
+  - option "Lead" [ref=e464]
+  - option "Active" [ref=e465]
+  - option "Inactive" [ref=e466]
+
+## Values (computed)
+combo aria-expanded true · aria-activedescendant filter-opt-1 · list hidden false
+listbox: display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 4px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(26, 26, 26) · box 130x148 @1124,125
+li All [selected]: display list-item · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(43, 89, 195) · outline none 3px rgb(43, 89, 195) · box 120x34.5 @1129,130
+li Lead [active]: display list-item · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(255, 255, 255) · outline none 3px rgb(255, 255, 255) · box 120x34.5 @1129,165
+li Active: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @1129,199
+li Inactive: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @1129,234
+active fill vs white list 6.33:1 · text on fill 6.33:1
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-menu-open-desktop-light · crm.html · 2026-12-07T10:40:32Z
+Did: real pointer hover on the Active option (pointer and keys share one active state)
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active filter-btn · :hover chain UL#filter-list.listbox>LI#filter-opt-2.active
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+combo aria-expanded true · aria-activedescendant filter-opt-2 · list hidden false
+listbox: display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 4px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(26, 26, 26) · box 130x148 @1124,125
+li All [selected]: display list-item · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(43, 89, 195) · outline none 3px rgb(43, 89, 195) · box 120x34.5 @1129,130
+li Lead: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @1129,165
+li Active [active]: display list-item · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(255, 255, 255) · outline none 3px rgb(255, 255, 255) · box 120x34.5 @1129,199
+li Inactive: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @1129,234
+active fill vs white list 6.33:1 · text on fill 6.33:1
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+
+----
+# crm-menu-open-desktop-light · crm.html · 2026-12-07T10:40:42Z
+Did: real Home key: active moves onto the selected option All
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active filter-btn · :hover chain UL#filter-list.listbox>LI#filter-opt-2
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+li All: display list-item · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w600 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(255, 255, 255) · outline none 3px rgb(255, 255, 255) · box 120x34.5 @1129,130 · class active selected true
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)
+after Escape: expanded false · list display none · active filter-btn

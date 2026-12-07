@@ -1,0 +1,9 @@
+CHECK · T-006 · crm.html · desktop (Orca tab 1065 wide, layout capped at 1100) · fresh origin 127.0.0.1:8817
+default: table display:table 1033x544 · pager display:flex 1033x37 · #empty display:none 0x0 · live "Showing 1–10 of 40"
+no results (search "zzzz"): table hidden:true display:none 0x0 · pager hidden:true display:none 0x0 · #empty "No clients found" · live "No clients found" · focus Search clients
+empty list (storage []): table/pager display:none 0x0 · #empty "No clients yet." + Add client · live "No clients yet."
+add from empty: "a@b" → open, aria-invalid=true, "Enter a valid email, like name@company.com" · "a@b." → refused, same error · "test@one.co" → saved, 1 row, activeElement "Edit Test One" (45x28, inline-block), live "Showing 1–1 of 1"
+form: email aria-describedby=email-error → error text, label "Email *" · name empty → "Name is required", describedby=name-error, label "Name *", focus name · labels holding div/ul/label: 0 · Status: span#status-label in div.field, snapshot combobox "Status"
+live region (MutationObserver on #live): Next → "Showing 11–20 of 40" · sort Name from p2 → "Showing 1–10 of 40" · sort Company on p1 → "Showing 1–10 of 40" (same text as before; th aria-sort=ascending) · filter Active → "Showing 1–10 of 18" · filter All → "Showing 1–10 of 40"
+snapshot: status › "Showing 1–10 of 40" then navigation "Pagination" › "Showing 1–10 of 40" (read twice in browse mode)
+faults: page wider than viewport: false in every state above

@@ -1,0 +1,66 @@
+# crm-default-desktop-light · crm.html · 2026-12-07T10:38:59Z
+Did: fresh origin (crm.clients empty, sample list), viewport 1440x900, pointer parked at top-right, nothing focused
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients
+    Add clie · :hover chain HTML>BODY
+
+## Structure (orca snapshot --selector #table)
+- table
+  - rowgroup
+    - row
+      - columnheader "Name" [ref=e13]
+        - button "Name" [ref=e79]
+      - columnheader "Company" [ref=e14]
+        - button "Company" [ref=e80]
+      - columnheader "Email" [ref=e15]
+        - button "Email" [ref=e81]
+      - columnheader "Phone" [ref=e16]
+        - button "Phone" [ref=e82]
+      - columnheader "Status" [ref=e17]
+        - button "Status" [ref=e83]
+      - columnheader "Actions" [ref=e18]
+  - rowgroup
+    - row
+      - cell "Ayesha Khan" [ref=e19]
+      - cell "Northwind Traders" [ref=e20]
+      - cell "ayesha@northwind.com" [ref=e21]
+      - cell "+1 415 555 0101" [ref=e22]
+      - cell "Active" [ref=e23]
+      - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e24]
+        - button "Edit Ayesha Khan" [ref=e84]
+          - StaticText "Edit"
+        - button "Delete Ayesha Khan" [ref=e85]
+          - StaticText "Delete"
+    - row
+      - cell "Jonas Berg" [ref=e25]
+      - cell [ref=e26]
+      - cell "jonas@nordvik.example" [ref=e27]
+      - cell "+47 555 50 118" [ref=e28]
+      - cell "Lead" [ref=e29]
+      - cell "Edit Jonas Berg Delete Jonas Berg" [ref=e30]
+        - button "Edit Jonas Berg" [ref=e86]
+          - StaticText "Edit"
+        - button "Delete Jonas Berg" [ref=e87]
+          - StaticText "Delete"
+    - row
+      - cell "Daniel Ortiz" [ref=e31]
+      - cell "Bluepeak Labs" [ref=e32]
+
+## Values (computed)
+:root --field-line #8a8a8a · --touch 40px · --radius-box 8px
+table border-collapse separate · spacing 0px
+search: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(0, 0, 0) · box 876.6x40.5 @186,81
+filter combo: display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(26, 26, 26) · box 130x40.5 @1124,81
+Add client: display block · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(43, 89, 195) · outline none 3px rgb(255, 255, 255) · box 98.6x40.5 @1155,24
+table: display table · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(26, 26, 26) · box 1068x526.5 @186,137
+sort Name: display inline-flex · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px · gap 4px · radius 6px · border 0px none rgb(102, 102, 102) · outline none 3px rgb(102, 102, 102) · box 50.6x19.5 @199,148
+last row td1: display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px 0px 0px 7px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 201.5x47.5 @187,615
+last row td6: display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px 0px 7px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 150x47.5 @1103,615
+Edit (row 1): display inline-block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 13px/19.5px w400 · pad 3px 10px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 45.4x27.5 @1115,189
+Jonas Berg empty Company td: display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 201.5x48.5 @389,227
+Daniel Ortiz empty Phone td: display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 201.5x48.5 @792,276
+last row tds border-bottom: 0px,0px,0px,0px,0px,0px
+last row corners: BL 7px BR 7px
+rows 10 · pager hidden false display flex
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

@@ -1,0 +1,8 @@
+crm.html · T-002/T-003/T-004 regression · desktop 1440 · 40 samples
+sort Name asc "Aisha Bello" aria-sort ascending · desc "Zara Ahmed" descending
+filter Active: 10 rows all Active, "Showing 1–10 of 18" · back to All "of 40"
+Next → "Showing 11–20 of 40", focus stays on Next · last page → "31–40 of 40", Next disabled, focus Page 4
+Edit Zara Ahmed company → "Edited Co", focus "Edit Zara Ahmed" visible
+Delete Yusuf Demir via dialog ("Yusuf Demir will be removed. This can't be undone.") → 39, focus "Edit Thomas Müller" visible
+Add then Cancel: dialog closed, count unchanged
+Reload: "Showing 1–10 of 39", Edited Co kept

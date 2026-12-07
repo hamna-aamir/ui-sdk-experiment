@@ -69,3 +69,4 @@ Acceptance:
 - 2026-12-07 · drafted from chat for Hamna Amir
 - 2026-12-07 · team · Hamna Amir (the requester) offered to approve it herself; not counted, a requester cannot approve their own PRD at team review
 - 2026-12-07 · Hamna Amir asked to skip the reviews for now ("for now just create a html file"); built as T-001
+- 2026-12-07 · Hamna Amir asked for the normal process from now on ("although you are creating html but do your normal process"); T-001 to T-004 were built without design, QA or team review

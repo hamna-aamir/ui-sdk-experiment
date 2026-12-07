@@ -1,0 +1,16 @@
+# crm-hover-row-desktop-light · crm.html · 2026-12-07T10:39:10Z
+Did: real pointer hover (orca hover, trusted input) on Daniel Ortiz's Name cell, read after 300ms (150ms fade)
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients
+    Add clie · :hover chain TR>TD
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Daniel Ortiz td1: display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 201.5x48.5 @187,276
+Daniel Ortiz td6: display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 150x48.5 @1103,276
+Jonas Berg td1 (not hovered): display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 10px 12px · gap normal · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 201.5x48.5 @187,227
+row hover tds: rgb(245, 247, 251) | rgb(245, 247, 251) | rgb(245, 247, 251) | rgb(245, 247, 251) | rgb(245, 247, 251) | rgb(245, 247, 251)
+--muted on --row-hover 5.35:1 · --fg on --row-hover 16.23:1
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

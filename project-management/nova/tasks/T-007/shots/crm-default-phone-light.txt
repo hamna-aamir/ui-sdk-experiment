@@ -1,0 +1,66 @@
+# crm-default-phone-light · crm.html · 2026-12-07T10:41:54Z
+Did: fresh origin (crm.clients removed), reload, viewport 390x844 mobile with touch emulation
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active Clients Add client S · :hover chain 
+
+## Structure (orca snapshot --selector #table)
+- table
+  - rowgroup
+    - row
+      - columnheader "Name" [ref=e499]
+        - button "Name" [ref=e565]
+      - columnheader "Company" [ref=e500]
+        - button "Company" [ref=e566]
+      - columnheader "Email" [ref=e501]
+        - button "Email" [ref=e567]
+      - columnheader "Phone" [ref=e502]
+        - button "Phone" [ref=e568]
+      - columnheader "Status" [ref=e503]
+        - button "Status" [ref=e569]
+  - rowgroup
+    - row
+      - cell "Name Ayesha Khan" [ref=e505]
+        - StaticText "Name"
+        - StaticText "Ayesha Khan"
+      - cell "Company Northwind Traders" [ref=e506]
+        - StaticText "Company"
+        - StaticText "Northwind Traders"
+      - cell "Email ayesha@northwind.com" [ref=e507]
+        - StaticText "Email"
+        - StaticText "ayesha@northwind.com"
+      - cell "Phone +1 415 555 0101" [ref=e508]
+        - StaticText "Phone"
+        - StaticText "+1 415 555 0101"
+      - cell "Status Active" [ref=e509]
+        - StaticText "Status"
+        - StaticText "Active"
+      - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e510]
+        - button "Edit Ayesha Khan" [ref=e570]
+          - StaticText "Edit"
+        - button "Delete Ayesha Khan" [ref=e571]
+          - StaticText "Delete"
+    - row
+      - cell "Name Jonas Berg" [ref=e511]
+        - StaticText "Name"
+        - StaticText "Jonas Berg"
+      - cell "Email jonas@nordvik.example" [ref=e513]
+
+## Values (computed)
+sort chips: Name 40, Company 40, Email 40, Phone 40, Status 40
+row buttons heights: min 40 max 40 (20 buttons)
+Jonas Berg card cells: Name=grid/30.5, Company=none/0, Email=grid/30.5, Phone=grid/30.5, Status=grid/31.5, actions=flex/52 · card h 189
+Daniel Ortiz card cells: Name=grid/30.5, Company=grid/30.5, Email=grid/30.5, Phone=none/0, Status=grid/31.5, actions=flex/52 · card h 189
+Ayesha Khan card visible lines: 6 · Jonas 5 · Daniel 5
+sort chip Name: display inline-flex · color rgb(102, 102, 102) · bg rgb(255, 255, 255) · font 13px/19.5px w600 · pad 0px 14px · gap 4px · radius 999px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(102, 102, 102) · box 80.6x40 @16,190
+card 1: display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 6px 0px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(26, 26, 26) · box 358x219.5 @16,286
+Edit (card 1): display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 16px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 58.9x40 @218,454
+Delete (card 1): display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 16px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 75.8x40 @285,454
+row-actions td: display flex · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 8px 12px 4px · gap 8px · radius 0px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 356x52 @17,446
+search: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(0, 0, 0) · box 358x40.5 @16,81
+filter combo: display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline none 3px rgb(26, 26, 26) · box 130x40.5 @65,133
+Add client: display block · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(43, 89, 195) · outline none 3px rgb(255, 255, 255) · box 98.6x40.5 @275,24
+
+## Faults
+faults: none (vw 390, scrollWidth 390)
+
+----
+Used twice (390 touch): added "Test Person 1" and "Test Person 2" with name and email only, through the real form → each card leaves out Company and Phone (td display none, cell has no child nodes), the form closes, focus lands on the new row's visible Edit.

@@ -1,0 +1,17 @@
+# crm-empty-desktop-light · crm.html · 2026-12-07T10:41:42Z
+Did: crm.clients set to [] on the test origin, reload, real hover on the empty state's Add client
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Clients Add client S · :hover chain DIV#empty.empty>BUTTON.primary
+
+## Structure (orca snapshot --selector #empty)
+- generic
+  - paragraph
+    - StaticText "No clients yet."
+  - button "Add client" [ref=e486]
+
+## Values (computed)
+table display none · pager display none
+empty box: display block · color rgb(102, 102, 102) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 32px 16px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(102, 102, 102) · box 1068x141 @186,137
+empty Add client (hovered): display inline-block · color rgb(255, 255, 255) · bg rgb(35, 75, 176) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(35, 75, 176) · outline none 3px rgb(255, 255, 255) · box 98.6x40.5 @671,205
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

@@ -1,0 +1,40 @@
+# crm-focus-chip-phone-light · crm.html · 2026-12-07T10:42:05Z
+Did: 390 touch: real Tab x4 from the top (Add client, search, Status, Name chip)
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active Name · :hover chain 
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+Name chip :focus-visible true
+focused chip: display inline-flex · color rgb(102, 102, 102) · bg rgb(255, 255, 255) · font 13px/19.5px w600 · pad 0px 14px · gap 4px · radius 999px · border 1px solid rgb(227, 227, 227) · outline solid 2px rgb(43, 89, 195) · box 80.6x40 @16,190
+
+## Faults
+faults: none (vw 390, scrollWidth 390)
+
+----
+# crm-focus-chip-phone-light · crm.html · 2026-12-07T10:42:08Z
+Did: real Tab x5 more: past 4 chips to the first card's Edit
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active Edit Ayesha Khan · :hover chain 
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+:focus-visible true
+focused: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 16px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline solid 2px rgb(43, 89, 195) · box 58.9x40 @218,454
+
+## Faults
+faults: none (vw 390, scrollWidth 390)
+
+----
+# crm-focus-chip-phone-light · crm.html · 2026-12-07T10:42:12Z
+Did: real Shift+Tab x7 back: search field
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active Search clients · :hover chain 
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+:focus-visible true
+focused: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 10px · gap normal · radius 6px · border 1px solid rgb(138, 138, 138) · outline solid 2px rgb(43, 89, 195) · box 358x40.5 @16,81
+
+## Faults
+faults: none (vw 390, scrollWidth 390)

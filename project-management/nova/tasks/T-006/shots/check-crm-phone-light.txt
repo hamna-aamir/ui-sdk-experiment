@@ -1,0 +1,7 @@
+CHECK · T-006 · crm.html · phone (iPhone 12 390, Galaxy S25 360) · fresh origin 127.0.0.1:8817
+default 390: pills Lead 45 · Active 53 · Inactive 63 (cell 356), justify-self:start · sideways false
+no results 390 and 360: table display:none 0x0 (sort chips gone) · pager display:none 0x0 · live "No clients found" · sideways false
+empty list 390: table/pager display:none 0x0 · live "No clients yet."
+360 default: pills 45,53,63 · sideways false
+edit first row (company "Edited Co") → saved, focus "Edit Ayesha Khan" · reload → "Edited Co" kept
+delete first row (keyboard: Tab to Delete, Enter) → dialog closed, 39 stored, live "Showing 1–10 of 39", focus "Edit Daniel Ortiz"

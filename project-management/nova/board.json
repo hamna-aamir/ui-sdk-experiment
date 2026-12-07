@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:15:57.887Z",
+  "generatedAt": "2026-12-07T10:51:20.488Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -370,14 +370,14 @@
       "title": "CRM: fix hidden pager, phone status pill, focus and announcements",
       "type": "bug",
       "lane": "FAST",
-      "status": "BUILD",
-      "column": "in-progress",
+      "status": "TEAM REVIEW",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "fixing the stuck pager and a few behaviour bugs in crm.html",
+      "note": "waiting on team: review (needs someone other than the requester)",
       "summary": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "brief": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "acceptance": [
@@ -428,6 +428,10 @@
         {
           "date": "2026-12-07",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-review"
         }
       ],
       "doneAt": ""
@@ -437,14 +441,14 @@
       "title": "CRM: visual polish for fields, menu, hover, table corners and phone sizes",
       "type": "bug",
       "lane": "FULL",
-      "status": "DESIGN",
-      "column": "in-progress",
+      "status": "TEAM REVIEW",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "design for field borders, menu highlight, hover states and phone sizes",
+      "note": "waiting on team: review (needs someone other than the requester)",
       "summary": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "brief": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "acceptance": [
@@ -478,11 +482,81 @@
         }
       ],
       "whereToSee": [],
-      "approvals": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-07",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-007.md",
       "shots": [],
       "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-review"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-008",
+      "title": "sdkcrm.html: the client CRM rebuilt with ui-sdk",
+      "type": "feature",
+      "lane": "QUICK",
+      "status": "BLOCKED",
+      "column": "in-progress",
+      "badge": "Blocked",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "on hold at Hamna's request; half-built file kept aside",
+      "summary": "Hamna's words: \"I want to create this same clients crm you just created uisng ui sdk\", \"name the sk one sdkcrm.html\", \"juts donot make prd\". No PRD and no reviews, at her request (2026-12-07), like T-001. One file, sdkcrm.html at the project root, beside crm.html (never edit crm.html; T-007 is changing it). It loads ui-sdk's web components from https://ui-sdk.dev/web.js (no install; read https://ui-sdk.dev/web.md and the ui-sdk skill). Her words on the look: \"looks should be same but use ui sdk components\": match the approved T-007 mock (project-management/nova/tasks/T-007/mockups/crm.html, with its hand-off spec.md and shots) at 1440 and 390, built from ui-sdk components (dialogs, status select and filter, delete confirmation, buttons, fields) instead of hand-written roles. Same behaviour as crm.html: list of name, company, email, phone, status; search; status filter; column sort; 10 per page pagination; add, edit, delete with confirmation; about 40 samples; localStorage under its own key so it does not share crm.html's data.",
+      "brief": "Hamna's words: \"I want to create this same clients crm you just created uisng ui sdk\", \"name the sk one sdkcrm.html\", \"juts donot make prd\". No PRD and no reviews, at her request (2026-12-07), like T-001.\nOne file, sdkcrm.html at the project root, beside crm.html (never edit crm.html; T-007 is changing it). It loads ui-sdk's web components from https://ui-sdk.dev/web.js (no install; read https://ui-sdk.dev/web.md and the ui-sdk skill). Her words on the look: \"looks should be same but use ui sdk components\": match the approved T-007 mock (project-management/nova/tasks/T-007/mockups/crm.html, with its hand-off spec.md and shots) at 1440 and 390, built from ui-sdk components (dialogs, status select and filter, delete confirmation, buttons, fields) instead of hand-written roles. Same behaviour as crm.html: list of name, company, email, phone, status; search; status filter; column sort; 10 per page pagination; add, edit, delete with confirmation; about 40 samples; localStorage under its own key so it does not share crm.html's data.",
+      "acceptance": [
+        {
+          "text": "sdkcrm.html opens from the file and works with no install",
+          "done": false
+        },
+        {
+          "text": "Dialogs, the status select and filter, and the delete confirmation are ui-sdk components; no hand-written role=listbox or role=dialog",
+          "done": false
+        },
+        {
+          "text": "Looks the same as the T-007 mock at 1440 and 390 (borders, menu highlight, hover, corners, 40px phone buttons)",
+          "done": false
+        },
+        {
+          "text": "List, search, filter, sort, pagination, add, edit, delete all work as in crm.html; empty and no-results hide the pager (computed display)",
+          "done": false
+        },
+        {
+          "text": "Saved under its own localStorage key; kept after a refresh",
+          "done": false
+        },
+        {
+          "text": "Keyboard and focus: every control reachable; focus lands on a visible control after add, edit, delete",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-008.md",
+      "shots": [],
+      "prdTitle": "",
       "moves": [
         {
           "date": "2026-12-07",
@@ -544,6 +618,49 @@
         {
           "date": "2026-12-07",
           "to": "approved"
+        }
+      ]
+    },
+    {
+      "id": "R-002",
+      "title": "The client list rebuilt with ui-sdk",
+      "module": "clients",
+      "status": "rejected",
+      "stage": "rejected",
+      "requestedBy": "Hamna Amir",
+      "summary": "The same client list and add-client page as R-001, rebuilt on ui-sdk's components.",
+      "source": "chat 2026-12-07: \"Now after you are done I want to create this same clients crm you just created uisng ui sdk\"",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "cards": [],
+      "approvals": [],
+      "history": [
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "drafted from chat for Hamna Amir"
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "Hamna Amir: \"name the sk one sdkcrm.html\" → file renamed from crm-ui-sdk.html"
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "Hamna Amir: \"juts donot make prd\" → withdrawn; sdkcrm.html built as task T-008 without a PRD or reviews, at her request"
+        }
+      ],
+      "body": "# The client list rebuilt with ui-sdk\n\n- **Id:** R-002\n- **Status:** rejected\n- **Summary:** The same client list and add-client page as R-001, rebuilt on ui-sdk's components.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-07: \"Now after you are done I want to create this same clients crm you just created uisng ui sdk\"\n- **Module:** clients\n- **Opened:** 2026-12-07\n- **Updated:** 2026-12-07\n\n## Problem\nThe first client list (R-001, crm.html) hand-builds its dropdowns, dialogs and keyboard handling. Rebuilding it on ui-sdk gives those behaviours, their keyboard support and ARIA from a library instead of hand-written code.\n\n## Scope\nEverything crm.html does once R-001's fix cards (T-006, T-007) are done: client list with name, company, email, phone, status; search; status filter; column sort; pagination at 10 a page; add, edit and delete (with confirmation); about 40 sample clients; kept in the browser; works at 1440 and 390. Starts after T-006 and T-007.\n\n## Out of scope\nNew features beyond crm.html's.\n\n## Requirements\n### 1. Same behaviour as crm.html\nAcceptance:\n- [ ] Every acceptance item of R-001, T-002, T-003, T-006 and T-007 holds in the new version\n### 2. Built from ui-sdk components, same look\nOne file, sdkcrm.html at the project root, beside crm.html, loading ui-sdk's web components with no install.\nAcceptance:\n- [ ] At 1440 and 390 it looks the same as crm.html (with T-007's polish)\n- [ ] Dialogs, the status select/filter, and the delete confirmation are ui-sdk components; no hand-written role=listbox or role=dialog\n\n## Open questions\n- Which form: a single HTML file loading ui-sdk's web components (no install), or a project in React, Vue, Svelte or Solid? (asked 2026-12-07) → One HTML file loading ui-sdk's web components (no install; needs internet)\n- Replace crm.html, or a second file beside it? (asked 2026-12-07) → Beside it, as sdkcrm.html\n- Look: ui-sdk's default web.css, or crm.html's current look? (asked 2026-12-07) → \"looks should be same but use ui sdk components\"\n\n## Approvals\n\n## Cards\n\n## History\n- 2026-12-07 · drafted from chat for Hamna Amir\n- 2026-12-07 · Hamna Amir: \"name the sk one sdkcrm.html\" → file renamed from crm-ui-sdk.html\n- 2026-12-07 · Hamna Amir: \"juts donot make prd\" → withdrawn; sdkcrm.html built as task T-008 without a PRD or reviews, at her request",
+      "file": "project-management/requirements/modules/clients/features/R-002-client-list-ui-sdk.md",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "draft"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "rejected"
         }
       ]
     }

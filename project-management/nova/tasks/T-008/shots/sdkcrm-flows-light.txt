@@ -1,0 +1,39 @@
+sdkcrm.html · every flow, used in Orca's browser · 2026-12-07 · http://localhost:8737/sdkcrm.html (fresh port) and file://
+Each line: what was done → what the read after it showed (orca eval).
+
+## ui-sdk parts (no hand-written roles)
+upgrade → ui-select, ui-dialog, ui-alert-dialog, ui-field, ui-input, ui-button all defined; console errors: 0
+filter trigger → data-slot=select-trigger, role=combobox (ui-select); its list role=listbox, popover=manual (ui-select-content)
+form dialog → role=dialog, aria-labelledby=form-title (ui-dialog-content); delete confirm → role=alertdialog (ui-alert-dialog-content)
+grep 'role=' sdkcrm.html → only role="status" on the live region
+
+## Desktop 1440
+filter: click, ArrowDown → list under trigger (x 1124 = trigger x, width 130), Lead highlighted: bg rgb(43,89,195) white text; All selected: weight 600 accent
+filter: Enter → value Lead, rows all Lead, "Showing 1–10 of 15", focus back on the trigger, list closed
+add: Add client → dialog centred (500,205 440x491), focus in Name, Status Lead, backdrop rgba(0,0,0,.35)
+add: Save empty → "Name is required", "Email is required"; name and email aria-invalid=true, border rgb(198,40,40); focus Name
+add: email "bad@email" → "Enter a valid email, like name@company.com" only
+add: Status menu → opens under its trigger (524,623, width 392); pick Active → dialog stays open
+add: Save → dialog closed; first row "Test Person||test@person.com||Active"; 42 total; focus "Edit Test Person", visible; saved under sdkcrm.clients; crm.clients untouched (null)
+add then cancel then add → errors 0, invalid fields 0 (form reset clears them)
+edit: Edit Test Person → title "Edit client", fields filled, Status Active; Escape → focus "Edit Test Person", visible
+edit: company "Edited Co", Save → row shows Edited Co; focus "Edit Test Person", visible
+delete: Delete → alertdialog "Test Person will be removed. This can't be undone.", focus on Cancel; Escape → 10 rows kept, focus "Delete Test Person", visible
+delete: Delete → Delete → 41 total, first row Ayesha Khan, focus "Edit Ayesha Khan", visible
+sort: Company twice → aria-sort descending, Volga Data, Vistula Robotics, Verde Studio
+pager: Next → "Showing 11–20 of 41", page 2 current, focus stays on Next, visible
+pager: page 5 → "Showing 41–41 of 41", Next disabled, focus "Page 5", visible
+no results: search "Zebra Holdings" → computed display: table none, pager none, empty block "No clients found"; live region says it
+refresh → list kept, 41, Ayesha Khan first
+empty: sdkcrm.clients = [] and reload → table none, pager none, "No clients yet." + Add client
+empty: Add client, save First One → 1 row, pager flex, focus "Edit First One", visible
+empty: delete the last client → "No clients yet.", pager none, focus "Add client" (the empty state's button), visible
+
+## Phone 390 (touch emulation)
+chips 40,40,40,40,40 px tall; row Edit/Delete 40,40; card radius 8px; table border none; page not wider than viewport
+Jonas Berg card: Company line left out (td:empty), 4 lines + buttons
+edit Jonas: dialog at 16,177 358x491; Status menu presents as popover at 40,595 310x114, in view; pick Active, Save → "Jonas Berg|Nordvik AS|...|Active"; focus "Edit Jonas Berg", visible
+refresh → "Jonas Berg|Nordvik AS|jonas@nordvik.example|+47 555 50 118|Active"
+
+## From the file
+file:///…/sdkcrm.html → elements upgraded, 10 rows, Add client opens the dialog

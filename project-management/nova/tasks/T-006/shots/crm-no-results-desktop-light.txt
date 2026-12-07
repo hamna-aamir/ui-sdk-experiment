@@ -1,0 +1,5 @@
+crm.html · no results · desktop 1440x900 · fresh origin 127.0.0.1:8806
+Action: search "zzzz"
+Values: pager display none 0x0 · table display none 0x0 · #empty "No clients found"
+Live region: #live role=status "No clients found" (was "Showing 1–10 of 40" before)
+Back: search cleared → 10 rows, pager display flex

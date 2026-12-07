@@ -1,0 +1,20 @@
+# crm-hover-delete-desktop-light · crm.html · 2026-12-07T10:41:25Z
+Did: real click on Delete Ayesha Khan, then real hover on the dialog's Delete
+Context: url /crm.html · viewport 1440x900 · (hover:hover) true · (pointer:coarse) false · hasFocus true · active Cancel · :hover chain DIV.actions>BUTTON.danger
+
+## Structure (orca snapshot --selector #confirm)
+- dialog "Delete client?"
+  - form
+    - heading "Delete client?" [level=2, ref=e479]
+    - paragraph
+      - StaticText "Ayesha Khan will be removed. This can't be undone."
+    - button "Cancel" [ref=e480]
+    - button "Delete" [ref=e481]
+
+## Values (computed)
+confirm Delete (hovered): display block · color rgb(255, 255, 255) · bg rgb(165, 31, 31) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(165, 31, 31) · outline none 3px rgb(255, 255, 255) · box 74.3x40.5 @842,472
+confirm Cancel: display block · color rgb(0, 0, 0) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 8px 14px · gap normal · radius 6px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(0, 0, 0) · box 77.1x40.5 @757,472
+white on --err-hover 7.46:1 · confirm open true
+
+## Faults
+faults: none (vw 1440, scrollWidth 1440)

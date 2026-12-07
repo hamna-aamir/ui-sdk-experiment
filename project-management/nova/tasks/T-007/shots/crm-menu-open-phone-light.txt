@@ -1,0 +1,35 @@
+# crm-menu-open-phone-light · crm.html · 2026-12-07T10:42:22Z
+Did: 390 touch: real tap (orca click) on the Status filter, then ArrowDown
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active filter-btn · :hover chain DIV.filter>DIV#filter-btn.combo
+
+## Structure (orca snapshot --selector #filter-list)
+- listbox "Status" [ref=e590]
+  - option "All" [selected, ref=e591]
+  - option "Lead" [ref=e592]
+  - option "Active" [ref=e593]
+  - option "Inactive" [ref=e594]
+
+## Values (computed)
+combo expanded true · activedescendant filter-opt-1
+listbox: display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 4px · gap normal · radius 8px · border 1px solid rgb(227, 227, 227) · outline none 3px rgb(26, 26, 26) · box 130x148 @65,178
+li All [selected]: display list-item · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(43, 89, 195) · outline none 3px rgb(43, 89, 195) · box 120x34.5 @70,183
+li Lead [active]: display list-item · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(255, 255, 255) · outline none 3px rgb(255, 255, 255) · box 120x34.5 @70,217
+li Active: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @70,252
+li Inactive: display list-item · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 6px 10px · gap normal · radius 4px · border 0px none rgb(26, 26, 26) · outline none 3px rgb(26, 26, 26) · box 120x34.5 @70,286
+active fill vs white list 6.33:1
+
+## Faults
+faults: none (vw 390, scrollWidth 390)
+
+----
+# crm-menu-open-phone-light · crm.html · 2026-12-07T10:42:24Z
+Did: tapped Active: menu closes, list filters
+Context: url /crm.html · viewport 390x844 · (hover:hover) false · (pointer:coarse) true · hasFocus true · active filter-btn · :hover chain TH.status-h>BUTTON.sort
+
+## Structure (orca snapshot --selector -)
+
+## Values (computed)
+combo text Active · expanded false · rows 10 · statuses Active
+
+## Faults
+faults: none (vw 390, scrollWidth 390)

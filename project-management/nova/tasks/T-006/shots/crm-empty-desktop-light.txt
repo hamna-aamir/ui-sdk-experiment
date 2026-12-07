@@ -1,0 +1,3 @@
+crm.html · empty list · desktop 1440x900 · localStorage crm.clients = []
+Values: pager display none 0x0 · table display none 0x0 · #empty "No clients yet." + "Add client" button · live "No clients yet."
+Delete the only client → focus on #search (877x41, visible), pager none, table none, live "No clients yet."

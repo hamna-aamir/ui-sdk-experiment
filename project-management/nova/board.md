@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 10:15 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 10:51 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,12 +10,14 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-006 | CRM: fix hidden pager, phone status pill, focus and announcements | Hamna Amir | bug | R-001 | 2026-12-07 | fixing the stuck pager and a few behaviour bugs in crm.html |
-| T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | design for field borders, menu highlight, hover states and phone sizes |
+| T-008 | sdkcrm.html: the client CRM rebuilt with ui-sdk | Hamna Amir | feature | - | 2026-12-07 | Blocked: on hold at Hamna's request; half-built file kept aside |
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-006 | CRM: fix hidden pager, phone status pill, focus and announcements | Hamna Amir | bug | R-001 | 2026-12-07 | waiting on team: review (needs someone other than the requester) |
+| T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | waiting on team: review (needs someone other than the requester) |
 
 ## Client approval
 
@@ -36,4 +38,5 @@ _Nothing here._
 | id | title | stage | requested by | module | updated | cards |
 |---|---|---|---|---|---|---|
 | R-001 | A simple client list with an add-client form | Approved (built) | Hamna Amir | clients | 2026-12-07 | T-001 |
+| R-002 | The client list rebuilt with ui-sdk | Rejected (rejected) | Hamna Amir | clients | 2026-12-07 | - |
 
