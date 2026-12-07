@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-07T11:03:05.095Z",
         "reason": "Only hit is the Status popup listbox inside the form dialog, same as the approved T-007 mock: a popup, not a card"
+      },
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "project-management/nova/research/crm-vs-sdkcrm.html"
+        ],
+        "createdAt": "2026-12-07T13:25:27.000Z",
+        "reason": "Report, not marketing copy: the short lines are answers in a question/answer table (Faster? No: 97 s against 80; Cheaper to build? Not shown), plain findings"
       }
     ]
   }

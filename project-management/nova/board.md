@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 11:36 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 13:32 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-010 | Compare crm.html (no ui-sdk) and sdkcrm.html (ui-sdk) in practice | Hamna Amir | chore | - | 2026-12-07 | testing both CRM pages side by side |
+| T-010 | Compare crm.html (no ui-sdk) and sdkcrm.html (ui-sdk) in practice | Hamna Amir | chore | - | 2026-12-07 | report ready: research/crm-vs-sdkcrm.html · paused |
 
 ## In review
 
@@ -33,6 +33,7 @@ _Nothing here._
 | T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | done and committed |
 | T-008 | sdkcrm.html: the client CRM rebuilt with ui-sdk | Hamna Amir | feature | - | 2026-12-07 | done: sdkcrm.html on ui-sdk with the agent bridge |
 | T-009 | sdkcrm.html: floating developer menu to view the agent bridge | Hamna Amir | feature | - | 2026-12-07 | done: developer menu shows the agent bridge |
+| T-011 | sdkcrm.html: look exactly like crm.html | Hamna Amir | bug | - | 2026-12-07 | sdkcrm.html looks the same as crm.html on desktop |
 
 ## PRDs
 

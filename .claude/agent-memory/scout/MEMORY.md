@@ -1,0 +1,5 @@
+- after an `orca screenshot`, clicks can land at doubled coordinates → set `orca viewport` again before the next click (T-010)
+- `orca eval` of a promise that waits on a person times out → store the result on window and poll (T-010)
+- writing a report from run records → generate the traces and call appendices with a script from the raw files, never retype them (T-010)
+- zsh does not split `$VAR` into two args → use `${=VAR}` for "x y" mouse coordinates (T-010)
+- resize and scroll handlers fire late in the Orca browser → wait ~0.8s after `orca viewport` or `mouse wheel` before reading state (T-010)

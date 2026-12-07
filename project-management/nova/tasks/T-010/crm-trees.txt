@@ -1,0 +1,393 @@
+##### list
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e11473]
+    - button "Add client" [ref=e11474]
+  - searchbox "Search clients" [ref=e11470]
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e11471]: All
+    - StaticText "All"
+  - table
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e11482]
+          - button "Name" [ref=e11548]
+        - columnheader "Company" [ref=e11483]
+          - button "Company" [ref=e11549]
+        - columnheader "Email" [ref=e11484]
+          - button "Email" [ref=e11550]
+        - columnheader "Phone" [ref=e11485]
+          - button "Phone" [ref=e11551]
+        - columnheader "Status" [ref=e11486]
+          - button "Status" [ref=e11552]
+        - columnheader "Actions" [ref=e11487]
+    - rowgroup
+      - row
+        - cell "Ayesha Khan" [ref=e11488]
+        - cell "Northwind Traders" [ref=e11489]
+        - cell "ayesha@northwind.com" [ref=e11490]
+        - cell "+1 415 555 0101" [ref=e11491]
+        - cell "Active" [ref=e11492]
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e11493]
+          - button "Edit Ayesha Khan" [ref=e11553]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e11554]
+            - StaticText "Delete"
+      - row
+        - cell "Jonas Berg" [ref=e11494]
+        - cell [ref=e11495]
+        - cell "jonas@nordvik.example" [ref=e11496]
+        - cell "+47 555 50 118" [ref=e11497]
+        - cell "Lead" [ref=e11498]
+        - cell "Edit Jonas Berg Delete Jonas Berg" [ref=e11499]
+          - button "Edit Jonas Berg" [ref=e11555]
+            - StaticText "Edit"
+          - button "Delete Jonas Berg" [ref=e11556]
+            - StaticText "Delete"
+      - row
+        - cell "Daniel Ortiz" [ref=e11500]
+        - cell "Bluepeak Labs" [ref=e11501]
+        - cell "daniel.ortiz@bluepeak.io" [ref=e11502]
+        - cell [ref=e11503]
+        - cell "Lead" [ref=e11504]
+        - cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e11505]
+          - button "Edit Daniel Ortiz" [ref=e11557]
+            - StaticText "Edit"
+          - button "Delete Daniel Ortiz" [ref=e11558]
+            - StaticText "Delete"
+      - row
+        - cell "Mei Chen" [ref=e11506]
+        - cell "Harbor & Co." [ref=e11507]
+        - cell "mei@harborco.com" [ref=e11508]
+        - cell "+44 20 7946 0958" [ref=e11509]
+        - cell "Active" [ref=e11510]
+        - cell "Edit Mei Chen Delete Mei Chen" [ref=e11511]
+          - button "Edit Mei Chen" [ref=e11559]
+            - StaticText "Edit"
+          - button "Delete Mei Chen" [ref=e11560]
+            - StaticText "Delete"
+      - row
+        - cell "Omar Farouk" [ref=e11512]
+        - cell "Sandline Logistics" [ref=e11513]
+        - cell "omar@sandline.ae" [ref=e11514]
+        - cell "+971 4 555 0199" [ref=e11515]
+        - cell "Inactive" [ref=e11516]
+        - cell "Edit Omar Farouk Delete Omar Farouk" [ref=e11517]
+          - button "Edit Omar Farouk" [ref=e11561]
+            - StaticText "Edit"
+          - button "Delete Omar Farouk" [ref=e11562]
+            - StaticText "Delete"
+      - row
+        - cell "Sofia Rossi" [ref=e11518]
+        - cell "Verde Studio" [ref=e11519]
+        - cell "sofia.rossi@verdestudio.it" [ref=e11520]
+        - cell "+39 02 555 0123" [ref=e11521]
+        - cell "Lead" [ref=e11522]
+        - cell "Edit Sofia Rossi Delete Sofia Rossi" [ref=e11523]
+          - button "Edit Sofia Rossi" [ref=e11563]
+            - StaticText "Edit"
+          - button "Delete Sofia Rossi" [ref=e11564]
+            - StaticText "Delete"
+      - row
+        - cell "Liam O'Brien" [ref=e11524]
+        - cell "Cliffside Media" [ref=e11525]
+        - cell "liam@cliffside.ie" [ref=e11526]
+        - cell "+353 1 555 0172" [ref=e11527]
+        - cell "Active" [ref=e11528]
+        - cell "Edit Liam O'Brien Delete Liam O'Brien" [ref=e11529]
+          - button "Edit Liam O'Brien" [ref=e11565]
+            - StaticText "Edit"
+          - button "Delete Liam O'Brien" [ref=e11566]
+            - StaticText "Delete"
+      - row
+        - cell "Priya Nair" [ref=e11530]
+        - cell "Monsoon Analytics" [ref=e11531]
+        - cell "priya.nair@monsoon.in" [ref=e11532]
+        - cell "+91 80 5550 1234" [ref=e11533]
+        - cell "Lead" [ref=e11534]
+        - cell "Edit Priya Nair Delete Priya Nair" [ref=e11535]
+          - button "Edit Priya Nair" [ref=e11567]
+            - StaticText "Edit"
+          - button "Delete Priya Nair" [ref=e11568]
+            - StaticText "Delete"
+      - row
+        - cell "Lucas Martin" [ref=e11536]
+        - cell "Atelier Nord" [ref=e11537]
+        - cell "lucas@ateliernord.fr" [ref=e11538]
+        - cell "+33 1 55 50 12 34" [ref=e11539]
+        - cell "Active" [ref=e11540]
+        - cell "Edit Lucas Martin Delete Lucas Martin" [ref=e11541]
+          - button "Edit Lucas Martin" [ref=e11569]
+            - StaticText "Edit"
+          - button "Delete Lucas Martin" [ref=e11570]
+            - StaticText "Delete"
+      - row
+        - cell "Hana Suzuki" [ref=e11542]
+        - cell "Kumo Systems" [ref=e11543]
+        - cell "hana.suzuki@kumo.jp" [ref=e11544]
+        - cell "+81 3 5550 0147" [ref=e11545]
+        - cell "Inactive" [ref=e11546]
+        - cell "Edit Hana Suzuki Delete Hana Suzuki" [ref=e11547]
+          - button "Edit Hana Suzuki" [ref=e11571]
+            - StaticText "Edit"
+          - button "Delete Hana Suzuki" [ref=e11572]
+            - StaticText "Delete"
+  - status
+    - StaticText "Showing 1–10 of 41"
+  - navigation "Pagination" [ref=e11472]
+    - paragraph
+      - StaticText "Showing 1–10 of 41"
+    - button "Previous" [disabled, ref=e11475]
+    - generic
+      - button "Page 1" [ref=e11477]
+        - StaticText "1"
+      - button "Page 2" [ref=e11478]
+        - StaticText "2"
+      - button "Page 3" [ref=e11479]
+        - StaticText "3"
+      - button "Page 4" [ref=e11480]
+        - StaticText "4"
+      - button "Page 5" [ref=e11481]
+        - StaticText "5"
+    - button "Next" [ref=e11476]
+
+##### add form with errors
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- dialog "Add client"
+  - form
+    - heading "Add client" [level=2, ref=e11573]
+    - LabelText
+      - StaticText "Name *"
+      - textbox "Name *" [required, ref=e11577]
+    - StaticText "Name is required"
+    - LabelText
+      - StaticText "Company"
+      - textbox "Company" [ref=e11578]
+    - LabelText
+      - StaticText "Email *"
+      - textbox "Email *" [required, ref=e11579]
+    - StaticText "Email is required"
+    - LabelText
+      - StaticText "Phone"
+      - textbox "Phone" [ref=e11580]
+    - StaticText "Status"
+    - combobox "Status" [expanded=false, ref=e11574]: Lead
+      - StaticText "Lead"
+    - button "Cancel" [ref=e11575]
+    - button "Save" [ref=e11576]
+
+##### status menu open
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- dialog "Add client"
+  - form
+    - heading "Add client" [level=2, ref=e11573]
+    - LabelText
+      - StaticText "Name *"
+      - textbox "Name *" [required, ref=e11577]
+    - StaticText "Name is required"
+    - LabelText
+      - StaticText "Company"
+      - textbox "Company" [ref=e11578]
+    - LabelText
+      - StaticText "Email *"
+      - textbox "Email *" [required, ref=e11579]
+    - StaticText "Email is required"
+    - LabelText
+      - StaticText "Phone"
+      - textbox "Phone" [ref=e11580]
+    - StaticText "Status"
+    - combobox "Status" [expanded=true, ref=e11574]: Lead
+      - StaticText "Lead"
+    - listbox "Status" [ref=e11581]
+      - option "Lead" [selected, ref=e11582]
+      - option "Active" [ref=e11583]
+      - option "Inactive" [ref=e11584]
+    - button "Cancel" [ref=e11575]
+    - button "Save" [ref=e11576]
+
+##### delete confirm
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- dialog "Delete client?"
+  - form
+    - heading "Delete client?" [level=2, ref=e11688]
+    - paragraph
+      - StaticText "Ayesha Khan will be removed. This can't be undone."
+    - button "Cancel" [ref=e11689]
+    - button "Delete" [ref=e11690]
+
+##### no results
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e11694]
+    - button "Add client" [ref=e11695]
+  - searchbox "Search clients" [ref=e11691]: zzzz
+    - StaticText "zzzz"
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e11692]: All
+    - StaticText "All"
+  - paragraph
+    - StaticText "No clients found"
+  - status
+    - StaticText "No clients found"
+
+##### sorted by name
+page: 62784f6a-3cce-424e-a455-04e2981b5714
+Clients · CRM — http://127.0.0.1:8651/crm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e11797]
+    - button "Add client" [ref=e11798]
+  - searchbox "Search clients" [ref=e11794]
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e11795]: All
+    - StaticText "All"
+  - table
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e11806]
+          - button "Name" [ref=e11872]
+        - columnheader "Company" [ref=e11807]
+          - button "Company" [ref=e11873]
+        - columnheader "Email" [ref=e11808]
+          - button "Email" [ref=e11874]
+        - columnheader "Phone" [ref=e11809]
+          - button "Phone" [ref=e11875]
+        - columnheader "Status" [ref=e11810]
+          - button "Status" [ref=e11876]
+        - columnheader "Actions" [ref=e11811]
+    - rowgroup
+      - row
+        - cell "Aisha Bello" [ref=e11902]
+        - cell "Savanna Retail" [ref=e11903]
+        - cell "aisha@savannaretail.ke" [ref=e11904]
+        - cell "+254 20 555 0106" [ref=e11905]
+        - cell "Lead" [ref=e11906]
+        - cell "Edit Aisha Bello Delete Aisha Bello" [ref=e11907]
+          - button "Edit Aisha Bello" [ref=e11962]
+            - StaticText "Edit"
+          - button "Delete Aisha Bello" [ref=e11963]
+            - StaticText "Delete"
+      - row
+        - cell "Amara Okafor" [ref=e11908]
+        - cell "Lagoon Fintech" [ref=e11909]
+        - cell "amara@lagoonfintech.ng" [ref=e11910]
+        - cell "+234 1 555 0185" [ref=e11911]
+        - cell "Lead" [ref=e11912]
+        - cell "Edit Amara Okafor Delete Amara Okafor" [ref=e11913]
+          - button "Edit Amara Okafor" [ref=e11964]
+            - StaticText "Edit"
+          - button "Delete Amara Okafor" [ref=e11965]
+            - StaticText "Delete"
+      - row
+        - cell "Ana Silva" [ref=e11914]
+        - cell "Oceano Seafood" [ref=e11915]
+        - cell "ana.silva@oceano.pt" [ref=e11916]
+        - cell "+351 21 555 0148" [ref=e11917]
+        - cell "Lead" [ref=e11918]
+        - cell "Edit Ana Silva Delete Ana Silva" [ref=e11919]
+          - button "Edit Ana Silva" [ref=e11966]
+            - StaticText "Edit"
+          - button "Delete Ana Silva" [ref=e11967]
+            - StaticText "Delete"
+      - row
+        - cell "Arjun Mehta" [ref=e11920]
+        - cell "Copperleaf Software" [ref=e11921]
+        - cell "arjun@copperleaf.dev" [ref=e11922]
+        - cell "+91 22 5550 9921" [ref=e11923]
+        - cell "Active" [ref=e11924]
+        - cell "Edit Arjun Mehta Delete Arjun Mehta" [ref=e11925]
+          - button "Edit Arjun Mehta" [ref=e11968]
+            - StaticText "Edit"
+          - button "Delete Arjun Mehta" [ref=e11969]
+            - StaticText "Delete"
+      - row
+        - cell "Ayesha Khan" [ref=e11926]
+        - cell "Northwind Traders" [ref=e11927]
+        - cell "ayesha@northwind.com" [ref=e11928]
+        - cell "+1 415 555 0101" [ref=e11929]
+        - cell "Active" [ref=e11930]
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e11931]
+          - button "Edit Ayesha Khan" [ref=e11970]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e11971]
+            - StaticText "Delete"
+      - row
+        - cell "Benjamin Cohen" [ref=e11932]
+        - cell "Olive Branch Ventures" [ref=e11933]
+        - cell "ben@olivebranch.vc" [ref=e11934]
+        - cell "+972 3 555 0129" [ref=e11935]
+        - cell "Active" [ref=e11936]
+        - cell "Edit Benjamin Cohen Delete Benjamin Cohen" [ref=e11937]
+          - button "Edit Benjamin Cohen" [ref=e11972]
+            - StaticText "Edit"
+          - button "Delete Benjamin Cohen" [ref=e11973]
+            - StaticText "Delete"
+      - row
+        - cell "Chloe Dubois" [ref=e11938]
+        - cell "Maison Claire" [ref=e11939]
+        - cell "chloe.dubois@maisonclaire.fr" [ref=e11940]
+        - cell "+33 4 55 50 77 21" [ref=e11941]
+        - cell "Active" [ref=e11942]
+        - cell "Edit Chloe Dubois Delete Chloe Dubois" [ref=e11943]
+          - button "Edit Chloe Dubois" [ref=e11974]
+            - StaticText "Edit"
+          - button "Delete Chloe Dubois" [ref=e11975]
+            - StaticText "Delete"
+      - row
+        - cell "Daniel Ortiz" [ref=e11944]
+        - cell "Bluepeak Labs" [ref=e11945]
+        - cell "daniel.ortiz@bluepeak.io" [ref=e11946]
+        - cell [ref=e11947]
+        - cell "Lead" [ref=e11948]
+        - cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e11949]
+          - button "Edit Daniel Ortiz" [ref=e11976]
+            - StaticText "Edit"
+          - button "Delete Daniel Ortiz" [ref=e11977]
+            - StaticText "Delete"
+      - row
+        - cell "David Kim" [ref=e11950]
+        - cell "Han River Studio" [ref=e11951]
+        - cell "david.kim@hanriver.kr" [ref=e11952]
+        - cell "+82 2 5550 0186" [ref=e11953]
+        - cell "Active" [ref=e11954]
+        - cell "Edit David Kim Delete David Kim" [ref=e11955]
+          - button "Edit David Kim" [ref=e11978]
+            - StaticText "Edit"
+          - button "Delete David Kim" [ref=e11979]
+            - StaticText "Delete"
+      - row
+        - cell "Emma Johansson" [ref=e11956]
+        - cell "Fjord Outdoor" [ref=e11957]
+        - cell "emma@fjordoutdoor.se" [ref=e11958]
+        - cell "+46 8 555 012 34" [ref=e11959]
+        - cell "Inactive" [ref=e11960]
+        - cell "Edit Emma Johansson Delete Emma Johansson" [ref=e11961]
+          - button "Edit Emma Johansson" [ref=e11980]
+            - StaticText "Edit"
+          - button "Delete Emma Johansson" [ref=e11981]
+            - StaticText "Delete"
+  - status
+    - StaticText "Showing 1–10 of 41"
+  - navigation "Pagination" [ref=e11796]
+    - paragraph
+      - StaticText "Showing 1–10 of 41"
+    - button "Previous" [disabled, ref=e11799]
+    - generic
+      - button "Page 1" [ref=e11897]
+        - StaticText "1"
+      - button "Page 2" [ref=e11898]
+        - StaticText "2"
+      - button "Page 3" [ref=e11899]
+        - StaticText "3"
+      - button "Page 4" [ref=e11900]
+        - StaticText "4"
+      - button "Page 5" [ref=e11901]
+        - StaticText "5"
+    - button "Next" [ref=e11800]

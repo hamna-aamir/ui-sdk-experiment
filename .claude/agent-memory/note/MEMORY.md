@@ -1,0 +1,2 @@
+- Styling a report in Schibsted Grotesk → leave out tabular-nums, it puts gaps around commas and full stops (T-010)
+- Showing 1100px-wide close-ups in a report → stack the pair, side by side makes the text unreadable (T-010)

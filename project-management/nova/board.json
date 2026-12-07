@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T11:36:52.469Z",
+  "generatedAt": "2026-12-07T13:32:39.233Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -676,16 +676,16 @@
       "prd": "",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "testing both CRM pages side by side",
+      "note": "report ready: research/crm-vs-sdkcrm.html · paused",
       "summary": "Hamna wants a proper comparison of crm.html (plain HTML/JS, hand-built behaviour) and sdkcrm.html (ui-sdk components + agent bridge), run hands-on, answering: 1. What problems came up while building and testing each version? (from the record: tasks/done/T-001 to T-008, their history.md, Build/QA sections, Log, shots, activity log, git log) 2. Which problems did not occur in the ui-sdk version, or were solved faster because of ui-sdk? 3. What benefits did ui-sdk actually give? 4. ui-sdk's agent-level claims (createAgent bridge: snapshot/act/query, named controls, confirm for risky steps, WebMCP; see the ui-sdk skill and its references/agent-ready.md): were they real in practice? Run both pages through the same script, at 1440 and 390: add, edit, delete (with confirm), search, filter, sort, paginate, empty and no results, invalid email, Escape/cancel, reload persistence; keyboard-only and screen-reader tree for each. Then the agent level: do the same tasks as an agent on each page, crm.html through what an agent without a bridge has (the browser's accessibility tree, clicks and typing) and sdkcrm.html through agent.snapshot/act/query; count steps, failures, ambiguity, guardrails (can an agent delete without a person?). Be fair: sdkcrm.html was built after crm.html's spec, design (T-007) and lessons were settled, so not every difference is ui-sdk's doing; say which differences come from ui-sdk and which from building it second. Put numbers where they exist (lines of code, hand-written ARIA/roles, bugs found per version, rework rounds, tokens per task from the task files, agent steps). Costs too (beta, CDN/esm.sh, internet, bundle size, load time, quirks met).",
-      "brief": "Hamna wants a proper comparison of crm.html (plain HTML/JS, hand-built behaviour) and sdkcrm.html (ui-sdk components + agent bridge), run hands-on, answering:\n1. What problems came up while building and testing each version? (from the record: tasks/done/T-001 to T-008, their history.md, Build/QA sections, Log, shots, activity log, git log)\n2. Which problems did not occur in the ui-sdk version, or were solved faster because of ui-sdk?\n3. What benefits did ui-sdk actually give?\n4. ui-sdk's agent-level claims (createAgent bridge: snapshot/act/query, named controls, confirm for risky steps, WebMCP; see the ui-sdk skill and its references/agent-ready.md): were they real in practice?\nRun both pages through the same script, at 1440 and 390: add, edit, delete (with confirm), search, filter, sort, paginate, empty and no results, invalid email, Escape/cancel, reload persistence; keyboard-only and screen-reader tree for each. Then the agent level: do the same tasks as an agent on each page, crm.html through what an agent without a bridge has (the browser's accessibility tree, clicks and typing) and sdkcrm.html through agent.snapshot/act/query; count steps, failures, ambiguity, guardrails (can an agent delete without a person?).\nBe fair: sdkcrm.html was built after crm.html's spec, design (T-007) and lessons were settled, so not every difference is ui-sdk's doing; say which differences come from ui-sdk and which from building it second. Put numbers where they exist (lines of code, hand-written ARIA/roles, bugs found per version, rework rounds, tokens per task from the task files, agent steps). Costs too (beta, CDN/esm.sh, internet, bundle size, load time, quirks met).\n\nReport with pictures (Hamna, 2026-12-07: \"it will be good if you create me a report at the end with snapshots as well\"): this task takes screenshots even though the profile says shots: none. For each action, a screenshot of both pages side by side at 1440 (and 390 for the phone-specific ones), the result after it, and the Dev panel's agent bridge view (snapshot list and call log) during the agent runs. Also paste short agent.snapshot() / act results as text where they make the point.",
+      "brief": "Hamna wants a proper comparison of crm.html (plain HTML/JS, hand-built behaviour) and sdkcrm.html (ui-sdk components + agent bridge), run hands-on, answering:\n1. What problems came up while building and testing each version? (from the record: tasks/done/T-001 to T-008, their history.md, Build/QA sections, Log, shots, activity log, git log)\n2. Which problems did not occur in the ui-sdk version, or were solved faster because of ui-sdk?\n3. What benefits did ui-sdk actually give?\n4. ui-sdk's agent-level claims (createAgent bridge: snapshot/act/query, named controls, confirm for risky steps, WebMCP; see the ui-sdk skill and its references/agent-ready.md): were they real in practice?\nRun both pages through the same script, at 1440 and 390: add, edit, delete (with confirm), search, filter, sort, paginate, empty and no results, invalid email, Escape/cancel, reload persistence; keyboard-only and screen-reader tree for each. Then the agent level: do the same tasks as an agent on each page, crm.html through what an agent without a bridge has (the browser's accessibility tree, clicks and typing) and sdkcrm.html through agent.snapshot/act/query; count steps, failures, ambiguity, guardrails (can an agent delete without a person?).\nBe fair: sdkcrm.html was built after crm.html's spec, design (T-007) and lessons were settled, so not every difference is ui-sdk's doing; say which differences come from ui-sdk and which from building it second. Put numbers where they exist (lines of code, hand-written ARIA/roles, bugs found per version, rework rounds, tokens per task from the task files, agent steps). Costs too (beta, CDN/esm.sh, internet, bundle size, load time, quirks met).\n\nReport with pictures (Hamna, 2026-12-07: \"it will be good if you create me a report at the end with snapshots as well\"): this task takes screenshots even though the profile says shots: none. For each action, a screenshot of both pages side by side at 1440 (desktop only, Hamna 2026-12-07), the result after it, and the Dev panel's agent bridge view (snapshot list and call log) during the agent runs. Also paste short agent.snapshot() / act results as text where they make the point.",
       "acceptance": [
         {
           "text": "Screenshots in tasks/T-010/shots/ (PNG or JPG), each referenced from the report next to the finding it shows",
           "done": false
         },
         {
-          "text": "Every action in the script run on both pages, both widths, with text proof per result",
+          "text": "Every action in the script run on both pages at 1440 (desktop only), with text proof per result",
           "done": false
         },
         {
@@ -697,7 +697,35 @@
           "done": false
         },
         {
+          "text": "agent.act and agent.query exercised on sdkcrm.html (search, filter, add, edit, delete with confirm, paging; query by text, within a row, by kind; a bad ref, an ambiguous label, a refused step), each with the Dev drawer log line it produced; the same lookups and actions on crm.html through the accessibility tree; compared: steps, failures, error messages, and what record of agent actions each page leaves",
+          "done": false
+        },
+        {
+          "text": "Tokens and time, agent level: per task on each page, the size of what the agent must read (agent.snapshot/query output vs the browser accessibility snapshot: characters and estimated tokens), the number of calls/round trips, and wall time; build level: tokens and runs per task from the task files' Tokens lines (crm.html tasks vs T-008/T-009), with the built-second caveat",
+          "done": false
+        },
+        {
+          "text": "DOM interaction count per task on each page: clicks, key presses, typing and element lookups the agent had to do on the page itself (crm.html) vs bridge calls with no DOM clicking (sdkcrm.html); note any task on sdkcrm.html that still needed a real click or DOM work, and why",
+          "done": false
+        },
+        {
           "text": "Report written to project-management/nova/research/crm-vs-sdkcrm.md",
+          "done": false
+        },
+        {
+          "text": "A proper report, as an HTML file at project-management/nova/research/crm-vs-sdkcrm.html, not a Claude artifact (Hamna, 2026-12-07: \"i donot want claude artifact instead give me html report\"; earlier, 2026-12-07: \"the web page is fine but it should be a proper report\"): title, date and who it is for; a one-page summary with the verdict up front; how it was tested (pages, version, desktop 1440, person vs agent, what was counted); results per action in a table, each with side-by-side crm.html / sdkcrm.html screenshots; a section per question (1 problems, 2 what ui-sdk avoided or sped up, 3 benefits, 4 were the agent claims real) with evidence; tokens, time and clicks tables; limits and caveats (sdkcrm built second); conclusion and recommendation. Prints cleanly to PDF.",
+          "done": false
+        },
+        {
+          "text": "Bridge responses (Hamna, 2026-12-07: \"add bridge responses as well and its human understandable explanation\"): for every agent.snapshot, agent.act and agent.query call on sdkcrm.html, the call and the response exactly as returned (trimmed only where long, marked as trimmed), each followed by 1-3 plain-English lines saying what it means: what the agent asked, what the page did, what came back, and why it matters. Errors and refusals (bad ref, delete without a person) included.",
+          "done": false
+        },
+        {
+          "text": "Agent trace per task (Hamna, 2026-12-07: \"what was sent to the agent, what it did, the act or query etc, and also explanation\"): for each agent task (add, edit, delete, search, filter, sort, page, error cases), in order: 1) the instruction sent to the agent, word for word; 2) every step it took, numbered, as the exact call (agent.snapshot / agent.act with its steps / agent.query with its arguments); 3) the response to each step; 4) the end result on the page; 5) a plain-English explanation of the whole run. The same task on crm.html shown the same way (instruction, then each click, key press, typing and element lookup) so the two read side by side. On crm.html (no ui-sdk) each step is the exact browser command the agent used (page snapshot, find, click, type, key press, read back), what the page returned to it (trimmed, with its size), and the same 5 parts, so it shows how the agent worked the page without a bridge.",
+          "done": false
+        },
+        {
+          "text": "Component behaviour (Hamna, 2026-12-07: \"what was the behaviour change when it comes to components, also analyze and write that in report; the component behaviour part which ui sdk is getting popular for\"): per shared component (Status dropdowns, Add/Edit dialog, Delete confirm, pagination, inputs and field errors, buttons, sortable headers, search), how it behaves on each page (keyboard, focus, screen-reader role/name/state, pointer and click-outside, position near the window edge, scroll lock, disabled states, what ui-sdk advertises), hand-written on crm.html vs given by ui-sdk, same / better / worse, with evidence and side-by-side shots; a section in the report and a line in the summary.",
           "done": false
         }
       ],
@@ -705,7 +733,16 @@
       "approvals": [],
       "history": [],
       "file": "project-management/nova/tasks/T-010.md",
-      "shots": [],
+      "shots": [
+        "project-management/nova/tasks/T-010/shots/01-list-1440-crm.png",
+        "project-management/nova/tasks/T-010/shots/01-list-1440-sdk.png",
+        "project-management/nova/tasks/T-010/shots/02-add-form-1440-crm.png",
+        "project-management/nova/tasks/T-010/shots/02-add-form-1440-sdk.png",
+        "project-management/nova/tasks/T-010/shots/03-add-empty-errors-1440-crm.png",
+        "project-management/nova/tasks/T-010/shots/03-add-empty-errors-1440-sdk.png",
+        "project-management/nova/tasks/T-010/shots/04-invalid-email-1440-crm.png",
+        "project-management/nova/tasks/T-010/shots/04-invalid-email-1440-sdk.png"
+      ],
       "prdTitle": "",
       "moves": [
         {
@@ -718,6 +755,61 @@
         }
       ],
       "doneAt": ""
+    },
+    {
+      "id": "T-011",
+      "title": "sdkcrm.html: look exactly like crm.html",
+      "type": "bug",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "sdkcrm.html looks the same as crm.html on desktop",
+      "summary": "Hamna's words: \"in ui sdk html this one is differnet ... a little ui is differnet i dont want that\", \"i wnt them to look same\"; she chose (2026-12-07) to match everything, now. crm.html (committed 9d914c8, the approved T-007 design) is the reference; sdkcrm.html must match it pixel for pixel wherever the two show the same thing, at 1440 and 390, in every state: list, header and search, status pills, row buttons, sort headers and arrows, pager (page buttons named and drawn as in crm.html, one line where crm.html has one), status dropdown and filter menu, add/edit form and its errors, delete confirm, empty and no results, hover and focus. Only sdkcrm.html changes; ui-sdk components stay (style them, don't replace them). The Dev button and panel are sdkcrm-only and stay. This job takes pictures (unlike the profile's shots: none) because the task is visual: both pages side by side per state.",
+      "brief": "Hamna's words: \"in ui sdk html this one is differnet ... a little ui is differnet i dont want that\", \"i wnt them to look same\"; she chose (2026-12-07) to match everything, now. crm.html (committed 9d914c8, the approved T-007 design) is the reference; sdkcrm.html must match it pixel for pixel wherever the two show the same thing, at 1440 and 390, in every state: list, header and search, status pills, row buttons, sort headers and arrows, pager (page buttons named and drawn as in crm.html, one line where crm.html has one), status dropdown and filter menu, add/edit form and its errors, delete confirm, empty and no results, hover and focus. Only sdkcrm.html changes; ui-sdk components stay (style them, don't replace them). The Dev button and panel are sdkcrm-only and stay.\nThis job takes pictures (unlike the profile's shots: none) because the task is visual: both pages side by side per state.",
+      "acceptance": [
+        {
+          "text": "Side-by-side screenshots of both pages per state at 1440 and 390 show no visible difference (list the differences found first, then each fixed)",
+          "done": false
+        },
+        {
+          "text": "Computed styles match for the shared elements (font, size, colours, borders, radius, padding, heights)",
+          "done": false
+        },
+        {
+          "text": "agent.snapshot() labels and actions unchanged, or any change noted; T-008/T-009 person and agent flows still work",
+          "done": false
+        },
+        {
+          "text": "crm.html untouched",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-011.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-07"
     }
   ],
   "prds": [

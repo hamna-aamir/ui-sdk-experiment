@@ -1,0 +1,431 @@
+##### list
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e10241]
+    - button "Add client" [ref=e10245]
+  - searchbox "Search clients" [ref=e10242]
+  - generic
+    - generic
+      - StaticText "Filter by"
+      - StaticText "Status"
+    - combobox "Filter by Status" [expanded=false, ref=e10243]: All
+      - StaticText "All"
+  - table
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e10246]
+          - button "Name" [ref=e10312]
+        - columnheader "Company" [ref=e10247]
+          - button "Company" [ref=e10313]
+        - columnheader "Email" [ref=e10248]
+          - button "Email" [ref=e10314]
+        - columnheader "Phone" [ref=e10249]
+          - button "Phone" [ref=e10315]
+        - columnheader "Status" [ref=e10250]
+          - button "Status" [ref=e10316]
+        - columnheader "Actions" [ref=e10251]
+    - rowgroup
+      - row
+        - cell "Ayesha Khan" [ref=e10252]
+        - cell "Northwind Traders" [ref=e10253]
+        - cell "ayesha@northwind.com" [ref=e10254]
+        - cell "+1 415 555 0101" [ref=e10255]
+        - cell "Active" [ref=e10256]
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e10257]
+          - button "Edit Ayesha Khan" [ref=e10317]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e10318]
+            - StaticText "Delete"
+      - row
+        - cell "Jonas Berg" [ref=e10258]
+        - cell [ref=e10259]
+        - cell "jonas@nordvik.example" [ref=e10260]
+        - cell "+47 555 50 118" [ref=e10261]
+        - cell "Lead" [ref=e10262]
+        - cell "Edit Jonas Berg Delete Jonas Berg" [ref=e10263]
+          - button "Edit Jonas Berg" [ref=e10319]
+            - StaticText "Edit"
+          - button "Delete Jonas Berg" [ref=e10320]
+            - StaticText "Delete"
+      - row
+        - cell "Daniel Ortiz" [ref=e10264]
+        - cell "Bluepeak Labs" [ref=e10265]
+        - cell "daniel.ortiz@bluepeak.io" [ref=e10266]
+        - cell [ref=e10267]
+        - cell "Lead" [ref=e10268]
+        - cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e10269]
+          - button "Edit Daniel Ortiz" [ref=e10321]
+            - StaticText "Edit"
+          - button "Delete Daniel Ortiz" [ref=e10322]
+            - StaticText "Delete"
+      - row
+        - cell "Mei Chen" [ref=e10270]
+        - cell "Harbor & Co." [ref=e10271]
+        - cell "mei@harborco.com" [ref=e10272]
+        - cell "+44 20 7946 0958" [ref=e10273]
+        - cell "Active" [ref=e10274]
+        - cell "Edit Mei Chen Delete Mei Chen" [ref=e10275]
+          - button "Edit Mei Chen" [ref=e10323]
+            - StaticText "Edit"
+          - button "Delete Mei Chen" [ref=e10324]
+            - StaticText "Delete"
+      - row
+        - cell "Omar Farouk" [ref=e10276]
+        - cell "Sandline Logistics" [ref=e10277]
+        - cell "omar@sandline.ae" [ref=e10278]
+        - cell "+971 4 555 0199" [ref=e10279]
+        - cell "Inactive" [ref=e10280]
+        - cell "Edit Omar Farouk Delete Omar Farouk" [ref=e10281]
+          - button "Edit Omar Farouk" [ref=e10325]
+            - StaticText "Edit"
+          - button "Delete Omar Farouk" [ref=e10326]
+            - StaticText "Delete"
+      - row
+        - cell "Sofia Rossi" [ref=e10282]
+        - cell "Verde Studio" [ref=e10283]
+        - cell "sofia.rossi@verdestudio.it" [ref=e10284]
+        - cell "+39 02 555 0123" [ref=e10285]
+        - cell "Lead" [ref=e10286]
+        - cell "Edit Sofia Rossi Delete Sofia Rossi" [ref=e10287]
+          - button "Edit Sofia Rossi" [ref=e10327]
+            - StaticText "Edit"
+          - button "Delete Sofia Rossi" [ref=e10328]
+            - StaticText "Delete"
+      - row
+        - cell "Liam O'Brien" [ref=e10288]
+        - cell "Cliffside Media" [ref=e10289]
+        - cell "liam@cliffside.ie" [ref=e10290]
+        - cell "+353 1 555 0172" [ref=e10291]
+        - cell "Active" [ref=e10292]
+        - cell "Edit Liam O'Brien Delete Liam O'Brien" [ref=e10293]
+          - button "Edit Liam O'Brien" [ref=e10329]
+            - StaticText "Edit"
+          - button "Delete Liam O'Brien" [ref=e10330]
+            - StaticText "Delete"
+      - row
+        - cell "Priya Nair" [ref=e10294]
+        - cell "Monsoon Analytics" [ref=e10295]
+        - cell "priya.nair@monsoon.in" [ref=e10296]
+        - cell "+91 80 5550 1234" [ref=e10297]
+        - cell "Lead" [ref=e10298]
+        - cell "Edit Priya Nair Delete Priya Nair" [ref=e10299]
+          - button "Edit Priya Nair" [ref=e10331]
+            - StaticText "Edit"
+          - button "Delete Priya Nair" [ref=e10332]
+            - StaticText "Delete"
+      - row
+        - cell "Lucas Martin" [ref=e10300]
+        - cell "Atelier Nord" [ref=e10301]
+        - cell "lucas@ateliernord.fr" [ref=e10302]
+        - cell "+33 1 55 50 12 34" [ref=e10303]
+        - cell "Active" [ref=e10304]
+        - cell "Edit Lucas Martin Delete Lucas Martin" [ref=e10305]
+          - button "Edit Lucas Martin" [ref=e10333]
+            - StaticText "Edit"
+          - button "Delete Lucas Martin" [ref=e10334]
+            - StaticText "Delete"
+      - row
+        - cell "Hana Suzuki" [ref=e10306]
+        - cell "Kumo Systems" [ref=e10307]
+        - cell "hana.suzuki@kumo.jp" [ref=e10308]
+        - cell "+81 3 5550 0147" [ref=e10309]
+        - cell "Inactive" [ref=e10310]
+        - cell "Edit Hana Suzuki Delete Hana Suzuki" [ref=e10311]
+          - button "Edit Hana Suzuki" [ref=e10335]
+            - StaticText "Edit"
+          - button "Delete Hana Suzuki" [ref=e10336]
+            - StaticText "Delete"
+  - status
+    - StaticText "Showing 1–10 of 41"
+  - generic
+    - paragraph
+      - StaticText "Showing 1–10 of 41"
+    - navigation "Pagination" [ref=e10244]
+      - list
+        - listitem [level=1]
+          - button "Previous" [disabled, ref=e10337]
+        - listitem [level=1]
+          - button "Page 1" [ref=e10338]
+            - StaticText "1"
+        - listitem [level=1]
+          - button "Page 2" [ref=e10339]
+            - StaticText "2"
+        - listitem [level=1]
+          - button "Page 3" [ref=e10340]
+            - StaticText "3"
+        - listitem [level=1]
+          - button "Page 4" [ref=e10341]
+            - StaticText "4"
+        - listitem [level=1]
+          - button "Page 5" [ref=e10342]
+            - StaticText "5"
+        - listitem [level=1]
+          - button "Next" [ref=e10343]
+- generic
+- group
+  - button "Developer menu" [expanded=false, ref=e10240]
+    - StaticText "Dev"
+
+##### add form with errors
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - status
+    - StaticText "Showing 1–10 of 41"
+- dialog "Add client"
+  - heading "Add client" [level=2, ref=e10344]
+  - form
+    - StaticText "Name *"
+    - textbox "Name *" [required, ref=e10347]
+    - StaticText "Name is required"
+    - StaticText "Company"
+    - textbox "Company" [ref=e10348]
+    - StaticText "Email *"
+    - textbox "Email *" [required, ref=e10349]
+    - StaticText "Email is required"
+    - StaticText "Phone"
+    - textbox "Phone" [ref=e10350]
+    - StaticText "Status"
+    - combobox "Status" [expanded=false, ref=e10351]: Lead
+      - StaticText "Lead"
+    - button "Cancel" [ref=e10345]
+    - button "Save" [ref=e10346]
+
+##### status menu open
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - status
+    - StaticText "Showing 1–10 of 41"
+- dialog "Add client"
+  - heading "Add client" [level=2, ref=e10344]
+  - form
+    - StaticText "Name *"
+    - textbox "Name *" [required, ref=e10347]
+    - StaticText "Name is required"
+    - StaticText "Company"
+    - textbox "Company" [ref=e10348]
+    - StaticText "Email *"
+    - textbox "Email *" [required, ref=e10349]
+    - StaticText "Email is required"
+    - StaticText "Phone"
+    - textbox "Phone" [ref=e10350]
+    - StaticText "Status"
+    - generic
+      - combobox "Status" [expanded=true, ref=e10351]: Lead
+        - StaticText "Lead"
+      - listbox "Status" [ref=e10352]
+        - option "Lead" [selected, ref=e10353]
+        - option "Active" [ref=e10354]
+        - option "Inactive" [ref=e10355]
+    - button "Cancel" [ref=e10345]
+    - button "Save" [ref=e10346]
+
+##### delete confirm
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - status
+    - StaticText "Showing 1–10 of 41"
+- alertdialog "Delete client?"
+  - heading "Delete client?" [level=2, ref=e10460]
+  - paragraph
+    - StaticText "Ayesha Khan will be removed. This can't be undone."
+  - button "Cancel" [ref=e10461]
+  - button "Delete" [ref=e10462]
+
+##### no results
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e10464]
+    - button "Add client" [ref=e10468]
+  - searchbox "Search clients" [ref=e10465]: zzzz
+    - StaticText "zzzz"
+  - generic
+    - generic
+      - StaticText "Filter by"
+      - StaticText "Status"
+    - combobox "Filter by Status" [expanded=false, ref=e10466]: All
+      - StaticText "All"
+  - paragraph
+    - StaticText "No clients found"
+  - status
+    - StaticText "No clients found"
+- generic
+- group
+  - button "Developer menu" [expanded=false, ref=e10463]
+    - StaticText "Dev"
+
+##### sorted by name
+page: 95bc2cd4-470a-4070-8f9c-2db895a1903e
+Clients · CRM (ui-sdk) — http://127.0.0.1:8651/sdkcrm.html
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e10568]
+    - button "Add client" [ref=e10572]
+  - searchbox "Search clients" [ref=e10569]
+  - generic
+    - generic
+      - StaticText "Filter by"
+      - StaticText "Status"
+    - combobox "Filter by Status" [expanded=false, ref=e10570]: All
+      - StaticText "All"
+  - table
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e10573]
+          - button "Name" [ref=e10639]
+        - columnheader "Company" [ref=e10574]
+          - button "Company" [ref=e10640]
+        - columnheader "Email" [ref=e10575]
+          - button "Email" [ref=e10641]
+        - columnheader "Phone" [ref=e10576]
+          - button "Phone" [ref=e10642]
+        - columnheader "Status" [ref=e10577]
+          - button "Status" [ref=e10643]
+        - columnheader "Actions" [ref=e10578]
+    - rowgroup
+      - row
+        - cell "Aisha Bello" [ref=e10671]
+        - cell "Savanna Retail" [ref=e10672]
+        - cell "aisha@savannaretail.ke" [ref=e10673]
+        - cell "+254 20 555 0106" [ref=e10674]
+        - cell "Lead" [ref=e10675]
+        - cell "Edit Aisha Bello Delete Aisha Bello" [ref=e10676]
+          - button "Edit Aisha Bello" [ref=e10731]
+            - StaticText "Edit"
+          - button "Delete Aisha Bello" [ref=e10732]
+            - StaticText "Delete"
+      - row
+        - cell "Amara Okafor" [ref=e10677]
+        - cell "Lagoon Fintech" [ref=e10678]
+        - cell "amara@lagoonfintech.ng" [ref=e10679]
+        - cell "+234 1 555 0185" [ref=e10680]
+        - cell "Lead" [ref=e10681]
+        - cell "Edit Amara Okafor Delete Amara Okafor" [ref=e10682]
+          - button "Edit Amara Okafor" [ref=e10733]
+            - StaticText "Edit"
+          - button "Delete Amara Okafor" [ref=e10734]
+            - StaticText "Delete"
+      - row
+        - cell "Ana Silva" [ref=e10683]
+        - cell "Oceano Seafood" [ref=e10684]
+        - cell "ana.silva@oceano.pt" [ref=e10685]
+        - cell "+351 21 555 0148" [ref=e10686]
+        - cell "Lead" [ref=e10687]
+        - cell "Edit Ana Silva Delete Ana Silva" [ref=e10688]
+          - button "Edit Ana Silva" [ref=e10735]
+            - StaticText "Edit"
+          - button "Delete Ana Silva" [ref=e10736]
+            - StaticText "Delete"
+      - row
+        - cell "Arjun Mehta" [ref=e10689]
+        - cell "Copperleaf Software" [ref=e10690]
+        - cell "arjun@copperleaf.dev" [ref=e10691]
+        - cell "+91 22 5550 9921" [ref=e10692]
+        - cell "Active" [ref=e10693]
+        - cell "Edit Arjun Mehta Delete Arjun Mehta" [ref=e10694]
+          - button "Edit Arjun Mehta" [ref=e10737]
+            - StaticText "Edit"
+          - button "Delete Arjun Mehta" [ref=e10738]
+            - StaticText "Delete"
+      - row
+        - cell "Ayesha Khan" [ref=e10695]
+        - cell "Northwind Traders" [ref=e10696]
+        - cell "ayesha@northwind.com" [ref=e10697]
+        - cell "+1 415 555 0101" [ref=e10698]
+        - cell "Active" [ref=e10699]
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e10700]
+          - button "Edit Ayesha Khan" [ref=e10739]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e10740]
+            - StaticText "Delete"
+      - row
+        - cell "Benjamin Cohen" [ref=e10701]
+        - cell "Olive Branch Ventures" [ref=e10702]
+        - cell "ben@olivebranch.vc" [ref=e10703]
+        - cell "+972 3 555 0129" [ref=e10704]
+        - cell "Active" [ref=e10705]
+        - cell "Edit Benjamin Cohen Delete Benjamin Cohen" [ref=e10706]
+          - button "Edit Benjamin Cohen" [ref=e10741]
+            - StaticText "Edit"
+          - button "Delete Benjamin Cohen" [ref=e10742]
+            - StaticText "Delete"
+      - row
+        - cell "Chloe Dubois" [ref=e10707]
+        - cell "Maison Claire" [ref=e10708]
+        - cell "chloe.dubois@maisonclaire.fr" [ref=e10709]
+        - cell "+33 4 55 50 77 21" [ref=e10710]
+        - cell "Active" [ref=e10711]
+        - cell "Edit Chloe Dubois Delete Chloe Dubois" [ref=e10712]
+          - button "Edit Chloe Dubois" [ref=e10743]
+            - StaticText "Edit"
+          - button "Delete Chloe Dubois" [ref=e10744]
+            - StaticText "Delete"
+      - row
+        - cell "Daniel Ortiz" [ref=e10713]
+        - cell "Bluepeak Labs" [ref=e10714]
+        - cell "daniel.ortiz@bluepeak.io" [ref=e10715]
+        - cell [ref=e10716]
+        - cell "Lead" [ref=e10717]
+        - cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e10718]
+          - button "Edit Daniel Ortiz" [ref=e10745]
+            - StaticText "Edit"
+          - button "Delete Daniel Ortiz" [ref=e10746]
+            - StaticText "Delete"
+      - row
+        - cell "David Kim" [ref=e10719]
+        - cell "Han River Studio" [ref=e10720]
+        - cell "david.kim@hanriver.kr" [ref=e10721]
+        - cell "+82 2 5550 0186" [ref=e10722]
+        - cell "Active" [ref=e10723]
+        - cell "Edit David Kim Delete David Kim" [ref=e10724]
+          - button "Edit David Kim" [ref=e10747]
+            - StaticText "Edit"
+          - button "Delete David Kim" [ref=e10748]
+            - StaticText "Delete"
+      - row
+        - cell "Emma Johansson" [ref=e10725]
+        - cell "Fjord Outdoor" [ref=e10726]
+        - cell "emma@fjordoutdoor.se" [ref=e10727]
+        - cell "+46 8 555 012 34" [ref=e10728]
+        - cell "Inactive" [ref=e10729]
+        - cell "Edit Emma Johansson Delete Emma Johansson" [ref=e10730]
+          - button "Edit Emma Johansson" [ref=e10749]
+            - StaticText "Edit"
+          - button "Delete Emma Johansson" [ref=e10750]
+            - StaticText "Delete"
+  - status
+    - StaticText "Showing 1–10 of 41"
+  - generic
+    - paragraph
+      - StaticText "Showing 1–10 of 41"
+    - navigation "Pagination" [ref=e10571]
+      - list
+        - listitem [level=1]
+          - button "Previous" [disabled, ref=e10664]
+        - listitem [level=1]
+          - button "Page 1" [ref=e10665]
+            - StaticText "1"
+        - listitem [level=1]
+          - button "Page 2" [ref=e10666]
+            - StaticText "2"
+        - listitem [level=1]
+          - button "Page 3" [ref=e10667]
+            - StaticText "3"
+        - listitem [level=1]
+          - button "Page 4" [ref=e10668]
+            - StaticText "4"
+        - listitem [level=1]
+          - button "Page 5" [ref=e10669]
+            - StaticText "5"
+        - listitem [level=1]
+          - button "Next" [ref=e10670]
+- generic
+- group
+  - button "Developer menu" [expanded=false, ref=e10567]
+    - StaticText "Dev"
