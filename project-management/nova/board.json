@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:52:30.751Z",
+  "generatedAt": "2026-12-07T11:05:25.105Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -515,14 +515,14 @@
       "title": "sdkcrm.html: the client CRM rebuilt with ui-sdk",
       "type": "feature",
       "lane": "QUICK",
-      "status": "BLOCKED",
-      "column": "in-progress",
-      "badge": "Blocked",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "on hold at Hamna's request; half-built file kept aside",
+      "note": "done: sdkcrm.html on ui-sdk with the agent bridge",
       "summary": "Hamna's words: \"I want to create this same clients crm you just created uisng ui sdk\", \"name the sk one sdkcrm.html\", \"juts donot make prd\". No PRD and no reviews, at her request (2026-12-07), like T-001. One file, sdkcrm.html at the project root, beside crm.html (never edit crm.html; T-007 is changing it). It loads ui-sdk's web components from https://ui-sdk.dev/web.js (no install; read https://ui-sdk.dev/web.md and the ui-sdk skill). Her words on the look: \"looks should be same but use ui sdk components\": match the approved T-007 mock (project-management/nova/tasks/T-007/mockups/crm.html, with its hand-off spec.md and shots) at 1440 and 390, built from ui-sdk components (dialogs, status select and filter, delete confirmation, buttons, fields) instead of hand-written roles. Same behaviour as crm.html: list of name, company, email, phone, status; search; status filter; column sort; 10 per page pagination; add, edit, delete with confirmation; about 40 samples; localStorage under its own key so it does not share crm.html's data.",
       "brief": "Hamna's words: \"I want to create this same clients crm you just created uisng ui sdk\", \"name the sk one sdkcrm.html\", \"juts donot make prd\". No PRD and no reviews, at her request (2026-12-07), like T-001.\nOne file, sdkcrm.html at the project root, beside crm.html (never edit crm.html; T-007 is changing it). It loads ui-sdk's web components from https://ui-sdk.dev/web.js (no install; read https://ui-sdk.dev/web.md and the ui-sdk skill). Her words on the look: \"looks should be same but use ui sdk components\": match the approved T-007 mock (project-management/nova/tasks/T-007/mockups/crm.html, with its hand-off spec.md and shots) at 1440 and 390, built from ui-sdk components (dialogs, status select and filter, delete confirmation, buttons, fields) instead of hand-written roles. Same behaviour as crm.html: list of name, company, email, phone, status; search; status filter; column sort; 10 per page pagination; add, edit, delete with confirmation; about 40 samples; localStorage under its own key so it does not share crm.html's data.",
       "acceptance": [
@@ -547,6 +547,22 @@
           "done": false
         },
         {
+          "text": "Agent bridge: createAgent from ui-sdk's web agent entry, connected once; agent.snapshot() lists the list, search, filter, pager, form and row actions by name; agent.act can search, filter, add and edit a client",
+          "done": false
+        },
+        {
+          "text": "Delete through the agent needs a person: the delete step is marked data-agent-confirm and allow asks in the page before it runs",
+          "done": false
+        },
+        {
+          "text": "WebMCP: registerTools(agent, { allow }) is wired (does nothing where the browser has no document.modelContext)",
+          "done": false
+        },
+        {
+          "text": "Every control and each row's actions have a unique name (e.g. \"Edit Jane Doe\")",
+          "done": false
+        },
+        {
           "text": "Keyboard and focus: every control reachable; focus lands on a visible control after add, edit, delete",
           "done": false
         }
@@ -554,7 +570,7 @@
       "whereToSee": [],
       "approvals": [],
       "history": [],
-      "file": "project-management/nova/tasks/T-008.md",
+      "file": "project-management/nova/tasks/done/T-008.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -565,9 +581,13 @@
         {
           "date": "2026-12-07",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-07"
     }
   ],
   "prds": [
