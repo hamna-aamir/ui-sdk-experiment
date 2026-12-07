@@ -26,12 +26,13 @@
   main { max-width:1100px; margin:0 auto; padding:24px 16px 72px; } /* bottom: the pager clears the Dev button at the end of the page */
   header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
   h1 { margin:0; font-size:24px; }
-  button { font:inherit; padding:8px 14px; border-radius:var(--radius-control); border:1px solid var(--line); background:#fff; color:var(--fg); cursor:pointer; transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+  button { font:inherit; padding:8px 14px; border-radius:var(--radius-control); border:1px solid var(--line); background:#fff; cursor:pointer; transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
   button.danger { background:var(--err); border-color:var(--err); color:#fff; }
   button:is(:disabled, [aria-disabled="true"]) { opacity:.45; cursor:default; }
+  button[aria-disabled="true"] { color:rgba(16,16,16,.3); } /* the browser's own disabled button text, as crm.html's native disabled pager buttons get */
   button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-  input { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; color:var(--fg); transition:border-color .15s ease-out; }
+  input { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; transition:border-color .15s ease-out; }
   input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
   ui-input { display:block; }
   .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
@@ -68,10 +69,10 @@
   .pages button[aria-current="page"] { background:var(--accent); border-color:var(--accent); color:#fff; }
 
   /* ui-dialog and ui-alert-dialog content: the mock's <dialog> look */
-  .dialog { position:fixed; inset:0; margin:auto; height:fit-content; max-height:calc(100dvh - 32px); overflow:auto; border:none; border-radius:10px; padding:24px; width:min(440px, calc(100vw - 32px)); background:#fff; color:var(--fg); box-shadow:0 12px 40px rgba(0,0,0,.2); }
+  .dialog { position:fixed; inset:0; margin:auto; height:fit-content; max-height:calc(100dvh - 32px); overflow:auto; border:none; border-radius:10px; padding:24px; width:min(440px, calc(100vw - 32px)); background:#fff; color:CanvasText; } /* CanvasText: the native <dialog> text colour crm.html shows */
   [data-slot$="dialog-backdrop"] { position:fixed; inset:0; background:rgba(0,0,0,.35); }
-  .dialog h2 { display:block; margin:0 0 16px; font-size:20px; font-weight:700; }
-  .dialog p { margin:0 0 16px; }
+  .dialog :is(ui-dialog-title, ui-alert-dialog-title) { display:block; margin:0 0 16px; font-size:20px; font-weight:700; }
+  .dialog ui-alert-dialog-description { display:block; margin:0 0 16px; }
   ui-field { display:block; margin-bottom:12px; font-size:14px; }
   ui-field-label { display:block; margin-bottom:4px; }
   .error { display:block; color:var(--err); font-size:13px; margin-top:4px; }
@@ -80,6 +81,8 @@
   .combo { display:flex; justify-content:space-between; align-items:center; width:100%; padding:8px 10px; text-align:left; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; cursor:pointer; transition:border-color .15s ease-out; }
   .combo::after { content:''; width:7px; height:7px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
   .combo[data-open]::after { transform:translateY(2px) rotate(-135deg); }
+  /* focus moves into the list while it is open; crm.html's combobox keeps it, so the ring stays on the trigger for keyboard users */
+  ui-select:has(ui-select-item:focus-visible) .combo { outline:2px solid var(--accent); outline-offset:1px; }
   /* ui-select content: the mock's .listbox */
   .listbox { margin:0; padding:4px; min-width:var(--anchor-width); background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); box-shadow:0 8px 24px rgba(0,0,0,.14); color:var(--fg); font-size:15px; }
   .listbox ui-select-item { display:block; padding:6px 10px; border-radius:4px; cursor:pointer; outline:none; } /* the fill below marks it */
@@ -126,9 +129,9 @@
   .dev-menu { margin:0; padding:4px; background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); box-shadow:0 8px 24px rgba(0,0,0,.14); font-size:14px; }
   .dev-menu ui-menu-item { display:block; padding:6px 10px; border-radius:4px; cursor:pointer; outline:none; }
   .dev-menu ui-menu-item[data-highlighted] { background:var(--accent); color:#fff; }
-  .dialog.dev-panel { inset:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto; margin:0; height:auto; max-height:none; width:min(520px, calc(100vw - 32px)); padding:16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; font-size:13px; }
+  .dialog.dev-panel { color:var(--fg); box-shadow:0 12px 40px rgba(0,0,0,.2); inset:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto; margin:0; height:auto; max-height:none; width:min(520px, calc(100vw - 32px)); padding:16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; font-size:13px; }
   .dev-panel .dev-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  .dev-panel ui-dialog-title { flex:1; font-size:17px; font-weight:700; }
+  .dev-panel ui-dialog-title { flex:1; margin:0; font-size:17px; font-weight:700; }
   .dev-panel button { padding:4px 10px; font-size:13px; }
   .dev-panel h2 { margin:4px 0 0; font-size:13px; color:var(--muted); font-weight:600; }
   .dev-panel ol { margin:0; padding:0; list-style:none; overflow:auto; border:1px solid var(--line); border-radius:var(--radius-control); font:12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -179,7 +182,7 @@
   <p class="sr-only" id="live" role="status"></p>
   <div class="pager" id="pager">
     <p id="range"></p>
-    <ui-pagination class="pages" id="pagination" aria-label="Pagination" page-size="10">
+    <ui-pagination class="pages" id="pagination" aria-label="Pagination" page-size="10" boundaries="999"><!-- every page listed, as crm.html does; shortcut: no ellipses, drop boundaries once lists pass ~10 pages -->
       <ui-pagination-list>
         <ui-pagination-item><ui-pagination-previous><button type="button">Previous</button></ui-pagination-previous></ui-pagination-item>
         <template><ui-pagination-item><ui-pagination-link><button type="button"></button></ui-pagination-link></ui-pagination-item></template>
@@ -192,7 +195,7 @@
 
 <ui-dialog id="dialog">
   <ui-dialog-backdrop hidden></ui-dialog-backdrop>
-  <ui-dialog-content class="dialog" initial-focus="input[name=name]" hidden>
+  <ui-dialog-content class="dialog" initial-focus="none" hidden>
     <ui-dialog-title id="form-title">Add client</ui-dialog-title>
     <form id="form">
       <ui-field>
@@ -404,6 +407,7 @@ function render() {
   }
   pagination.setAttribute('total', list.length);
   pagination.page = page; // a property write fires no pagechange
+  pagination.querySelectorAll('ui-pagination-link').forEach(l => l.firstElementChild?.setAttribute('aria-label', 'Page ' + l.getAttribute('page'))); // crm.html's names
   $('range').textContent = `Showing ${start + 1}–${start + shown.length} of ${list.length}`;
   // one live region: the pager is hidden when the list is empty, so it can't carry the news
   $('live').textContent = list.length ? $('range').textContent : empty.querySelector('p').textContent;
@@ -434,6 +438,7 @@ function openForm(c) {
   for (const k of ['name', 'company', 'email', 'phone']) f[k].value = editing?.[k] || '';
   statusSel.value = editing?.status || 'Lead';
   dialog.api.open();
+  f.name.focus(); // ourselves, not initial-focus: that selects the name's text, crm.html leaves the caret at the end
 }
 $('add-btn').addEventListener('action', () => openForm());
 
