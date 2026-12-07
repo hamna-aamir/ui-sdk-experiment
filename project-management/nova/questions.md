@@ -10,3 +10,6 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 ## Answered
 
 <!-- - <YYYY-MM-DD> · <id> · <question> → <name>: "<their words>" -->
+
+## Open
+- 2026-12-07 · R-001 · Who besides Hamna Amir can review R-001 at team review? (the team has one person, who is also the requester)

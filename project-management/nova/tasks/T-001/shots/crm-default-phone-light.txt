@@ -1,0 +1,3 @@
+width 390 · faults: none (THEAD is visually hidden on purpose at phone width; rows show their own labels)
+first card (long name/email): width 358 height 229 · cells: Name=373, Company=373, Email=373, Phone=373, Status=373 · column header row height: 1
+form at 390: left 18 right 372 · page wider: false

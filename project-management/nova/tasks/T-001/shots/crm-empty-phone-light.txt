@@ -1,0 +1,5 @@
+  - searchbox "Search clients" [ref=e304]
+  - generic
+    - paragraph
+      - StaticText "No clients yet."
+    - button "Add client" [ref=e307]

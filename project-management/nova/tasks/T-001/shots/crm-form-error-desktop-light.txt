@@ -1,0 +1,27 @@
+- dialog "Add client"
+  - form
+    - heading "Add client" [level=2, ref=e64]
+    - LabelText
+      - StaticText "Name *"
+      - textbox "Name *" [required, ref=e67]: Test Person
+        - StaticText "Test Person"
+    - LabelText
+      - StaticText "Company"
+      - textbox "Company" [ref=e68]
+    - LabelText
+      - StaticText "Email *"
+      - textbox "Email * Enter a valid email, like name@company.com" [required, ref=e69]: bad-email
+        - StaticText "bad-email"
+      - StaticText "Enter a valid email, like name@company.com"
+    - LabelText
+      - StaticText "Phone"
+      - textbox "Phone" [ref=e70]
+    - LabelText
+      - StaticText "Status"
+      - combobox "Status" [expanded=false, ref=e71]: Lead
+        - MenuListPopup
+          - option "Lead" [selected, ref=e72]
+          - option "Active" [ref=e73]
+          - option "Inactive" [ref=e74]
+    - button "Cancel" [ref=e65]
+    - button "Save" [ref=e66]

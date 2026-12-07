@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients · CRM</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --bg:#fafafa; --accent:#2b59c3; --err:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  h1 { margin:0; font-size:24px; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input, select { font:inherit; width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+  #search { margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; table-layout:fixed; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; vertical-align:top; }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  .status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:13px; }
+  .Lead { background:#fff4d6; color:#7a5200; }
+  .Active { background:#dcf3e2; color:#1d6b35; }
+  .Inactive { background:#eee; color:#555; }
+  .empty { padding:32px 16px; text-align:center; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .empty p { margin:0 0 12px; }
+  dialog { border:none; border-radius:10px; padding:24px; width:min(440px, calc(100vw - 32px)); }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  dialog h2 { margin:0 0 16px; font-size:20px; }
+  label { display:block; margin-bottom:12px; font-size:14px; }
+  label span { display:block; margin-bottom:4px; }
+  .error { color:var(--err); font-size:13px; min-height:0; display:block; margin-top:4px; }
+  .error:empty { display:none; }
+  input[aria-invalid="true"] { border-color:var(--err); }
+  .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+
+  /* Phone: rows become stacked cards so nothing scrolls sideways */
+  @media (max-width: 640px) {
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    table, tbody, tr, td { display:block; width:100%; }
+    table { border:none; background:none; }
+    tr { background:#fff; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; padding:6px 0; }
+    td { border:none; padding:4px 12px; display:grid; grid-template-columns:84px 1fr; gap:8px; }
+    td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clients</h1>
+    <button class="primary" type="button" id="add-btn">Add client</button>
+  </header>
+  <input id="search" type="search" placeholder="Search by name, company or email" aria-label="Search clients">
+  <table id="table">
+    <thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<dialog id="dialog" aria-labelledby="form-title">
+  <form id="form" novalidate>
+    <h2 id="form-title">Add client</h2>
+    <label><span>Name *</span><input name="name" required autocomplete="off"><small class="error" id="name-error"></small></label>
+    <label><span>Company</span><input name="company" autocomplete="off"></label>
+    <label><span>Email *</span><input name="email" type="email" required autocomplete="off"><small class="error" id="email-error"></small></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="off"></label>
+    <label><span>Status</span>
+      <select name="status"><option>Lead</option><option>Active</option><option>Inactive</option></select>
+    </label>
+    <div class="actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY = 'crm.clients';
+const SAMPLE = [
+  { name: 'Ayesha Khan', company: 'Northwind Traders', email: 'ayesha@northwind.com', phone: '+1 415 555 0101', status: 'Active' },
+  { name: 'Daniel Ortiz', company: 'Bluepeak Labs', email: 'daniel.ortiz@bluepeak.io', phone: '+1 212 555 0144', status: 'Lead' },
+  { name: 'Mei Chen', company: 'Harbor & Co.', email: 'mei@harborco.com', phone: '+44 20 7946 0958', status: 'Active' },
+  { name: 'Omar Farouk', company: 'Sandline Logistics', email: 'omar@sandline.ae', phone: '+971 4 555 0199', status: 'Inactive' },
+  { name: 'Sofia Rossi', company: 'Verde Studio', email: 'sofia.rossi@verdestudio.it', phone: '+39 02 555 0123', status: 'Lead' },
+];
+
+// localStorage can throw (private mode, file:// in some browsers): fall back to memory for the visit.
+function load() {
+  try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : SAMPLE.slice(); }
+  catch { return SAMPLE.slice(); }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(clients)); } catch {} }
+
+let clients = load();
+const $ = id => document.getElementById(id);
+const rows = $('rows'), table = $('table'), empty = $('empty'), search = $('search');
+const dialog = $('dialog'), form = $('form'), f = form.elements;
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const list = clients.filter(c => [c.name, c.company, c.email].some(v => (v || '').toLowerCase().includes(q)));
+  rows.replaceChildren(...list.map(c => {
+    const tr = document.createElement('tr');
+    for (const [label, key] of [['Name','name'],['Company','company'],['Email','email'],['Phone','phone'],['Status','status']]) {
+      const td = document.createElement('td');
+      td.dataset.label = label;
+      if (key === 'status') {
+        const b = document.createElement('span');
+        b.className = 'status ' + c.status;
+        b.textContent = c.status;
+        td.append(b);
+      } else td.textContent = c[key] || '';
+      tr.append(td);
+    }
+    return tr;
+  }));
+  table.hidden = list.length === 0;
+  empty.hidden = list.length > 0;
+  if (!list.length) {
+    empty.innerHTML = clients.length ? '<p>No clients found</p>'
+      : '<p>No clients yet.</p><button class="primary" type="button" onclick="openForm()">Add client</button>';
+  }
+}
+
+function setError(field, msg) {
+  f[field].setAttribute('aria-invalid', msg ? 'true' : 'false');
+  $(field + '-error').textContent = msg;
+}
+
+function openForm() {
+  form.reset();
+  setError('name', ''); setError('email', '');
+  dialog.showModal();
+  f.name.focus();
+}
+
+$('add-btn').onclick = openForm;
+$('cancel').onclick = () => dialog.close();
+search.oninput = render;
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const name = f.name.value.trim(), email = f.email.value.trim();
+  setError('name', name ? '' : 'Name is required');
+  setError('email', !email ? 'Email is required' : f.email.validity.valid ? '' : 'Enter a valid email, like name@company.com');
+  if (!name || !email || !f.email.validity.valid) return (name ? f.email : f.name).focus();
+  clients.unshift({ name, email, company: f.company.value.trim(), phone: f.phone.value.trim(), status: f.status.value });
+  save();
+  dialog.close();
+  search.value = '';
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

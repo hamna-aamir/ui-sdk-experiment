@@ -1,0 +1,14 @@
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e4]
+        - columnheader "Company" [ref=e5]
+        - columnheader "Email" [ref=e6]
+        - columnheader "Phone" [ref=e7]
+        - columnheader "Status" [ref=e8]
+    - rowgroup
+      - row
+        - cell "Mei Chen" [ref=e34]
+        - cell "Harbor & Co." [ref=e35]
+        - cell "mei@harborco.com" [ref=e36]
+        - cell "+44 20 7946 0958" [ref=e37]
+        - cell "Active" [ref=e38]
