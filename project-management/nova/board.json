@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T11:10:52.062Z",
+  "generatedAt": "2026-12-07T11:36:52.469Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -596,6 +596,128 @@
         }
       ],
       "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-009",
+      "title": "sdkcrm.html: floating developer menu to view the agent bridge",
+      "type": "feature",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "done: developer menu shows the agent bridge",
+      "summary": "Hamna's words: \"directly add a floating developer menu in the UI SDK HTML and give me an option to view the Agent Bridge of that HTML page.\" Direct build, no PRD (as for T-008). Only sdkcrm.html; never crm.html. A small floating \"Dev\" button (bottom corner) opens a menu; its \"View agent bridge\" item opens a panel that shows what the bridge sees: agent.snapshot() as a readable list (ref, kind, label, value, state, actions), refreshed live or with a Refresh button, plus a log of agent.act / query calls made on the page (steps, result, refusals, person confirmations), and Copy JSON. Built from ui-sdk components (menu, dialog or popover, buttons); no hand-written roles. In the page's existing look.",
+      "brief": "Hamna's words: \"directly add a floating developer menu in the UI SDK HTML and give me an option to view the Agent Bridge of that HTML page.\" Direct build, no PRD (as for T-008). Only sdkcrm.html; never crm.html.\nA small floating \"Dev\" button (bottom corner) opens a menu; its \"View agent bridge\" item opens a panel that shows what the bridge sees: agent.snapshot() as a readable list (ref, kind, label, value, state, actions), refreshed live or with a Refresh button, plus a log of agent.act / query calls made on the page (steps, result, refusals, person confirmations), and Copy JSON. Built from ui-sdk components (menu, dialog or popover, buttons); no hand-written roles. In the page's existing look.",
+      "acceptance": [
+        {
+          "text": "A floating Dev button is on the page at 1440 and 390 and never covers the pager, the Add client button or row actions",
+          "done": false
+        },
+        {
+          "text": "Dev menu → \"View agent bridge\" opens a panel listing agent.snapshot() entries (ref, kind, label, value/state, actions); Refresh (or live update) reflects the page after a search, an open dialog, a page change",
+          "done": false
+        },
+        {
+          "text": "The panel logs each agent.act / agent.query call with its steps and result (ok, refused, needs a person, person said no/allowed)",
+          "done": false
+        },
+        {
+          "text": "Copy JSON copies the current snapshot",
+          "done": false
+        },
+        {
+          "text": "The dev menu and panel are hidden from the agent (data-agent-hidden): agent.snapshot() is the same with and without them",
+          "done": false
+        },
+        {
+          "text": "Keyboard: reachable by Tab, Escape closes, focus returns to the Dev button; built from ui-sdk components",
+          "done": false
+        },
+        {
+          "text": "Every T-008 behaviour still works (person and agent flows)",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-009.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-010",
+      "title": "Compare crm.html (no ui-sdk) and sdkcrm.html (ui-sdk) in practice",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "RESEARCH",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "testing both CRM pages side by side",
+      "summary": "Hamna wants a proper comparison of crm.html (plain HTML/JS, hand-built behaviour) and sdkcrm.html (ui-sdk components + agent bridge), run hands-on, answering: 1. What problems came up while building and testing each version? (from the record: tasks/done/T-001 to T-008, their history.md, Build/QA sections, Log, shots, activity log, git log) 2. Which problems did not occur in the ui-sdk version, or were solved faster because of ui-sdk? 3. What benefits did ui-sdk actually give? 4. ui-sdk's agent-level claims (createAgent bridge: snapshot/act/query, named controls, confirm for risky steps, WebMCP; see the ui-sdk skill and its references/agent-ready.md): were they real in practice? Run both pages through the same script, at 1440 and 390: add, edit, delete (with confirm), search, filter, sort, paginate, empty and no results, invalid email, Escape/cancel, reload persistence; keyboard-only and screen-reader tree for each. Then the agent level: do the same tasks as an agent on each page, crm.html through what an agent without a bridge has (the browser's accessibility tree, clicks and typing) and sdkcrm.html through agent.snapshot/act/query; count steps, failures, ambiguity, guardrails (can an agent delete without a person?). Be fair: sdkcrm.html was built after crm.html's spec, design (T-007) and lessons were settled, so not every difference is ui-sdk's doing; say which differences come from ui-sdk and which from building it second. Put numbers where they exist (lines of code, hand-written ARIA/roles, bugs found per version, rework rounds, tokens per task from the task files, agent steps). Costs too (beta, CDN/esm.sh, internet, bundle size, load time, quirks met).",
+      "brief": "Hamna wants a proper comparison of crm.html (plain HTML/JS, hand-built behaviour) and sdkcrm.html (ui-sdk components + agent bridge), run hands-on, answering:\n1. What problems came up while building and testing each version? (from the record: tasks/done/T-001 to T-008, their history.md, Build/QA sections, Log, shots, activity log, git log)\n2. Which problems did not occur in the ui-sdk version, or were solved faster because of ui-sdk?\n3. What benefits did ui-sdk actually give?\n4. ui-sdk's agent-level claims (createAgent bridge: snapshot/act/query, named controls, confirm for risky steps, WebMCP; see the ui-sdk skill and its references/agent-ready.md): were they real in practice?\nRun both pages through the same script, at 1440 and 390: add, edit, delete (with confirm), search, filter, sort, paginate, empty and no results, invalid email, Escape/cancel, reload persistence; keyboard-only and screen-reader tree for each. Then the agent level: do the same tasks as an agent on each page, crm.html through what an agent without a bridge has (the browser's accessibility tree, clicks and typing) and sdkcrm.html through agent.snapshot/act/query; count steps, failures, ambiguity, guardrails (can an agent delete without a person?).\nBe fair: sdkcrm.html was built after crm.html's spec, design (T-007) and lessons were settled, so not every difference is ui-sdk's doing; say which differences come from ui-sdk and which from building it second. Put numbers where they exist (lines of code, hand-written ARIA/roles, bugs found per version, rework rounds, tokens per task from the task files, agent steps). Costs too (beta, CDN/esm.sh, internet, bundle size, load time, quirks met).\n\nReport with pictures (Hamna, 2026-12-07: \"it will be good if you create me a report at the end with snapshots as well\"): this task takes screenshots even though the profile says shots: none. For each action, a screenshot of both pages side by side at 1440 (and 390 for the phone-specific ones), the result after it, and the Dev panel's agent bridge view (snapshot list and call log) during the agent runs. Also paste short agent.snapshot() / act results as text where they make the point.",
+      "acceptance": [
+        {
+          "text": "Screenshots in tasks/T-010/shots/ (PNG or JPG), each referenced from the report next to the finding it shows",
+          "done": false
+        },
+        {
+          "text": "Every action in the script run on both pages, both widths, with text proof per result",
+          "done": false
+        },
+        {
+          "text": "Agent-level run on both pages with step counts and failures",
+          "done": false
+        },
+        {
+          "text": "The four questions answered with evidence, the ui-sdk-vs-built-second split made explicit",
+          "done": false
+        },
+        {
+          "text": "Report written to project-management/nova/research/crm-vs-sdkcrm.md",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-010.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [
