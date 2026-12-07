@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 11:05 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 11:10 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -12,10 +12,7 @@ _Nothing here._
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-006 | CRM: fix hidden pager, phone status pill, focus and announcements | Hamna Amir | bug | R-001 | 2026-12-07 | waiting on team: review (needs someone other than the requester) |
-| T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | waiting on team: review (needs someone other than the requester) |
+_Nothing here._
 
 ## Client approval
 
@@ -30,6 +27,8 @@ _Nothing here._
 | T-003 | CRM: pagination, sort and filter, edit and delete | Hamna Amir | feature | R-001 | 2026-12-07 | done: pagination, sorting, status filter, edit and delete |
 | T-004 | CRM: row lines and table border broken at the Actions column | Hamna Amir | bug | - | 2026-12-07 | done: table row lines and border line up |
 | T-005 | CRM: audit crm.html for issues | Hamna Amir | chore | R-001 | 2026-12-07 | done: review found 13 issues, now cards T-006 and T-007 |
+| T-006 | CRM: fix hidden pager, phone status pill, focus and announcements | Hamna Amir | bug | R-001 | 2026-12-07 | done and committed |
+| T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | done and committed |
 | T-008 | sdkcrm.html: the client CRM rebuilt with ui-sdk | Hamna Amir | feature | - | 2026-12-07 | done: sdkcrm.html on ui-sdk with the agent bridge |
 
 ## PRDs

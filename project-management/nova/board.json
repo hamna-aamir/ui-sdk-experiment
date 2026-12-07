@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T11:05:25.105Z",
+  "generatedAt": "2026-12-07T11:10:52.062Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -370,14 +370,14 @@
       "title": "CRM: fix hidden pager, phone status pill, focus and announcements",
       "type": "bug",
       "lane": "FAST",
-      "status": "TEAM REVIEW",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "waiting on team: review (needs someone other than the requester)",
+      "note": "done and committed",
       "summary": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "brief": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "acceptance": [
@@ -417,7 +417,7 @@
       "whereToSee": [],
       "approvals": [],
       "history": [],
-      "file": "project-management/nova/tasks/T-006.md",
+      "file": "project-management/nova/tasks/done/T-006.md",
       "shots": [],
       "prdTitle": "A simple client list with an add-client form",
       "moves": [
@@ -432,23 +432,27 @@
         {
           "date": "2026-12-07",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-07"
     },
     {
       "id": "T-007",
       "title": "CRM: visual polish for fields, menu, hover, table corners and phone sizes",
       "type": "bug",
       "lane": "FULL",
-      "status": "TEAM REVIEW",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "waiting on team: review (needs someone other than the requester)",
+      "note": "done and committed",
       "summary": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "brief": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
       "acceptance": [
@@ -491,7 +495,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-007.md",
+      "file": "project-management/nova/tasks/done/T-007.md",
       "shots": [],
       "prdTitle": "A simple client list with an add-client form",
       "moves": [
@@ -506,9 +510,13 @@
         {
           "date": "2026-12-07",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-07"
     },
     {
       "id": "T-008",
