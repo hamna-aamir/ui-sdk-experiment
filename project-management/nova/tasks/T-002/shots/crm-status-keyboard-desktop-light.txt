@@ -1,0 +1,17 @@
+# crm.html · Status · keyboard run (real key presses via orca keypress, state read after each)
+after 4 Tab:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+Enter:
+{'result': '{"open":true,"exp":"true","ad":"status-opt-0","val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+ArrowDown:
+{'result': '{"open":true,"exp":"true","ad":"status-opt-1","val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+Escape:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+Space:
+{'result': '{"open":true,"exp":"true","ad":"status-opt-0","val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+Down Down Enter:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Inactive","shown":"Inactive","sel":"false,false,true","dialog":true,"focus":"status-btn"}'}
+ArrowDown from closed:
+{'result': '{"open":true,"exp":"true","ad":"status-opt-2","val":"Inactive","shown":"Inactive","sel":"false,false,true","dialog":true,"focus":"status-btn"}'}
+Tab away:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Inactive","shown":"Inactive","sel":"false,false,true","dialog":true,"focus":"cancel"}'}

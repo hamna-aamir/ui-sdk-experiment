@@ -1,0 +1,27 @@
+# crm.html · Status · mouse run, save and reopen (real clicks via orca click)
+  click {'id': '0c8c5b2d-76a6-46d3-9fd2-3e6cf675b5fb', 'ok': False, 'error': {'code': 'browser_error', 'message': "Element '#add-btn' is covered by <dialog#dialog> at its click point, so the input would land on that element instead. Dismiss or interact with the covering element first (it is often a dialog, banner, or sticky header)."}, '_meta': {'runtimeId': '8f53ffea-ae40-41c5-9059-bb37a8d5deec'}}
+  click ok
+click combo:
+{'result': '{"open":true,"exp":"true","ad":"status-opt-0","val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"status-btn"}'}
+  click ok
+click Active:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Active","shown":"Active","sel":"false,true,false","dialog":true,"focus":"status-btn"}'}
+  click ok
+click combo again:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Active","shown":"Active","sel":"false,true,false","dialog":true,"focus":"status-btn"}'}
+  click ok
+click outside (dialog title):
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Active","shown":"Active","sel":"false,true,false","dialog":true,"focus":"dialog"}'}
+  click ok
+  click ok
+click combo twice:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Active","shown":"Active","sel":"false,true,false","dialog":true,"focus":"status-btn"}'}
+  click ok
+  click ok
+pick Inactive:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Inactive","shown":"Inactive","sel":"false,false,true","dialog":true,"focus":"status-btn"}'}
+saved row:
+{'result': '{"dialog":false,"first":"Test Person test@x.com Inactive","stored":"Inactive"}'}
+  click ok
+reopen:
+{'result': '{"open":false,"exp":"false","ad":null,"val":"Lead","shown":"Lead","sel":"true,false,false","dialog":true,"focus":"name"}'}

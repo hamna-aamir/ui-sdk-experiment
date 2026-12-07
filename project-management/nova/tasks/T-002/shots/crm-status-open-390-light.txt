@@ -1,0 +1,15 @@
+# crm.html · add-client form · Status menu open, Active highlighted · phone 390
+## Structure (orca snapshot, Status part)
+      - StaticText "Status"
+      - combobox "Status" [expanded=true, ref=e239]: Lead
+        - StaticText "Lead"
+      - listbox "Status" [ref=e240]
+        - option "Lead" [selected, ref=e241]
+        - option "Active" [ref=e242]
+        - option "Inactive" [ref=e243]
+    - button "Cancel" [ref=e233]
+    - button "Save" [ref=e234]
+## Values
+{'result': '["status-btn: color rgb(0, 0, 0) bg rgb(255, 255, 255) font 14px/21px 400 pad 8px 10px radius 6px border 1px solid rgb(204, 204, 204) shadow none","status-list: color rgb(0, 0, 0) bg rgb(255, 255, 255) font 14px/21px 400 pad 4px radius 8px border 1px solid rgb(227, 227, 227) shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px","status-opt-0: color rgb(43, 89, 195) bg rgba(0, 0, 0, 0) font 14px/21px 600 pad 6px 10px radius 4px border 0px none rgb(43, 89, 195) shadow none","status-opt-1: color rgb(0, 0, 0) bg rgb(238, 242, 251) font 14px/21px 400 pad 6px 10px radius 4px border 0px none rgb(0, 0, 0) shadow none"]'}
+## Faults / clipping
+{'result': '{"vw":390,"vh":844,"pageWider":false,"dialog":[18,165,372,679],"combo":[42,564,348,603],"menu":[42,607,348,716],"menuInViewport":true,"optionsOnTop":[true,true,true],"dialogScrolls":false}'}

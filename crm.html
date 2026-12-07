@@ -13,7 +13,7 @@
   h1 { margin:0; font-size:24px; }
   button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  input, select { font:inherit; width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+  input { font:inherit; width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; }
   #search { margin-bottom:16px; }
   table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; table-layout:fixed; }
   th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; vertical-align:top; }
@@ -32,6 +32,15 @@
   .error { color:var(--err); font-size:13px; min-height:0; display:block; margin-top:4px; }
   .error:empty { display:none; }
   input[aria-invalid="true"] { border-color:var(--err); }
+  .combo { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; cursor:pointer; }
+  .combo::after { content:''; width:7px; height:7px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+  .combo[aria-expanded="true"]::after { transform:translateY(2px) rotate(-135deg); }
+  .combo:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  /* fixed, so the dialog's own overflow never clips it */
+  .listbox { position:fixed; z-index:1; margin:0; padding:4px; list-style:none; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.14); }
+  .listbox li { padding:6px 10px; border-radius:4px; cursor:pointer; }
+  .listbox li.active { background:#eef2fb; }
+  .listbox li[aria-selected="true"] { font-weight:600; color:var(--accent); }
   .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
 
   /* Phone: rows become stacked cards so nothing scrolls sideways */
@@ -66,8 +75,12 @@
     <label><span>Company</span><input name="company" autocomplete="off"></label>
     <label><span>Email *</span><input name="email" type="email" required autocomplete="off"><small class="error" id="email-error"></small></label>
     <label><span>Phone</span><input name="phone" type="tel" autocomplete="off"></label>
-    <label><span>Status</span>
-      <select name="status"><option>Lead</option><option>Active</option><option>Inactive</option></select>
+    <label><span id="status-label">Status</span>
+      <input type="hidden" name="status" value="Lead">
+      <div class="combo" id="status-btn" role="combobox" tabindex="0" aria-labelledby="status-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="status-list">Lead</div>
+      <ul class="listbox" id="status-list" role="listbox" aria-labelledby="status-label" hidden>
+        <li role="option" id="status-opt-0">Lead</li><li role="option" id="status-opt-1">Active</li><li role="option" id="status-opt-2">Inactive</li>
+      </ul>
     </label>
     <div class="actions">
       <button type="button" id="cancel">Cancel</button>
@@ -129,8 +142,52 @@ function setError(field, msg) {
   $(field + '-error').textContent = msg;
 }
 
+// Status: select-only combobox (WAI-ARIA APG), so the menu is styled instead of the system popup.
+const statusBtn = $('status-btn'), statusList = $('status-list'), opts = [...statusList.children];
+let active = 0;
+function setStatus(v) {
+  f.status.value = statusBtn.textContent = v;
+  opts.forEach(o => o.setAttribute('aria-selected', o.textContent === v));
+}
+function setActive(i) {
+  active = i;
+  opts.forEach((o, j) => o.classList.toggle('active', j === i));
+  statusBtn.setAttribute('aria-activedescendant', opts[i].id);
+}
+function openList() {
+  statusList.hidden = false;
+  const r = statusBtn.getBoundingClientRect(), h = statusList.offsetHeight;
+  const up = innerHeight - r.bottom < h + 8 && r.top > h + 8;
+  Object.assign(statusList.style, { left: r.left + 'px', width: r.width + 'px', top: (up ? r.top - h - 4 : r.bottom + 4) + 'px' });
+  statusBtn.setAttribute('aria-expanded', 'true');
+  setActive(opts.findIndex(o => o.textContent === f.status.value));
+}
+function closeList() {
+  statusList.hidden = true;
+  statusBtn.setAttribute('aria-expanded', 'false');
+  statusBtn.removeAttribute('aria-activedescendant');
+}
+statusBtn.onclick = () => statusList.hidden ? openList() : closeList();
+statusBtn.onblur = closeList; // covers click outside and Tab away
+statusBtn.onkeydown = e => {
+  const k = e.key;
+  if (statusList.hidden) {
+    if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(k)) { e.preventDefault(); openList(); }
+    return;
+  }
+  if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); setActive((active + (k === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length); }
+  else if (k === 'Home' || k === 'End') { e.preventDefault(); setActive(k === 'Home' ? 0 : opts.length - 1); }
+  else if (k === 'Enter' || k === ' ') { e.preventDefault(); setStatus(opts[active].textContent); closeList(); }
+  else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); closeList(); } // keeps the dialog open
+};
+statusList.onmousedown = e => e.preventDefault(); // keep focus on the combobox
+opts.forEach((o, i) => { o.onclick = () => { setStatus(o.textContent); closeList(); }; o.onmousemove = () => setActive(i); });
+dialog.addEventListener('scroll', closeList);
+setStatus('Lead');
+
 function openForm() {
   form.reset();
+  setStatus('Lead'); closeList();
   setError('name', ''); setError('email', '');
   dialog.showModal();
   f.name.focus();
