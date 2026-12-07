@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T09:53:50.731Z",
+  "generatedAt": "2026-12-07T10:01:07.496Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -121,6 +121,136 @@
         }
       ],
       "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-002",
+      "title": "CRM: custom status dropdown instead of the native one",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "done: status field uses a custom dropdown",
+      "summary": "Hamna's words: \"the dropdown menu should not ba native/system\". Same arrangement as T-001: reviews skipped at Hamna's request, still in one self-contained crm.html with no libraries.",
+      "brief": "Hamna's words: \"the dropdown menu should not ba native/system\". Same arrangement as T-001: reviews skipped at Hamna's request, still in one self-contained crm.html with no libraries.",
+      "acceptance": [
+        {
+          "text": "The Status field in the add-client form is a custom dropdown styled like the rest of the page, with no native <select> popup",
+          "done": false
+        },
+        {
+          "text": "Mouse: click opens, click an option picks it and closes, click outside closes",
+          "done": false
+        },
+        {
+          "text": "Keyboard: Tab focuses it, Enter/Space/ArrowDown open, arrows move, Enter picks, Escape closes the menu only (not the whole form)",
+          "done": false
+        },
+        {
+          "text": "Screen readers: listbox pattern (role, aria-expanded, aria-selected)",
+          "done": false
+        },
+        {
+          "text": "The picked status is saved with the client; default stays as before; the form resets it on reopen",
+          "done": false
+        },
+        {
+          "text": "Fits at 390 wide; the menu isn't clipped by the dialog",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-002.md",
+      "shots": [],
+      "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-003",
+      "title": "CRM: pagination, sort and filter, edit and delete",
+      "type": "feature",
+      "lane": "QUICK",
+      "status": "BUILD",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "adding pagination, sorting, status filter, edit and delete to crm.html",
+      "summary": "Hamna's words: \"create it a propr page like pagination etc\". She chose (2026-12-07): pagination, sort and filter, edit and delete; about 40 sample clients. No app layout or sidebar. Same arrangement as T-001: reviews skipped at Hamna's request; still one self-contained crm.html, no libraries. Starts after T-002 (custom status dropdown); reuse that dropdown for the status filter.",
+      "brief": "Hamna's words: \"create it a propr page like pagination etc\". She chose (2026-12-07): pagination, sort and filter, edit and delete; about 40 sample clients. No app layout or sidebar. Same arrangement as T-001: reviews skipped at Hamna's request; still one self-contained crm.html, no libraries. Starts after T-002 (custom status dropdown); reuse that dropdown for the status filter.",
+      "acceptance": [
+        {
+          "text": "About 40 sample clients on first visit (existing saved data is kept, not overwritten)",
+          "done": false
+        },
+        {
+          "text": "Pagination: 10 per page, previous/next and page numbers, \"Showing 1–10 of 40\"; disabled at the ends",
+          "done": false
+        },
+        {
+          "text": "Search, filter and sort reset to page 1; deleting the last row on a page goes back a page",
+          "done": false
+        },
+        {
+          "text": "Sort: clicking a column header sorts ascending, then descending, with an arrow and aria-sort",
+          "done": false
+        },
+        {
+          "text": "Filter by status (All, Lead, Active, Inactive) with the custom dropdown; works together with search",
+          "done": false
+        },
+        {
+          "text": "Edit: a row action opens the same form filled in; Save updates that client in place",
+          "done": false
+        },
+        {
+          "text": "Delete: a row action asks for confirmation; confirming removes it, cancel keeps it",
+          "done": false
+        },
+        {
+          "text": "Every change is kept after a refresh; works at 390 wide, row actions reachable by keyboard",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-003.md",
+      "shots": [],
+      "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [
