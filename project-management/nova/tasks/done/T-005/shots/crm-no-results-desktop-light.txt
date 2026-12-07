@@ -1,0 +1,20 @@
+# no results, search 'zzz', viewport 1154 (layout capped at main max-width 1100, same as 1440)
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e4]
+    - button "Add client" [ref=e5]
+  - searchbox "Search clients" [ref=e1]: zzz
+    - StaticText "zzz"
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e2]: All
+    - StaticText "All"
+  - paragraph
+    - StaticText "No clients found"
+  - navigation "Pagination" [ref=e3]
+    - paragraph
+      - StaticText "Showing 1–0 of 0"
+    - button "Previous" [disabled, ref=e6]
+    - button "Page 1" [ref=e103]
+      - StaticText "1"
+    - button "Next" [disabled, ref=e7]
+{"table":{"hidden":true,"display":"none"},"pager":{"hidden":true,"display":"flex"},"empty":{"hidden":false,"display":"block"},"range":"Showing 1–0 of 0"}

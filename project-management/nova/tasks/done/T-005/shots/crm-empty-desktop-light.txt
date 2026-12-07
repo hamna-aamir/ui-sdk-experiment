@@ -1,0 +1,21 @@
+# empty list (storage '[]')
+- main
+  - sectionheader
+    - heading "Clients" [level=1, ref=e107]
+    - button "Add client" [ref=e108] hint="id:add-btn"
+  - searchbox "Search clients" [ref=e104]
+  - StaticText "Status"
+  - combobox "Status" [expanded=false, ref=e105]: All
+    - StaticText "All"
+  - generic
+    - paragraph
+      - StaticText "No clients yet."
+    - button "Add client" [ref=e109]
+  - navigation "Pagination" [ref=e106]
+    - paragraph
+      - StaticText "Showing 1–0 of 0"
+    - button "Previous" [disabled, ref=e110]
+    - button "Page 1" [ref=e112]
+      - StaticText "1"
+    - button "Next" [disabled, ref=e111]
+{"pagerDisplay":"flex","pagerHidden":true,"range":"Showing 1–0 of 0","live":"polite"}

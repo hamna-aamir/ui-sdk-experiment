@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:09:58.110Z",
+  "generatedAt": "2026-12-07T10:15:57.887Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -315,15 +315,15 @@
       "id": "T-005",
       "title": "CRM: audit crm.html for issues",
       "type": "chore",
-      "lane": "QUICK",
-      "status": "BUILD QA",
-      "column": "in-progress",
+      "lane": "FULL",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "full review of crm.html in progress",
+      "note": "done: review found 13 issues, now cards T-006 and T-007",
       "summary": "Hamna's words: \"fix a little bit of issues\" then \"run check i have no issues\" (she has no list; 2026-12-07 she confirmed: the reviewer finds them). A full review of crm.html after T-004 lands: layout and visual polish at 1440 and 390, every state (default, empty, no results, form errors, edit, delete confirm, pagination ends, dropdown open), keyboard and screen-reader basics, against R-001 and T-002/T-003's acceptance. Findings become fix cards.",
       "brief": "Hamna's words: \"fix a little bit of issues\" then \"run check i have no issues\" (she has no list; 2026-12-07 she confirmed: the reviewer finds them). A full review of crm.html after T-004 lands: layout and visual polish at 1440 and 390, every state (default, empty, no results, form errors, edit, delete confirm, pagination ends, dropdown open), keyboard and screen-reader basics, against R-001 and T-002/T-003's acceptance. Findings become fix cards.",
       "acceptance": [
@@ -334,8 +334,153 @@
       ],
       "whereToSee": [],
       "approvals": [],
+      "history": [
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "Hamna Amir: \"although you are creating html but do your normal process\". From here crm.html work goes through the stations; this audit's findings become FULL or FAST cards."
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "NOVA · T-005 · Check job: 11% · 106k context · 2.8M processed · 32 calls · station 7: all 13 findings answered: B-R1, B-O1-3, B-Y1, B-Y2, B-Y5 → T-006 (FAST); B-O4, B-O5, B-Y3, B-Y4, B-Y6, B-Y7 → T-007 (FULL)"
+        }
+      ],
+      "file": "project-management/nova/tasks/done/T-005.md",
+      "shots": [],
+      "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-07"
+    },
+    {
+      "id": "T-006",
+      "title": "CRM: fix hidden pager, phone status pill, focus and announcements",
+      "type": "bug",
+      "lane": "FAST",
+      "status": "BUILD",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "fixing the stuck pager and a few behaviour bugs in crm.html",
+      "summary": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
+      "brief": "FAST: no visual design change, the page should behave as already designed. From the T-005 audit: B-R1, B-O1, B-O2, B-O3, B-Y1, B-Y2, B-Y5. Lane FAST: B-O1 restores the desktop pill look on phones; the rest is behaviour and markup.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
+      "acceptance": [
+        {
+          "text": "B-R1 · No results and empty list: pager and (phone) sort chips are gone, proven by computed display, not the attribute",
+          "done": false
+        },
+        {
+          "text": "B-O1 · On the phone the status pill hugs its text as on desktop",
+          "done": false
+        },
+        {
+          "text": "B-O2 · After adding from the empty state, focus is on a visible control (the new row's Edit)",
+          "done": false
+        },
+        {
+          "text": "B-O3 · No results and empty list are announced to screen readers (live region)",
+          "done": false
+        },
+        {
+          "text": "B-Y1 · An email without a dot in the domain (a@b) is refused with the field error",
+          "done": false
+        },
+        {
+          "text": "B-Y2 · Field errors are linked by aria-describedby, not part of the field's name",
+          "done": false
+        },
+        {
+          "text": "B-Y5 · The Status field is valid HTML (no div/ul inside a label); the visible label still names the combobox",
+          "done": false
+        },
+        {
+          "text": "Everything T-002/T-003/T-004 checked still works (add, edit, delete, sort, filter, pagination, reload)",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
       "history": [],
-      "file": "project-management/nova/tasks/T-005.md",
+      "file": "project-management/nova/tasks/T-006.md",
+      "shots": [],
+      "prdTitle": "A simple client list with an add-client form",
+      "moves": [
+        {
+          "date": "2026-12-07",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-007",
+      "title": "CRM: visual polish for fields, menu, hover, table corners and phone sizes",
+      "type": "bug",
+      "lane": "FULL",
+      "status": "DESIGN",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-07",
+      "updated": "2026-12-07",
+      "note": "design for field borders, menu highlight, hover states and phone sizes",
+      "summary": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390. Findings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
+      "brief": "FULL: visual design changes. From the T-005 audit: B-O4 (field borders 1.6:1, need 3:1), B-O5 (active menu option 1.12:1), B-Y3 (empty Company/Phone on phone cards), B-Y4 (table ignores its 8px radius), B-Y6 (no hover states), B-Y7 (phone row buttons 28px, sort chips 30px). Pixel designs these as mock-ups of crm.html (project-management/nova/tasks/T-007/mockups/), not in crm.html itself, at 1440 and 390.\nFindings in full, with evidence and suggested fixes: project-management/nova/tasks/done/T-005.md, ## Build QA.",
+      "acceptance": [
+        {
+          "text": "B-O4 · Input and combobox borders at least 3:1 against white, as a token in :root",
+          "done": false
+        },
+        {
+          "text": "B-O5 · The highlighted menu option is clearly visible (at least 3:1 indicator)",
+          "done": false
+        },
+        {
+          "text": "B-Y3 · Empty Company or Phone on phone cards has a decided look (hidden or a dash)",
+          "done": false
+        },
+        {
+          "text": "B-Y4 · Table corners match the rounded boxes beside it",
+          "done": false
+        },
+        {
+          "text": "B-Y6 · Buttons, sort headers and rows have a hover state",
+          "done": false
+        },
+        {
+          "text": "B-Y7 · Phone row buttons and sort chips at least 36px tall",
+          "done": false
+        },
+        {
+          "text": "Every state shown: default, hover, focus, menu open, empty, no results, form errors, at 1440 and 390",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-007.md",
       "shots": [],
       "prdTitle": "A simple client list with an add-client form",
       "moves": [
@@ -382,9 +527,14 @@
           "date": "2026-12-07",
           "stage": "",
           "text": "Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001"
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "",
+          "text": "Hamna Amir asked for the normal process from now on (\"although you are creating html but do your normal process\"); T-001 to T-004 were built without design, QA or team review"
         }
       ],
-      "body": "# A simple client list with an add-client form\n\n- **Id:** R-001\n- **Status:** built\n- **Summary:** See all clients in one list, search it, and add a new client from a form on the same page.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-07: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\"\n- **Module:** clients\n- **Opened:** 2026-12-07\n- **Updated:** 2026-12-07\n\n## Problem\nThere is no place to see the clients we work with or to add a new one. A single, simple page should do both, without a multi-page app.\n\n## Scope\n- One HTML file (`crm.html`), plain HTML, CSS and JavaScript, that opens in a browser with no install or build.\n- A client list and an add-client form on the same page.\n- Clients are kept in the browser's local storage.\n\n## Out of scope\n- Other pages (client detail, settings, log-in), a server or database, editing or deleting clients, import or export.\n\n## Requirements\n### 1. Client list\nA table of clients: name, company, email, phone and status (Lead, Active, Inactive).\nAcceptance:\n- [ ] The page opens from the file and shows the list with those five columns.\n- [ ] On the first visit the list holds 5 sample clients.\n- [ ] On a phone (390 wide) the list stays readable without scrolling sideways.\n\n### 2. Search\nA search box above the list.\nAcceptance:\n- [ ] Typing filters the list by name, company or email as you type.\n- [ ] No match shows a \"No clients found\" message.\n\n### 3. Add a client\nAn \"Add client\" button opens a form on the same page: name, company, email, phone, status.\nAcceptance:\n- [ ] Name and email are required; an invalid email shows a message by the field and the client is not added.\n- [ ] Saving adds the client to the top of the list and closes the form.\n- [ ] Cancel (or Escape) closes the form without adding anything.\n\n### 4. Kept after a refresh\nAcceptance:\n- [ ] A client added, then a page refresh: the client is still in the list.\n\n## States\n- Empty list (all clients removed from storage): a message with the \"Add client\" button.\n- No search results: \"No clients found\".\n- Form errors: shown by each field.\n\n## Edge cases\n- Long names and emails wrap or truncate without breaking the table.\n- Local storage unavailable: the page still works for the visit.\n\n## Open questions\n- Should added clients survive a refresh? (asked 2026-12-07) → Yes, kept in the browser.\n- One plain HTML file or the project's Vite + React stack? (asked 2026-12-07) → One plain HTML file.\n- Sample clients? (asked 2026-12-07) → 5 sample clients.\n- Mock-up before building? (asked 2026-12-07) → Hamna asked to build straight away.\n\n## Approvals\n\n## Cards\n- T-001 · Single-file CRM: client list and add-client form\n\n## History\n- 2026-12-07 · drafted from chat for Hamna Amir\n- 2026-12-07 · team · Hamna Amir (the requester) offered to approve it herself; not counted, a requester cannot approve their own PRD at team review\n- 2026-12-07 · Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001",
+      "body": "# A simple client list with an add-client form\n\n- **Id:** R-001\n- **Status:** built\n- **Summary:** See all clients in one list, search it, and add a new client from a form on the same page.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-07: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\"\n- **Module:** clients\n- **Opened:** 2026-12-07\n- **Updated:** 2026-12-07\n\n## Problem\nThere is no place to see the clients we work with or to add a new one. A single, simple page should do both, without a multi-page app.\n\n## Scope\n- One HTML file (`crm.html`), plain HTML, CSS and JavaScript, that opens in a browser with no install or build.\n- A client list and an add-client form on the same page.\n- Clients are kept in the browser's local storage.\n\n## Out of scope\n- Other pages (client detail, settings, log-in), a server or database, editing or deleting clients, import or export.\n\n## Requirements\n### 1. Client list\nA table of clients: name, company, email, phone and status (Lead, Active, Inactive).\nAcceptance:\n- [ ] The page opens from the file and shows the list with those five columns.\n- [ ] On the first visit the list holds 5 sample clients.\n- [ ] On a phone (390 wide) the list stays readable without scrolling sideways.\n\n### 2. Search\nA search box above the list.\nAcceptance:\n- [ ] Typing filters the list by name, company or email as you type.\n- [ ] No match shows a \"No clients found\" message.\n\n### 3. Add a client\nAn \"Add client\" button opens a form on the same page: name, company, email, phone, status.\nAcceptance:\n- [ ] Name and email are required; an invalid email shows a message by the field and the client is not added.\n- [ ] Saving adds the client to the top of the list and closes the form.\n- [ ] Cancel (or Escape) closes the form without adding anything.\n\n### 4. Kept after a refresh\nAcceptance:\n- [ ] A client added, then a page refresh: the client is still in the list.\n\n## States\n- Empty list (all clients removed from storage): a message with the \"Add client\" button.\n- No search results: \"No clients found\".\n- Form errors: shown by each field.\n\n## Edge cases\n- Long names and emails wrap or truncate without breaking the table.\n- Local storage unavailable: the page still works for the visit.\n\n## Open questions\n- Should added clients survive a refresh? (asked 2026-12-07) → Yes, kept in the browser.\n- One plain HTML file or the project's Vite + React stack? (asked 2026-12-07) → One plain HTML file.\n- Sample clients? (asked 2026-12-07) → 5 sample clients.\n- Mock-up before building? (asked 2026-12-07) → Hamna asked to build straight away.\n\n## Approvals\n\n## Cards\n- T-001 · Single-file CRM: client list and add-client form\n\n## History\n- 2026-12-07 · drafted from chat for Hamna Amir\n- 2026-12-07 · team · Hamna Amir (the requester) offered to approve it herself; not counted, a requester cannot approve their own PRD at team review\n- 2026-12-07 · Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001\n- 2026-12-07 · Hamna Amir asked for the normal process from now on (\"although you are creating html but do your normal process\"); T-001 to T-004 were built without design, QA or team review",
       "file": "project-management/requirements/modules/clients/features/R-001-client-list.md",
       "moves": [
         {

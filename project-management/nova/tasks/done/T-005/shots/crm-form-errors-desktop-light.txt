@@ -1,0 +1,23 @@
+- dialog "Add client"
+  - form
+    - heading "Add client" [level=2, ref=e113]
+    - LabelText
+      - StaticText "Name *"
+      - textbox "Name * Name is required" [required, ref=e116]
+      - StaticText "Name is required"
+    - LabelText
+      - StaticText "Company"
+      - textbox "Company" [ref=e117]
+    - LabelText
+      - StaticText "Email *"
+      - textbox "Email * Email is required" [required, ref=e118]
+      - StaticText "Email is required"
+    - LabelText
+      - StaticText "Phone"
+      - textbox "Phone" [ref=e119]
+    - LabelText
+      - StaticText "Status"
+      - combobox "Status" [expanded=false, ref=e120]: Lead
+        - StaticText "Lead"
+    - button "Cancel" [ref=e114]
+# empty-state Add client → name 'Test Person', email 'abc' → 'Enter a valid email…'; email 'a@b' → saved, dialog closed; storage emails: ["a@b"]; activeElement after close: BODY

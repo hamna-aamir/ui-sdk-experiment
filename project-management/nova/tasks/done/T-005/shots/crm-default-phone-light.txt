@@ -1,0 +1,3 @@
+# phone, iPhone 15 emulation 393x852 (closest preset to 390)
+{"vw":393,"faults":"none"}
+{"statusCell":359,"pillW":243,"pillDisplay":"block","rowBtnH":[28,28],"sortChipH":[30,30,30,30,30],"pageBtnH":37,"comboH":41,"searchH":41,"tableRole":"TABLE"}

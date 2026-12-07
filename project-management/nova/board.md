@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 10:09 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 10:15 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,8 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-005 | CRM: audit crm.html for issues | Hamna Amir | chore | R-001 | 2026-12-07 | full review of crm.html in progress |
+| T-006 | CRM: fix hidden pager, phone status pill, focus and announcements | Hamna Amir | bug | R-001 | 2026-12-07 | fixing the stuck pager and a few behaviour bugs in crm.html |
+| T-007 | CRM: visual polish for fields, menu, hover, table corners and phone sizes | Hamna Amir | bug | R-001 | 2026-12-07 | design for field borders, menu highlight, hover states and phone sizes |
 
 ## In review
 
@@ -28,6 +29,7 @@ _Nothing here._
 | T-002 | CRM: custom status dropdown instead of the native one | Hamna Amir | chore | R-001 | 2026-12-07 | done: status field uses a custom dropdown |
 | T-003 | CRM: pagination, sort and filter, edit and delete | Hamna Amir | feature | R-001 | 2026-12-07 | done: pagination, sorting, status filter, edit and delete |
 | T-004 | CRM: row lines and table border broken at the Actions column | Hamna Amir | bug | - | 2026-12-07 | done: table row lines and border line up |
+| T-005 | CRM: audit crm.html for issues | Hamna Amir | chore | R-001 | 2026-12-07 | done: review found 13 issues, now cards T-006 and T-007 |
 
 ## PRDs
 

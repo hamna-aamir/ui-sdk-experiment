@@ -1,0 +1,18 @@
+# phone 393, search 'zzz'
+{"table":{"hidden":true,"display":"block","h":65},"pager":{"hidden":true,"display":"flex","h":37},"empty":{"hidden":false,"display":"block","h":101},"range":"Showing 1–0 of 0"}
+  - table
+    - rowgroup
+      - row
+        - columnheader "Name" [ref=e708]
+          - button "Name" [ref=e774]
+        - columnheader "Company" [ref=e709]
+          - button "Company" [ref=e775]
+        - columnheader "Email" [ref=e710]
+          - button "Email" [ref=e776]
+        - columnheader "Phone" [ref=e711]
+          - button "Phone" [ref=e777]
+        - columnheader "Status" [ref=e712]
+          - button "Status" [ref=e778]
+    - rowgroup
+  - paragraph
+    - StaticText "No clients found"

@@ -1,0 +1,4 @@
+# worst-case long client, phone 393
+{"vw":393,"faults":"none"}
+# worst-case long client, iPad Pro width
+{"vw":1024,"faults":"none"}

@@ -16,3 +16,5 @@ work to them.
 ## Standing rules
 
 ## Lessons
+- 2026-12-07 · T-003 · "hidden" proved by reading the attribute while author CSS (display:flex/block) kept it on screen → prove hidden things by computed display or box size, never the attribute alone
+- 2026-12-07 · T-003 · focus returned to a button the add had just hidden (empty state) → after any action that changes the list, check document.activeElement is a visible control
