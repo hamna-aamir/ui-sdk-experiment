@@ -1,0 +1,48 @@
+# page 2, clicked Delete on Grace Mensah
+Delete client? Grace Mensah will be removed. This can't be undone. | open: true | focus: Cancel
+# clicked Cancel
+{
+ "range": "Showing 11–20 of 40",
+ "pager": "Previous 1 2(current) 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Grace Mensah / Gold Coast Energy / Lead",
+  "Noah Fischer / Brücke Engineering AG / Inactive",
+  "Fatima Zahra / Atlas Textiles / Lead",
+  "Ethan Walker / Redwood Capital / Inactive",
+  "Isabella Costa / Lumen Design / Active",
+  "Yusuf Demir / Bosphorus Trade / Lead",
+  "Chloe Dubois / Maison Claire / Active",
+  "Arjun Mehta / Copperleaf Software / Active",
+  "Emma Johansson / Fjord Outdoor / Inactive",
+  "Kwame Asante / Baobab Health / Lead"
+ ],
+ "saved": 40,
+ "focus": "Delete Grace Mensah",
+ "dialogs": "none"
+}
+# clicked Delete again, then confirmed Delete
+{
+ "range": "Showing 11–20 of 39",
+ "pager": "Previous 1 2(current) 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Noah Fischer / Brücke Engineering AG / Inactive",
+  "Fatima Zahra / Atlas Textiles / Lead",
+  "Ethan Walker / Redwood Capital / Inactive",
+  "Isabella Costa / Lumen Design / Active",
+  "Yusuf Demir / Bosphorus Trade / Lead",
+  "Chloe Dubois / Maison Claire / Active",
+  "Arjun Mehta / Copperleaf Software / Active",
+  "Emma Johansson / Fjord Outdoor / Inactive",
+  "Kwame Asante / Baobab Health / Lead",
+  "Olivia Brown / Maple Street Bakery / Active"
+ ],
+ "saved": 39,
+ "focus": "Edit Noah Fischer",
+ "dialogs": "none"
+}

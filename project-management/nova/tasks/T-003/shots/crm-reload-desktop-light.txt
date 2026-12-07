@@ -1,0 +1,24 @@
+# reloaded the page after the edit, delete and adds above
+{
+ "range": "Showing 1–10 of 40",
+ "pager": "Previous(disabled) 1(current) 2 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Test Inactive Two /  / Inactive",
+  "Test Inactive One /  / Inactive",
+  "Ayesha Khan / Northwind Traders / Active",
+  "Daniel Ortiz / Bluepeak Labs / Lead",
+  "Mei Chen / Harbor & Co. / Active",
+  "Omar Farouk / Sandline Logistics / Inactive",
+  "Sofia Rossi / Verde Studio / Lead",
+  "Liam O'Brien / Cliffside Media / Active",
+  "Priya Nair / Monsoon Analytics / Lead",
+  "Lucas Martin / Atelier Nord / Active"
+ ],
+ "saved": 40,
+ "focus": "BODY",
+ "dialogs": "none"
+}
+{"name":"Noah Fischer","company":"Brücke Engineering AG","email":"noah.fischer@bruecke.de","phone":"+49 30 5550 1188","status":"Inactive"} | Grace present: false

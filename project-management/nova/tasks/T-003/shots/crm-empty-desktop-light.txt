@@ -1,0 +1,2 @@
+# search 'zzz' (no matches)
+empty: No clients found | table hidden: true | pager hidden: true

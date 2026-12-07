@@ -1,0 +1,23 @@
+# default, desktop 1440x900: first visit, no saved data
+{
+ "range": "Showing 1–10 of 40",
+ "pager": "Previous(disabled) 1(current) 2 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Ayesha Khan / Northwind Traders / Active",
+  "Daniel Ortiz / Bluepeak Labs / Lead",
+  "Mei Chen / Harbor & Co. / Active",
+  "Omar Farouk / Sandline Logistics / Inactive",
+  "Sofia Rossi / Verde Studio / Lead",
+  "Liam O'Brien / Cliffside Media / Active",
+  "Priya Nair / Monsoon Analytics / Lead",
+  "Lucas Martin / Atelier Nord / Active",
+  "Hana Suzuki / Kumo Systems / Inactive",
+  "Mateo García / Sierra Foods / Active"
+ ],
+ "saved": "none",
+ "focus": "BODY",
+ "dialogs": "none"
+}

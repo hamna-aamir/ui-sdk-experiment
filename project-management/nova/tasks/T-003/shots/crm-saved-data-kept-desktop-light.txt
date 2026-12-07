@@ -1,0 +1,15 @@
+# saved a 2-client list from an earlier version into localStorage, then reloaded
+{
+ "range": "Showing 1–2 of 2",
+ "pager": "Previous(disabled) 1(current) Next(disabled)",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Kept One / Old Co / Lead",
+  "Kept Two / Old Co / Active"
+ ],
+ "saved": 2,
+ "focus": "BODY",
+ "dialogs": "none"
+}

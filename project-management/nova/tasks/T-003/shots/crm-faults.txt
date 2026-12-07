@@ -1,0 +1,4 @@
+# faults, desktop 1440x900, page 1
+width 1440 · faults: none
+# faults, phone 390x844, page 1
+width 390 · faults: none

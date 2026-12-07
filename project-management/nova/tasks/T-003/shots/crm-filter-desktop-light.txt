@@ -1,0 +1,61 @@
+# on page 2, clicked the Status filter
+true options: All(selected) Lead Active Inactive
+# picked Lead
+{
+ "range": "Showing 1–10 of 14",
+ "pager": "Previous(disabled) 1(current) 2 Next",
+ "filter": "Lead",
+ "search": "",
+ "sort": "company:ascending ↑",
+ "rows": [
+  "Fatima Zahra / Atlas Textiles / Lead",
+  "Kwame Asante / Baobab Health / Lead",
+  "Sara Lindgren / Birch & Pine / Lead",
+  "Daniel Ortiz / Bluepeak Labs / Lead",
+  "Yusuf Demir / Bosphorus Trade / Lead",
+  "Zara Ahmed / Crescent Interiors / Lead",
+  "Grace Mensah / Gold Coast Energy / Lead",
+  "Amara Okafor / Lagoon Fintech / Lead",
+  "Priya Nair / Monsoon Analytics / Lead",
+  "Oscar Lindqvist / Northern Lights AB / Lead"
+ ],
+ "saved": "none",
+ "focus": "filter-btn",
+ "dialogs": "none"
+}
+# typed 'an' in search, filter still Lead
+{
+ "range": "Showing 1–7 of 7",
+ "pager": "Previous(disabled) 1(current) Next(disabled)",
+ "filter": "Lead",
+ "search": "an",
+ "sort": "company:ascending ↑",
+ "rows": [
+  "Kwame Asante / Baobab Health / Lead",
+  "Sara Lindgren / Birch & Pine / Lead",
+  "Daniel Ortiz / Bluepeak Labs / Lead",
+  "Priya Nair / Monsoon Analytics / Lead",
+  "Ana Silva / Oceano Seafood / Lead",
+  "Kenji Watanabe / Sakura Robotics / Lead",
+  "Aisha Bello / Savanna Retail / Lead"
+ ],
+ "saved": "none",
+ "focus": "Search clients",
+ "dialogs": "none"
+}
+# keyboard: focused filter, ArrowDown (open), ArrowDown, Enter
+{
+ "range": "Showing 1–3 of 3",
+ "pager": "Previous(disabled) 1(current) Next(disabled)",
+ "filter": "Active",
+ "search": "an",
+ "sort": "company:ascending ↑",
+ "rows": [
+  "David Kim / Han River Studio / Active",
+  "Ayesha Khan / Northwind Traders / Active",
+  "Benjamin Cohen / Olive Branch Ventures / Active"
+ ],
+ "saved": "none",
+ "focus": "filter-btn",
+ "dialogs": "none"
+}

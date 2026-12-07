@@ -1,0 +1,25 @@
+# phone 390x844: structure of the toolbar, sort chips, first card and pager
+{"chips":"Name | Company | Email | Phone | Status | Actions(hidden)","card1":"Name=Ayesha Khan · Company=Northwind Traders · Email=ayesha@northwind.com · Phone=+1 415 555 0101 · Status=Active · actions=EditDelete","filterBox":"65..195","pagerButtons":"Previous@16-101,y2474 1@107-145,y2474 2@151-189,y2474 3@195-233,y2474 4@239-277,y2474 Next@283-341,y2474"}
+# tapped the Status sort chip
+{
+ "range": "Showing 1–10 of 40",
+ "pager": "Previous(disabled) 1(current) 2 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "status:ascending ↑",
+ "rows": [
+  "Ayesha Khan / Northwind Traders / Active",
+  "Mei Chen / Harbor & Co. / Active",
+  "Liam O'Brien / Cliffside Media / Active",
+  "Lucas Martin / Atelier Nord / Active",
+  "Mateo García / Sierra Foods / Active",
+  "Noah Fischer / Brücke Engineering / Active",
+  "Isabella Costa / Lumen Design / Active",
+  "Chloe Dubois / Maison Claire / Active",
+  "Arjun Mehta / Copperleaf Software / Active",
+  "Olivia Brown / Maple Street Bakery / Active"
+ ],
+ "saved": "none",
+ "focus": "BUTTON",
+ "dialogs": "none"
+}

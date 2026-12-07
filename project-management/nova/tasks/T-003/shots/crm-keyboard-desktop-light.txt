@@ -1,0 +1,2 @@
+# keyboard, desktop: focused search, pressed Tab 10 times
+search → filter-btn → Name → Company → Email → Phone → Status → Edit Ayesha Khan → Delete Ayesha Khan → Edit Daniel Ortiz → Delete Daniel Ortiz

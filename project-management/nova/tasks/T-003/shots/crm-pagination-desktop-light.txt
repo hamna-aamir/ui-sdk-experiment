@@ -1,0 +1,69 @@
+# clicked Next three times (page 4, the last)
+{
+ "range": "Showing 31–40 of 40",
+ "pager": "Previous 1 2 3 4(current) Next(disabled)",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Aisha Bello / Savanna Retail / Lead",
+  "Felix Wagner / Alpenglow Travel / Inactive",
+  "Maya Patel / Tidewater Marine / Active",
+  "Oscar Lindqvist / Northern Lights AB / Lead",
+  "Leila Haddad / Cedar Pharma / Active",
+  "Thomas Müller / Rheinwerk GmbH / Inactive",
+  "Ana Silva / Oceano Seafood / Lead",
+  "Benjamin Cohen / Olive Branch Ventures / Active",
+  "Sara Lindgren / Birch & Pine / Lead",
+  "David Kim / Han River Studio / Active"
+ ],
+ "saved": "none",
+ "focus": "Page 4",
+ "dialogs": "none"
+}
+# then clicked page number 2
+{
+ "range": "Showing 11–20 of 40",
+ "pager": "Previous 1 2(current) 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Grace Mensah / Gold Coast Energy / Lead",
+  "Noah Fischer / Brücke Engineering / Active",
+  "Fatima Zahra / Atlas Textiles / Lead",
+  "Ethan Walker / Redwood Capital / Inactive",
+  "Isabella Costa / Lumen Design / Active",
+  "Yusuf Demir / Bosphorus Trade / Lead",
+  "Chloe Dubois / Maison Claire / Active",
+  "Arjun Mehta / Copperleaf Software / Active",
+  "Emma Johansson / Fjord Outdoor / Inactive",
+  "Kwame Asante / Baobab Health / Lead"
+ ],
+ "saved": "none",
+ "focus": "Page 2",
+ "dialogs": "none"
+}
+# then clicked Previous
+{
+ "range": "Showing 1–10 of 40",
+ "pager": "Previous(disabled) 1(current) 2 3 4 Next",
+ "filter": "All",
+ "search": "",
+ "sort": "",
+ "rows": [
+  "Ayesha Khan / Northwind Traders / Active",
+  "Daniel Ortiz / Bluepeak Labs / Lead",
+  "Mei Chen / Harbor & Co. / Active",
+  "Omar Farouk / Sandline Logistics / Inactive",
+  "Sofia Rossi / Verde Studio / Lead",
+  "Liam O'Brien / Cliffside Media / Active",
+  "Priya Nair / Monsoon Analytics / Lead",
+  "Lucas Martin / Atelier Nord / Active",
+  "Hana Suzuki / Kumo Systems / Inactive",
+  "Mateo García / Sierra Foods / Active"
+ ],
+ "saved": "none",
+ "focus": "Page 1",
+ "dialogs": "none"
+}
