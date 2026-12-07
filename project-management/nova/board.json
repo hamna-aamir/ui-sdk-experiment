@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:51:20.488Z",
+  "generatedAt": "2026-12-07T10:52:30.751Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",

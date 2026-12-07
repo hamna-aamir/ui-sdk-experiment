@@ -7,15 +7,15 @@ team: Hamna Amir
 client: none
 
 ## Stack
-summary: Vite · React · TypeScript · shadcn on Base UI (not built yet)
+summary: Vite · React · TypeScript · shadcn on UI SDK (beta) (not built yet)
 kind: web
 platforms: web
 framework: vite-react
 language: typescript
 package manager: none
-docs: https://vite.dev/guide/, https://react.dev/reference/react, https://ui.shadcn.com/docs, https://base-ui.com/react/overview
+docs: https://vite.dev/guide/, https://react.dev/reference/react, https://ui.shadcn.com/docs, https://ui-sdk.dev/docs
 ui kit: shadcn
-ui base: base
+ui base: ui-sdk
 
 ## Commands
 dev: none
