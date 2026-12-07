@@ -1,0 +1,48 @@
+T-004 · crm.html client table · 1440 · light · after the fix
+## Structure
+        - columnheader "Phone" [ref=e219]
+          - button "Phone" [ref=e285]
+        - columnheader "Status" [ref=e220]
+          - button "Status" [ref=e286]
+        - columnheader "Actions" [ref=e221]
+    - rowgroup
+      - row
+        - cell "Ayesha Khan" [ref=e222]
+        - cell "Northwind Traders" [ref=e223]
+        - cell "ayesha@northwind.com" [ref=e224]
+        - cell "+1 415 555 0101" [ref=e225]
+        - cell "Active" [ref=e226]
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e227]
+          - button "Edit Ayesha Khan" [ref=e287]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e288]
+            - StaticText "Delete"
+      - row
+        - cell "Daniel Ortiz" [ref=e228]
+        - cell "Bluepeak Labs" [ref=e229]
+        - cell "daniel.ortiz@bluepeak.io" [ref=e230]
+        - cell "+1 212 555 0144" [ref=e231]
+        - cell "Lead" [ref=e232]
+        - cell "Edit Daniel Ortiz Delete Daniel Ortiz" [ref=e233]
+          - button "Edit Daniel Ortiz" [ref=e289]
+            - StaticText "Edit"
+## Values (getBoundingClientRect, every row)
+viewport 1440x900 · scrollWidth 1440
+row 1 bottoms 226.5 226.5 226.5 226.5 226.5 226.5 · aligned
+row 2 bottoms 275 275 275 275 275 275 · aligned
+row 3 bottoms 323.5 323.5 323.5 323.5 323.5 323.5 · aligned
+row 4 bottoms 372 372 372 372 372 372 · aligned
+row 5 bottoms 420.5 420.5 420.5 420.5 420.5 420.5 · aligned
+row 6 bottoms 469 469 469 469 469 469 · aligned
+row 7 bottoms 517.5 517.5 517.5 517.5 517.5 517.5 · aligned
+row 8 bottoms 566 566 566 566 566 566 · aligned
+row 9 bottoms 614.5 614.5 614.5 614.5 614.5 614.5 · aligned
+row 10 bottoms 663 663 663 663 663 663 · aligned
+table box 186,137,1254,664 · last row bottom 663 · actions cell right 1253.5 bottom 663
+actions td display table-cell · border-bottom 1px solid · table border 1px solid rgb(227, 227, 227)
+row 1 Edit 1116,189,1161 Delete 1167,189,1228 gap 6 · same line true · name text top 191 cell right 1254
+row 2 Edit 1116,237,1161 Delete 1167,237,1228 gap 6 · same line true · name text top 240 cell right 1254
+row 3 Edit 1116,286,1161 Delete 1167,286,1228 gap 6 · same line true · name text top 288 cell right 1254
+## Faults
+faults: none
+## Used it: clicked Edit on row 1 → dialog open: Edit client · name field Ayesha Khan

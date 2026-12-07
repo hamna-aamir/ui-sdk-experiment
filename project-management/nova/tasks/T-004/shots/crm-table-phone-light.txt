@@ -1,0 +1,35 @@
+T-004 · crm.html client cards · 390 · light · after the fix
+## Structure
+        - columnheader "Phone" [ref=e219]
+          - button "Phone" [ref=e285]
+        - columnheader "Status" [ref=e220]
+          - button "Status" [ref=e286]
+    - rowgroup
+      - row
+        - cell "Name Ayesha Khan" [ref=e222]
+          - StaticText "Name"
+          - StaticText "Ayesha Khan"
+        - cell "Company Northwind Traders" [ref=e223]
+          - StaticText "Company"
+          - StaticText "Northwind Traders"
+        - cell "Email ayesha@northwind.com" [ref=e224]
+          - StaticText "Email"
+          - StaticText "ayesha@northwind.com"
+        - cell "Phone +1 415 555 0101" [ref=e225]
+          - StaticText "Phone"
+          - StaticText "+1 415 555 0101"
+        - cell "Status Active" [ref=e226]
+          - StaticText "Status"
+          - StaticText "Active"
+        - cell "Edit Ayesha Khan Delete Ayesha Khan" [ref=e227]
+          - button "Edit Ayesha Khan" [ref=e287]
+            - StaticText "Edit"
+          - button "Delete Ayesha Khan" [ref=e288]
+            - StaticText "Delete"
+## Values
+viewport 390 · tr display block
+card 1 actions display flex justify flex-end · Edit 248-294 Delete 300-361 gap 6 (was 6 before) · same top true · Delete right inset 13
+card 2 actions display flex justify flex-end · Edit 248-294 Delete 300-361 gap 6 (was 6 before) · same top true · Delete right inset 13
+card 3 actions display flex justify flex-end · Edit 248-294 Delete 300-361 gap 6 (was 6 before) · same top true · Delete right inset 13
+## Faults
+faults: none

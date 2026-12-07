@@ -28,7 +28,8 @@
   th.actions-h { width:150px; }
   .sort { padding:0; border:none; background:none; color:inherit; font-weight:inherit; display:inline-flex; gap:4px; align-items:center; }
   .sort .arrow { width:10px; }
-  td.row-actions { display:flex; gap:6px; }
+  td.row-actions { white-space:nowrap; } /* stays a table cell so row lines and the border line up */
+  td.row-actions button + button { margin-left:6px; }
   td.row-actions button { padding:3px 10px; font-size:13px; }
   .status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:13px; }
   .Lead { background:#fff4d6; color:#7a5200; }
@@ -72,7 +73,7 @@
     tbody tr { background:#fff; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; padding:6px 0; }
     td { border:none; padding:4px 12px; display:grid; grid-template-columns:84px 1fr; gap:8px; }
     td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
-    td.row-actions { display:flex; justify-content:flex-end; padding-top:8px; }
+    td.row-actions { display:flex; gap:0; justify-content:flex-end; padding-top:8px; }
     td.row-actions::before { content:none; }
   }
 </style>
