@@ -1,7 +1,7 @@
 # A simple client list with an add-client form
 
 - **Id:** R-001
-- **Status:** draft
+- **Status:** built
 - **Summary:** See all clients in one list, search it, and add a new client from a form on the same page.
 - **Requested by:** Hamna Amir
 - **Source:** chat 2026-12-07: "create just a html file in which create simple crm client list and add client option form. donot create so many pages"

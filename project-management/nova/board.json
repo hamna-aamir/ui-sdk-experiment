@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T09:50:49.343Z",
+  "generatedAt": "2026-12-07T09:53:50.731Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -60,14 +60,14 @@
       "title": "Single-file CRM: client list and add-client form",
       "type": "feature",
       "lane": "QUICK",
-      "status": "BUILD",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-07",
       "updated": "2026-12-07",
-      "note": "building crm.html outside the usual reviews, at Hamna's request",
+      "note": "done: crm.html with client list, search and add-client form",
       "summary": "Hamna's words: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\" and then \"for now just create a html file\". Hamna chose to skip design, team review and QA for now (2026-12-07). The spec is PRD R-001 (requirements/modules/clients/features/R-001-client-list.md): one plain `crm.html` at the project root, plain HTML/CSS/JS, no libraries, no build.",
       "brief": "Hamna's words: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\" and then \"for now just create a html file\".\nHamna chose to skip design, team review and QA for now (2026-12-07). The spec is PRD R-001 (requirements/modules/clients/features/R-001-client-list.md): one plain `crm.html` at the project root, plain HTML/CSS/JS, no libraries, no build.",
       "acceptance": [
@@ -103,7 +103,7 @@
       "whereToSee": [],
       "approvals": [],
       "history": [],
-      "file": "project-management/nova/tasks/T-001.md",
+      "file": "project-management/nova/tasks/done/T-001.md",
       "shots": [],
       "prdTitle": "A simple client list with an add-client form",
       "moves": [
@@ -114,9 +114,13 @@
         {
           "date": "2026-12-07",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-07"
     }
   ],
   "prds": [
@@ -124,8 +128,8 @@
       "id": "R-001",
       "title": "A simple client list with an add-client form",
       "module": "clients",
-      "status": "draft",
-      "stage": "draft",
+      "status": "built",
+      "stage": "approved",
       "requestedBy": "Hamna Amir",
       "summary": "See all clients in one list, search it, and add a new client from a form on the same page.",
       "source": "chat 2026-12-07: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\"",
@@ -152,12 +156,16 @@
           "text": "Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001"
         }
       ],
-      "body": "# A simple client list with an add-client form\n\n- **Id:** R-001\n- **Status:** draft\n- **Summary:** See all clients in one list, search it, and add a new client from a form on the same page.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-07: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\"\n- **Module:** clients\n- **Opened:** 2026-12-07\n- **Updated:** 2026-12-07\n\n## Problem\nThere is no place to see the clients we work with or to add a new one. A single, simple page should do both, without a multi-page app.\n\n## Scope\n- One HTML file (`crm.html`), plain HTML, CSS and JavaScript, that opens in a browser with no install or build.\n- A client list and an add-client form on the same page.\n- Clients are kept in the browser's local storage.\n\n## Out of scope\n- Other pages (client detail, settings, log-in), a server or database, editing or deleting clients, import or export.\n\n## Requirements\n### 1. Client list\nA table of clients: name, company, email, phone and status (Lead, Active, Inactive).\nAcceptance:\n- [ ] The page opens from the file and shows the list with those five columns.\n- [ ] On the first visit the list holds 5 sample clients.\n- [ ] On a phone (390 wide) the list stays readable without scrolling sideways.\n\n### 2. Search\nA search box above the list.\nAcceptance:\n- [ ] Typing filters the list by name, company or email as you type.\n- [ ] No match shows a \"No clients found\" message.\n\n### 3. Add a client\nAn \"Add client\" button opens a form on the same page: name, company, email, phone, status.\nAcceptance:\n- [ ] Name and email are required; an invalid email shows a message by the field and the client is not added.\n- [ ] Saving adds the client to the top of the list and closes the form.\n- [ ] Cancel (or Escape) closes the form without adding anything.\n\n### 4. Kept after a refresh\nAcceptance:\n- [ ] A client added, then a page refresh: the client is still in the list.\n\n## States\n- Empty list (all clients removed from storage): a message with the \"Add client\" button.\n- No search results: \"No clients found\".\n- Form errors: shown by each field.\n\n## Edge cases\n- Long names and emails wrap or truncate without breaking the table.\n- Local storage unavailable: the page still works for the visit.\n\n## Open questions\n- Should added clients survive a refresh? (asked 2026-12-07) → Yes, kept in the browser.\n- One plain HTML file or the project's Vite + React stack? (asked 2026-12-07) → One plain HTML file.\n- Sample clients? (asked 2026-12-07) → 5 sample clients.\n- Mock-up before building? (asked 2026-12-07) → Hamna asked to build straight away.\n\n## Approvals\n\n## Cards\n- T-001 · Single-file CRM: client list and add-client form\n\n## History\n- 2026-12-07 · drafted from chat for Hamna Amir\n- 2026-12-07 · team · Hamna Amir (the requester) offered to approve it herself; not counted, a requester cannot approve their own PRD at team review\n- 2026-12-07 · Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001",
+      "body": "# A simple client list with an add-client form\n\n- **Id:** R-001\n- **Status:** built\n- **Summary:** See all clients in one list, search it, and add a new client from a form on the same page.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-07: \"create just a html file in which create simple crm client list and add client option form. donot create so many pages\"\n- **Module:** clients\n- **Opened:** 2026-12-07\n- **Updated:** 2026-12-07\n\n## Problem\nThere is no place to see the clients we work with or to add a new one. A single, simple page should do both, without a multi-page app.\n\n## Scope\n- One HTML file (`crm.html`), plain HTML, CSS and JavaScript, that opens in a browser with no install or build.\n- A client list and an add-client form on the same page.\n- Clients are kept in the browser's local storage.\n\n## Out of scope\n- Other pages (client detail, settings, log-in), a server or database, editing or deleting clients, import or export.\n\n## Requirements\n### 1. Client list\nA table of clients: name, company, email, phone and status (Lead, Active, Inactive).\nAcceptance:\n- [ ] The page opens from the file and shows the list with those five columns.\n- [ ] On the first visit the list holds 5 sample clients.\n- [ ] On a phone (390 wide) the list stays readable without scrolling sideways.\n\n### 2. Search\nA search box above the list.\nAcceptance:\n- [ ] Typing filters the list by name, company or email as you type.\n- [ ] No match shows a \"No clients found\" message.\n\n### 3. Add a client\nAn \"Add client\" button opens a form on the same page: name, company, email, phone, status.\nAcceptance:\n- [ ] Name and email are required; an invalid email shows a message by the field and the client is not added.\n- [ ] Saving adds the client to the top of the list and closes the form.\n- [ ] Cancel (or Escape) closes the form without adding anything.\n\n### 4. Kept after a refresh\nAcceptance:\n- [ ] A client added, then a page refresh: the client is still in the list.\n\n## States\n- Empty list (all clients removed from storage): a message with the \"Add client\" button.\n- No search results: \"No clients found\".\n- Form errors: shown by each field.\n\n## Edge cases\n- Long names and emails wrap or truncate without breaking the table.\n- Local storage unavailable: the page still works for the visit.\n\n## Open questions\n- Should added clients survive a refresh? (asked 2026-12-07) → Yes, kept in the browser.\n- One plain HTML file or the project's Vite + React stack? (asked 2026-12-07) → One plain HTML file.\n- Sample clients? (asked 2026-12-07) → 5 sample clients.\n- Mock-up before building? (asked 2026-12-07) → Hamna asked to build straight away.\n\n## Approvals\n\n## Cards\n- T-001 · Single-file CRM: client list and add-client form\n\n## History\n- 2026-12-07 · drafted from chat for Hamna Amir\n- 2026-12-07 · team · Hamna Amir (the requester) offered to approve it herself; not counted, a requester cannot approve their own PRD at team review\n- 2026-12-07 · Hamna Amir asked to skip the reviews for now (\"for now just create a html file\"); built as T-001",
       "file": "project-management/requirements/modules/clients/features/R-001-client-list.md",
       "moves": [
         {
           "date": "2026-12-07",
           "to": "draft"
+        },
+        {
+          "date": "2026-12-07",
+          "to": "approved"
         }
       ]
     }
