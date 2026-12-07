@@ -5,37 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clients · CRM</title>
 <style>
-  :root { --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --bg:#fafafa; --accent:#2b59c3; --err:#c62828; }
+  :root {
+    --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --bg:#fafafa; --accent:#2b59c3; --err:#c62828;
+    /* T-007 · new tokens */
+    --field-line:#8a8a8a;        /* input + combobox border: 3.45:1 on white, 3.31:1 on --bg (WCAG 1.4.11) */
+    --field-line-hover:#5c5c5c;  /* field border under the pointer */
+    --hover:#eceef2;             /* secondary button and sort chip background under the pointer */
+    --row-hover:#f5f7fb;         /* table row under the pointer (text on it: --fg 16.2:1, --muted 5.35:1) */
+    --accent-hover:#234bb0;      /* primary button under the pointer (white text 7.76:1) */
+    --err-hover:#a51f1f;         /* danger button under the pointer (white text 7.46:1) */
+    --radius-box:8px;            /* table, empty box, phone cards, menus */
+    --radius-control:6px;        /* buttons and fields */
+    --touch:40px;                /* phone: row buttons and sort chips, min height */
+  }
   * { box-sizing: border-box; }
+  [hidden] { display:none !important; } /* author display rules (.pager flex, phone table block) must not beat hidden */
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
   main { max-width:1100px; margin:0 auto; padding:24px 16px; }
   header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
   h1 { margin:0; font-size:24px; }
-  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button { font:inherit; padding:8px 14px; border-radius:var(--radius-control); border:1px solid var(--line); background:#fff; cursor:pointer; transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
   button.danger { background:var(--err); border-color:var(--err); color:#fff; }
   button:disabled { opacity:.45; cursor:default; }
   button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-  input { font:inherit; width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+  input { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; transition:border-color .15s ease-out; }
+  input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; } /* same ring as buttons and comboboxes */
   .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
   #search { flex:1 1 240px; width:auto; }
   .filter { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
   .filter .combo { width:130px; color:var(--fg); font-size:15px; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; table-layout:fixed; }
+  table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); table-layout:fixed; }
+  /* separate borders so the radius shows; the table's own border closes the last row */
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:last-child td:first-child { border-bottom-left-radius:calc(var(--radius-box) - 1px); }
+  tbody tr:last-child td:last-child { border-bottom-right-radius:calc(var(--radius-box) - 1px); }
   th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; vertical-align:top; }
   th { font-size:13px; color:var(--muted); font-weight:600; }
   th.status-h { width:110px; }
   th.actions-h { width:150px; }
   .sort { padding:0; border:none; background:none; color:inherit; font-weight:inherit; display:inline-flex; gap:4px; align-items:center; }
   .sort .arrow { width:10px; }
+  td { transition:background-color .15s ease-out; }
   td.row-actions { white-space:nowrap; } /* stays a table cell so row lines and the border line up */
   td.row-actions button + button { margin-left:6px; }
   td.row-actions button { padding:3px 10px; font-size:13px; }
-  .status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:13px; }
+  .status { display:inline-block; justify-self:start; padding:2px 8px; border-radius:999px; font-size:13px; }
   .Lead { background:#fff4d6; color:#7a5200; }
   .Active { background:#dcf3e2; color:#1d6b35; }
   .Inactive { background:#eee; color:#555; }
-  .empty { padding:32px 16px; text-align:center; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .empty { padding:32px 16px; text-align:center; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); }
   .empty p { margin:0 0 12px; }
   .pager { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:16px; }
   .pager p { margin:0; color:var(--muted); font-size:14px; }
@@ -46,21 +66,34 @@
   dialog::backdrop { background:rgba(0,0,0,.35); }
   dialog h2 { margin:0 0 16px; font-size:20px; }
   dialog p { margin:0 0 16px; }
-  label { display:block; margin-bottom:12px; font-size:14px; }
-  label span { display:block; margin-bottom:4px; }
+  label, .field { display:block; margin-bottom:12px; font-size:14px; }
+  .field label { margin:0; }
+  label span, .field > span { display:block; margin-bottom:4px; }
   .error { color:var(--err); font-size:13px; min-height:0; display:block; margin-top:4px; }
   .error:empty { display:none; }
   input[aria-invalid="true"] { border-color:var(--err); }
-  .combo { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; cursor:pointer; }
+  .combo { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid var(--field-line); border-radius:var(--radius-control); background:#fff; cursor:pointer; transition:border-color .15s ease-out; }
   .combo::after { content:''; width:7px; height:7px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
   .combo[aria-expanded="true"]::after { transform:translateY(2px) rotate(-135deg); }
   .combo:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
   /* fixed, so the dialog's own overflow never clips it */
-  .listbox { position:fixed; z-index:1; margin:0; padding:4px; list-style:none; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.14); color:var(--fg); font-size:15px; }
+  .listbox { position:fixed; z-index:1; margin:0; padding:4px; list-style:none; background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); box-shadow:0 8px 24px rgba(0,0,0,.14); color:var(--fg); font-size:15px; }
   .listbox li { padding:6px 10px; border-radius:4px; cursor:pointer; }
-  .listbox li.active { background:#eef2fb; }
   .listbox li[aria-selected="true"] { font-weight:600; color:var(--accent); }
+  /* the option the arrow keys (or the pointer) are on: a solid fill, 6.33:1 against the white list */
+  .listbox li.active, .listbox li.active[aria-selected="true"] { background:var(--accent); color:#fff; }
   .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+
+  /* Hover: only for pointers that can hover, so a tap on a phone never leaves a stuck state */
+  @media (hover:hover) {
+    button:not(:disabled):hover { background:var(--hover); }
+    button.primary:not(:disabled):hover, .pages button[aria-current="page"]:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+    button.danger:not(:disabled):hover { background:var(--err-hover); border-color:var(--err-hover); }
+    .sort:not(:disabled):hover { background:none; color:var(--fg); }
+    .sort:hover .arrow:empty::before { content:'↕'; color:var(--muted); } /* says the column sorts; ↑/↓ replace it once sorted */
+    input:not([aria-invalid="true"]):hover, .combo:hover { border-color:var(--field-line-hover); }
+    tbody tr:hover td { background:var(--row-hover); }
+  }
 
   /* Phone: rows become stacked cards so nothing scrolls sideways; headers become sort chips */
   @media (max-width: 640px) {
@@ -69,11 +102,16 @@
     thead tr { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
     th { border:none; padding:0; width:auto !important; }
     th.actions-h { display:none; }
-    th .sort { border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:#fff; }
-    tbody tr { background:#fff; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; padding:6px 0; }
+    th .sort { border:1px solid var(--line); border-radius:999px; padding:0 14px; min-height:var(--touch); background:#fff; }
+    tbody tr { background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); margin-bottom:10px; padding:6px 0; }
     td { border:none; padding:4px 12px; display:grid; grid-template-columns:84px 1fr; gap:8px; }
     td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
-    td.row-actions { display:flex; gap:0; justify-content:flex-end; padding-top:8px; }
+    td.row-actions { display:flex; gap:8px; justify-content:flex-end; padding-top:8px; }
+    td.row-actions button { min-height:var(--touch); padding:0 16px; font-size:14px; }
+    td.row-actions button + button { margin-left:0; }
+    td:empty { display:none; } /* no company or phone: the line is left out of the card */
+    tbody tr:hover td { background:none; } /* cards: no row hover, the buttons and chips carry it */
+    @media (hover:hover) { th .sort:not(:disabled):hover { background:var(--hover); } }
     td.row-actions::before { content:none; }
   }
 </style>
@@ -106,8 +144,9 @@
     <tbody id="rows"></tbody>
   </table>
   <div class="empty" id="empty" hidden></div>
+  <p class="sr-only" id="live" role="status"></p>
   <nav class="pager" id="pager" aria-label="Pagination">
-    <p id="range" aria-live="polite"></p>
+    <p id="range"></p>
     <div class="pages">
       <button type="button" id="prev">Previous</button>
       <span class="pages" id="page-nums"></span>
@@ -119,16 +158,16 @@
 <dialog id="dialog" aria-labelledby="form-title">
   <form id="form" novalidate>
     <h2 id="form-title">Add client</h2>
-    <label><span>Name *</span><input name="name" required autocomplete="off"><small class="error" id="name-error"></small></label>
+    <div class="field"><label><span>Name *</span><input name="name" required autocomplete="off" aria-describedby="name-error"></label><small class="error" id="name-error"></small></div>
     <label><span>Company</span><input name="company" autocomplete="off"></label>
-    <label><span>Email *</span><input name="email" type="email" required autocomplete="off"><small class="error" id="email-error"></small></label>
+    <div class="field"><label><span>Email *</span><input name="email" type="email" required autocomplete="off" pattern="[^@]+@[^@]+\.[^@]+" aria-describedby="email-error"></label><small class="error" id="email-error"></small></div>
     <label><span>Phone</span><input name="phone" type="tel" autocomplete="off"></label>
-    <label><span id="status-label">Status</span>
+    <div class="field"><span id="status-label">Status</span>
       <div class="combo" id="status-btn" role="combobox" tabindex="0" aria-labelledby="status-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="status-list">Lead</div>
       <ul class="listbox" id="status-list" role="listbox" aria-labelledby="status-label" hidden>
         <li role="option" id="status-opt-0">Lead</li><li role="option" id="status-opt-1">Active</li><li role="option" id="status-opt-2">Inactive</li>
       </ul>
-    </label>
+    </div>
     <div class="actions">
       <button type="button" id="cancel">Cancel</button>
       <button type="submit" class="primary">Save</button>
@@ -150,7 +189,8 @@
 <script>
 const KEY = 'crm.clients';
 const SAMPLE = `Ayesha Khan|Northwind Traders|ayesha@northwind.com|+1 415 555 0101|Active
-Daniel Ortiz|Bluepeak Labs|daniel.ortiz@bluepeak.io|+1 212 555 0144|Lead
+Jonas Berg||jonas@nordvik.example|+47 555 50 118|Lead
+Daniel Ortiz|Bluepeak Labs|daniel.ortiz@bluepeak.io||Lead
 Mei Chen|Harbor & Co.|mei@harborco.com|+44 20 7946 0958|Active
 Omar Farouk|Sandline Logistics|omar@sandline.ae|+971 4 555 0199|Inactive
 Sofia Rossi|Verde Studio|sofia.rossi@verdestudio.it|+39 02 555 0123|Lead
@@ -257,6 +297,8 @@ function render() {
       : '<p>No clients yet.</p><button class="primary" type="button" onclick="openForm()">Add client</button>';
   }
   $('range').textContent = `Showing ${start + 1}–${start + shown.length} of ${list.length}`;
+  // one live region: the pager is hidden when the list is empty, so it can't carry the news
+  $('live').textContent = list.length ? $('range').textContent : empty.querySelector('p').textContent;
   $('prev').disabled = page === 1;
   $('next').disabled = page === pages;
   // shortcut: every page number is listed, fine for a few hundred clients; add ellipses if lists grow past ~10 pages
@@ -396,7 +438,7 @@ form.onsubmit = e => {
   save();
   dialog.close();
   render();
-  if (c) focusRow(c, 0);
+  focusRow(c || data, 0); // the empty state's Add button is gone after an add
 };
 
 render();

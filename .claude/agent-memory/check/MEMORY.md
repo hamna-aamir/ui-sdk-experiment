@@ -1,0 +1,7 @@
+- When a build claims an element is "hidden" → read its computed display, not the hidden attribute; author display rules override [hidden] (T-005)
+- Orca's tab has no 1440 preset (max was the pane width, 1154) → state the width used and why it is equivalent (layout caps) under Unverified (T-005)
+- `orca set device` is lost on reload → set the device after every reload, then confirm innerWidth (T-005)
+- `orca click --selector` on a <form method="dialog"> button did not close the dialog (Enter on it did) → before calling a delete or close broken, retry it with the keyboard (T-006)
+- Need an exact 1440 or 390 viewport in a narrower Orca tab → load the page in an iframe of that size and measure inside it (T-007)
+- A computed colour read right after `orca hover` was mid-transition → wait past the transition time before reading hover styles (T-007)
+- Reading a hover style 0.4s after `orca hover` gave stale values for half the elements → wait 0.8s and confirm e.matches(":hover") in the same read (T-007)

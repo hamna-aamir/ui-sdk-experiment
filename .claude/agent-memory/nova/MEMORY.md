@@ -1,0 +1,2 @@
+- [Process for small files](feedback_process.md) — full stations even for a single HTML file; never offer skipping
+- [No follow-up prompts](feedback_questions.md) — answer "just asking" questions and stop; no what-next question
