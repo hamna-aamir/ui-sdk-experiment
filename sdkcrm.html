@@ -23,7 +23,7 @@
   [hidden] { display:none !important; } /* author display rules (.pager flex, phone table block) must not beat hidden */
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
-  main { max-width:1100px; margin:0 auto; padding:24px 16px; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 72px; } /* bottom: the pager clears the Dev button at the end of the page */
   header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
   h1 { margin:0; font-size:24px; }
   button { font:inherit; padding:8px 14px; border-radius:var(--radius-control); border:1px solid var(--line); background:#fff; color:var(--fg); cursor:pointer; transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
@@ -117,7 +117,32 @@
     tbody tr:hover td { background:none; } /* cards: no row hover, the buttons and chips carry it */
     @media (hover:hover) { th .sort:not(:disabled):hover { background:var(--hover); } }
     td.row-actions::before { content:none; }
+    .dev-fab button { min-height:var(--touch); }
   }
+
+  /* Developer menu and agent bridge panel (hidden from the agent) */
+  .dev-fab { position:fixed; inset:auto auto calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); margin:0; padding:0; border:0; background:none; overflow:visible; }
+  .dev-fab button { padding:6px 12px; font-size:13px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.14); }
+  .dev-menu { margin:0; padding:4px; background:#fff; border:1px solid var(--line); border-radius:var(--radius-box); box-shadow:0 8px 24px rgba(0,0,0,.14); font-size:14px; }
+  .dev-menu ui-menu-item { display:block; padding:6px 10px; border-radius:4px; cursor:pointer; outline:none; }
+  .dev-menu ui-menu-item[data-highlighted] { background:var(--accent); color:#fff; }
+  .dialog.dev-panel { inset:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto; margin:0; height:auto; max-height:none; width:min(520px, calc(100vw - 32px)); padding:16px; display:flex; flex-direction:column; gap:10px; overflow:hidden; font-size:13px; }
+  .dev-panel .dev-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .dev-panel ui-dialog-title { flex:1; font-size:17px; font-weight:700; }
+  .dev-panel button { padding:4px 10px; font-size:13px; }
+  .dev-panel h2 { margin:4px 0 0; font-size:13px; color:var(--muted); font-weight:600; }
+  .dev-panel ol { margin:0; padding:0; list-style:none; overflow:auto; border:1px solid var(--line); border-radius:var(--radius-control); font:12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .dev-panel #dev-snap { flex:3 1 0; }
+  .dev-panel #dev-log { flex:2 1 0; }
+  .dev-panel li { padding:6px 8px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+  .dev-panel li:last-child { border-bottom:none; }
+  .dev-panel li b { color:var(--accent); }
+  .dev-panel li .dim { color:var(--muted); }
+  .dev-panel li .bad { color:var(--err); }
+  .dev-panel output { color:var(--muted); }
+  /* wide screens: the open panel sits beside the list instead of over the pager and row actions */
+  @media (min-width: 1000px) { body:has(.dev-panel:not([hidden])) main { margin-right:552px; } }
+  @media (max-width: 640px) { .dialog.dev-panel { padding-bottom:64px; } } /* full-width drawer: its last content stays clear of the Dev button */
 </style>
 </head>
 <body>
@@ -235,10 +260,35 @@
   </ui-alert-dialog-content>
 </ui-alert-dialog>
 
+<!-- developer tools: data-agent-hidden keeps them out of agent.snapshot() and query() -->
+<div data-agent-hidden>
+  <div class="dev-fab" id="dev-fab" popover="manual"><ui-menu id="dev-menu" data-agent-hidden>
+    <ui-menu-trigger><button type="button" id="dev-btn" aria-label="Developer menu">Dev</button></ui-menu-trigger>
+    <ui-menu-content class="dev-menu" side="top" align="start" side-offset="6" hidden>
+      <ui-menu-item value="bridge">View agent bridge</ui-menu-item>
+    </ui-menu-content>
+  </ui-menu></div>
+  <ui-dialog id="dev-dialog" modal="false" data-agent-hidden>
+    <ui-dialog-content class="dialog dev-panel" final-focus="#dev-btn" hidden>
+      <div class="dev-head">
+        <ui-dialog-title>Agent bridge</ui-dialog-title>
+        <ui-button id="dev-refresh"><button type="button">Refresh</button></ui-button>
+        <ui-button id="dev-copy"><button type="button">Copy JSON</button></ui-button>
+        <ui-dialog-close><button type="button">Close</button></ui-dialog-close>
+      </div>
+      <output id="dev-status"></output>
+      <h2>agent.snapshot() · updates as the page changes</h2>
+      <ol id="dev-snap"></ol>
+      <h2>agent.act / agent.query calls</h2>
+      <ol id="dev-log"><li class="dim">No calls yet</li></ol>
+    </ui-dialog-content>
+  </ui-dialog>
+</div>
+
 <script type="module">
 // From esm.sh, not ui-sdk.dev/web.js: web.js has no agent entry, and the bridge only sees components from its own copy of @ui-sdk/core.
 const SDK = 'https://esm.sh/@ui-sdk/web@0.1.0-beta.24/';
-await Promise.all(['button', 'input', 'field', 'select', 'dialog', 'alert-dialog', 'pagination'].map(e => import(SDK + e)));
+await Promise.all(['button', 'input', 'field', 'select', 'dialog', 'alert-dialog', 'pagination', 'menu'].map(e => import(SDK + e)));
 const { createAgent, registerTools } = await import(SDK + 'agent');
 
 const KEY = 'sdkcrm.clients'; // own key: never shares crm.html's 'crm.clients'
@@ -433,11 +483,61 @@ async function askPerson(text, signal) {
   signal.addEventListener('abort', close, { once: true });
   const { returnValue } = await approve.api.open();
   signal.removeEventListener('abort', close);
+  devNote(returnValue === 'allow' ? `person allowed: ${text}` : `person said no: ${text}`, returnValue !== 'allow');
   return returnValue === 'allow';
 }
 const agent = createAgent({ allow: (step, { signal }) => step.confirm ? askPerson(step.confirm, signal) : true });
+devBridge(agent);
 registerTools(agent, { allow: () => true }); // the bridge's allow above already asks the person
 window.agent = agent; // for a console or a test driving the page
+
+// Developer panel: shows what the bridge sees and logs each act/query call. It never changes what the bridge does.
+function devBridge(agent) {
+  const snapList = $('dev-snap'), logList = $('dev-log'), status = $('dev-status'), devDialog = $('dev-dialog');
+  let logged = 0;
+  const esc = v => String(v).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const SHOWN = ['ref', 'component', 'label', 'actions', 'value', 'checked'];
+  function refresh() {
+    const snap = agent.snapshot();
+    snapList.innerHTML = snap.map(e => {
+      const val = 'value' in e ? `value ${JSON.stringify(e.value)}` : 'checked' in e ? `checked ${e.checked}` : '';
+      const state = Object.entries(e).filter(([k]) => !SHOWN.includes(k)).map(([k, v]) => `${k} ${JSON.stringify(v)}`).join(' · ');
+      return `<li><b>${esc(e.ref)}</b> ${esc(e.component)} · ${esc(e.label ?? '(no label)')}`
+        + (val ? `<br>${esc(val)}` : '') + (state ? `<br><span class="dim">${esc(state)}</span>` : '')
+        + `<br>actions: ${esc(e.actions?.join(', ') || 'none')}</li>`;
+    }).join('');
+    status.textContent = `${snap.length} entries · read ${new Date().toLocaleTimeString()}`;
+  }
+  function add(html) {
+    if (!logged++) logList.replaceChildren();
+    logList.insertAdjacentHTML('beforeend', `<li>${html}</li>`);
+    logList.lastElementChild.scrollIntoView({ block: 'nearest' });
+  }
+  window.devNote = (text, bad) => add(`<span class="${bad ? 'bad' : 'dim'}">${esc(text)}</span>`);
+  for (const name of ['act', 'query']) {
+    const call = agent[name].bind(agent);
+    agent[name] = async input => {
+      add(`<b>agent.${name}</b> ${esc(JSON.stringify(input))}`);
+      const result = await call(input);
+      const verdict = result?.error ? `<span class="bad">${esc(typeof result.error === 'string' ? result.error : result.error.message)}</span>` : 'ok';
+      add(`→ ${verdict} <span class="dim">${esc(JSON.stringify(result))}</span>`);
+      refresh();
+      return result;
+    };
+  }
+  // the drawer sits in the top layer, so the Dev button is a manual popover too, shown again after it to float above it
+  const fab = $('dev-fab'), raise = () => { fab.hidePopover(); fab.showPopover(); };
+  fab.showPopover();
+  devDialog.addEventListener('openchangecomplete', raise);
+  $('dev-menu').addEventListener('action', e => { if (e.detail.value === 'bridge') { devDialog.api.open(); refresh(); } });
+  agent.subscribe(() => requestAnimationFrame(refresh));
+  $('dev-refresh').addEventListener('action', refresh);
+  $('dev-copy').addEventListener('action', async () => {
+    const snap = agent.snapshot();
+    try { await navigator.clipboard.writeText(JSON.stringify(snap, null, 2)); status.textContent = `Copied ${snap.length} entries as JSON`; }
+    catch { status.textContent = 'Copy blocked by the browser'; }
+  });
+}
 </script>
 </body>
 </html>

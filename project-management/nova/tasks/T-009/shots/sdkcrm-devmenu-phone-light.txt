@@ -1,0 +1,26 @@
+# sdkcrm.html · 390x844 mobile · panel closed
+## faults
+viewport 390x844 · Dev button 16,788,66,828 · clear
+#add-btn button: clear · overlaps Dev button: false
+ui-pagination-next button: clear · overlaps Dev button: false
+#rows tr:first-child .row-actions button:last-child: clear · overlaps Dev button: false
+scrolled to end: gap left 16 bottom 16 · "Showing…" 16,703,142,724 overlaps Dev button: false ·
+  scrolled to end: pager bottom 772 · Dev top 788 · pager right 374 Dev right 66
+page wider than viewport: false
+dev text spilling sideways: 0
+## structure: Dev menu open
+- generic
+  - button "Developer menu" [expanded=true, ref=e1040]
+    - StaticText "Dev"
+  - menu "Developer menu"
+    - menuitem "View agent bridge" [ref=e1139]
+
+# panel open (full width on a phone: it covers the list until closed; the Dev button stays clear below it)
+## faults
+viewport 390x844 · Dev button 16,788,66,828 · clear
+scrolled to end: gap left 16 bottom 16 · "Showing…" 16,703,142,724 overlaps Dev button: false ·
+  scrolled to end: pager bottom 772 · Dev top 788 · pager right 374 Dev right 66
+page wider than viewport: false
+dev text spilling sideways: 0
+Escape → panel open: false · focus on #dev-btn
+(drawer rects: see sdkcrm-drawer-*-light.txt, after the full-height change)

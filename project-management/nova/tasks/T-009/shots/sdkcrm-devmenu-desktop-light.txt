@@ -1,0 +1,47 @@
+# sdkcrm.html · 1440x900 · panel closed
+## faults
+viewport 1440x900 · Dev button 16,851,66,884 · clear
+#add-btn button: clear · overlaps Dev button: false
+ui-pagination-next button: clear · overlaps Dev button: false
+#rows tr:first-child .row-actions button:last-child: clear · overlaps Dev button: false
+scrolled to end: gap left 16 bottom 16 · "Showing…" 186,687,312,708 overlaps Dev button: false ·
+  scrolled to end: pager bottom 716 · Dev top 851 · pager right 1254 Dev right 66
+page wider than viewport: false
+dev text spilling sideways: 0
+## structure: Dev menu open
+page: ba3603b3-331d-44bc-8d64-03f7ebf73584
+Clients · CRM (ui-sdk) — http://localhost:8739/sdkcrm.html
+- generic
+  - button "Developer menu" [expanded=true, ref=e820]
+    - StaticText "Dev"
+  - menu "Developer menu"
+    - menuitem "View agent bridge" [ref=e919]
+
+# panel open
+## faults
+viewport 1440x900 · Dev button 16,851,66,884 · clear
+#add-btn button: clear · overlaps Dev button: false
+ui-pagination-next button: clear · overlaps Dev button: false
+#rows tr:first-child .row-actions button:last-child: clear · overlaps Dev button: false
+scrolled to end: gap left 16 bottom 16 · "Showing…" 16,799,142,820 overlaps Dev button: false ·
+  scrolled to end: pager bottom 828 · Dev top 851 · pager right 872 Dev right 66
+page wider than viewport: false
+dev text spilling sideways: 0
+## structure: panel (first lines)
+page: ba3603b3-331d-44bc-8d64-03f7ebf73584
+Clients · CRM (ui-sdk) — http://localhost:8739/sdkcrm.html
+- dialog "Agent bridge"
+  - heading "Agent bridge" [level=2, ref=e920]
+  - button "Refresh" [ref=e924]
+  - button "Copy JSON" [ref=e925]
+  - button "Close" [ref=e921]
+  - status
+    - StaticText "29 entries · read 4:29:33 PM"
+  - heading "agent.snapshot() · updates as the page changes" [level=2, ref=e922]
+  - list
+    - listitem [level=1]
+      - StaticText "c17 button · Add client"
+      - LineBreak "\n"
+## agent.snapshot() equal with the panel open and with the dev tools removed
+entries 29 · panel open vs dev tools removed: identical · dev entries in snapshot: 0
+(drawer rects: see sdkcrm-drawer-*-light.txt, after the full-height change)

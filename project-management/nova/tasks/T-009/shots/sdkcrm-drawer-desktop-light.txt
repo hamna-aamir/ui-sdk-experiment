@@ -1,0 +1,8 @@
+# sdkcrm.html · 1440x900 · agent bridge drawer open (full height)
+viewport 1440x900
+drawer rect 904,16,1424,884 · gaps top 16 right 16 bottom 16 · radius 10px · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px · padding-bottom 16px
+log box (last content) 920,592,1408,868 · Dev button 16,851,66,884 · log overlaps Dev button: false · Dev button on top and clear: true
+scrolled to end: gap left 16 bottom 16 · "Showing…" 16,799,140,820 overlaps Dev button: false ·
+page wider than viewport: false
+dev text spilling sideways: 0
+agent.snapshot(): 29 entries · drawer open vs dev tools removed: identical · dev entries: 0

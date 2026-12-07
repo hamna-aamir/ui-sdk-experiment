@@ -1,0 +1,8 @@
+# sdkcrm.html · 1440 · panel open · Copy JSON, live updates, T-008 flows
+Copy JSON → status: Copied 29 entries as JSON
+clipboard: 29 entries, first c19 button Add client
+person pressed Next → panel: c2 pagination · Pagination / page 2 / actions: setPage, next, previous, first, last · Showing 11–20 of 39
+person opened Add client → panel: c5 dialog · Add client / open true · text ["Add client","Name * Company Email * Phone Status"] · buttons ["Lead","Cancel","Save"] / actions: setOpen, press
+person saved → first row: Test Person · Showing 1–10 of 40 · focus: Edit Test Person
+person deleted Test Person → first row: Jonas Berg · Showing 1–10 of 39 · panel status: 34 entries · read 4:31:23 PM
+agent add → ok:true first row Agent Made
