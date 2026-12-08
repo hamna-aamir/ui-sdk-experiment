@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-08T10:17:28.572Z",
+  "generatedAt": "2026-12-08T10:18:23.662Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -1030,14 +1030,14 @@
       "title": "Fair test report: Deals table with and without ui-sdk",
       "type": "chore",
       "lane": "QUICK",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-08",
       "updated": "2026-12-08",
-      "note": "report approved; being saved in git",
+      "note": "done: fair-test report, research/deals-fair-test.html",
       "summary": "Once T-013 (deals.html, plain) and T-014 (sdkdeals.html, ui-sdk) both pass build QA and look the same side by side at 1440: give the same task list to two fresh agents at the same time, one per page (plain: by clicking and typing; ui-sdk: through the agent bridge), and record every step. Then one new HTML report, research/deals-fair-test.html, easy to read with a good layout. It answers: what problems came up building and testing each; what ui-sdk avoided or sped up; what it gave; whether its agent claims held. It also covers tokens, time and clicks; the bridge calls with plain-English explanations; a trace per task on both pages; component behaviour, page by page, with which was better; cost in tokens. Desktop only. The old report and old files stay as they are. Component behaviour (Hamna Amir, 2026-12-08): compared only after both pass build QA; per component, what the plain page missed that ui-sdk gave, and the reverse. It counts what each build missed at its first build QA (from T-013 and T-014's first Check pass) as well as what was still missing at the end, with the rework and tokens each gap cost.",
       "brief": "Once T-013 (deals.html, plain) and T-014 (sdkdeals.html, ui-sdk) both pass build QA and look the same side by side at 1440: give the same task list to two fresh agents at the same time, one per page (plain: by clicking and typing; ui-sdk: through the agent bridge), and record every step. Then one new HTML report, research/deals-fair-test.html, easy to read with a good layout. It answers: what problems came up building and testing each; what ui-sdk avoided or sped up; what it gave; whether its agent claims held. It also covers tokens, time and clicks; the bridge calls with plain-English explanations; a trace per task on both pages; component behaviour, page by page, with which was better; cost in tokens. Desktop only. The old report and old files stay as they are. Component behaviour (Hamna Amir, 2026-12-08): compared only after both pass build QA; per component, what the plain page missed that ui-sdk gave, and the reverse. It counts what each build missed at its first build QA (from T-013 and T-014's first Check pass) as well as what was still missing at the end, with the rework and tokens each gap cost.",
       "acceptance": [
@@ -1069,13 +1069,8 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-015.md",
-      "shots": [
-        "project-management/nova/tasks/T-015/shots/plain-list.jpg",
-        "project-management/nova/tasks/T-015/shots/sdk-dev-panel.jpg",
-        "project-management/nova/tasks/T-015/shots/sdk-grid-focus.jpg",
-        "project-management/nova/tasks/T-015/shots/sdk-list.jpg"
-      ],
+      "file": "project-management/nova/tasks/done/T-015.md",
+      "shots": [],
       "prdTitle": "",
       "moves": [
         {
@@ -1089,9 +1084,13 @@
         {
           "date": "2026-12-08",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     },
     {
       "id": "T-016",

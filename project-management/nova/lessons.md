@@ -16,6 +16,7 @@ work to them.
 ## Standing rules
 
 ## Lessons
+- 2026-12-08 · T-015 · clean.mjs finish deleted the pictures and logs a report in research/ links to (it only reads task documents), and the move to done/ broke the report's paths → for a task whose output is a report, point the report at tasks/done/<id>/ before Finish and restore anything the clean-up removes that the report cites
 - 2026-12-08 · T-014 · build QA passed a kit date field that saves 31 Feb as 3 Feb 0006 and a number field that turns -5 into 5 and 1e3 into 13 → at build QA, feed every date and number field impossible and odd values (31 Feb, 0, -5, 1e3, paste) and read what is saved, not only what is shown
 - 2026-12-08 · T-015 · the agent under test read a task list that also held the expected answers, so its run was not blind → give an agent under test only the instructions; keep the answers in a separate file it is told not to open
 - 2026-12-08 · T-012 · raw colours left in a mock (#fff on filled controls, SVG glyph strokes, a shadow) → every colour, white-on-fill and icon strokes included, is a token before design QA

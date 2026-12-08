@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-08 10:17 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-08 10:18 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -14,9 +14,7 @@ _Nothing here._
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-015 | Fair test report: Deals table with and without ui-sdk | Hamna Amir | chore | - | 2026-12-08 | report approved; being saved in git |
+_Nothing here._
 
 ## Client approval
 
@@ -29,6 +27,7 @@ _Nothing here._
 | T-012 | Deals table: one design for the fair test | Hamna Amir | feature | - | 2026-12-08 | done: the Deals design both versions were built from |
 | T-013 | Deals table in plain HTML, CSS and JS (no ui-sdk) | Hamna Amir | feature | - | 2026-12-08 | done: deals.html, the plain Deals table |
 | T-014 | Deals table with ui-sdk and the agent bridge | Hamna Amir | feature | - | 2026-12-08 | done: sdkdeals.html, the Deals table on ui-sdk with the agent bridge |
+| T-015 | Fair test report: Deals table with and without ui-sdk | Hamna Amir | chore | - | 2026-12-08 | done: fair-test report, research/deals-fair-test.html |
 | T-016 | sdkdeals.html: impossible date and odd values saved wrong | Hamna Amir | bug | - | 2026-12-08 | done: sdkdeals.html refuses impossible dates and saves odd values right |
 | T-001 | Single-file CRM: client list and add-client form | Hamna Amir | feature | R-001 | 2026-12-07 | done: crm.html with client list, search and add-client form |
 | T-002 | CRM: custom status dropdown instead of the native one | Hamna Amir | chore | R-001 | 2026-12-07 | done: status field uses a custom dropdown |
