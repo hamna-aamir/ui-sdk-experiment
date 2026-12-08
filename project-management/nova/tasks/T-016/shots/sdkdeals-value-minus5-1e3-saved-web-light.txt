@@ -1,0 +1,21 @@
+# sdkdeals.html · Add deal · Value -5 and 1e3, then Save · web light 1440x900 · 2026-12-08T09:54:18Z
+Fresh data (deals.v1 removed), real keys
+
+## Value -5
+typed Value keys [- 5] → field shows '-5'
+after leaving Value → field shows '0'
+typed Close date keys [1 2 1 9 2 0 2 6] → parts '12/19/2026'
+Save pressed → dialog open: false · errors: []
+saved: {"id":25,"name":"Minus test","company":"Acme","owner":"Ayesha Khan","stage":"Lead","value":0,"close":"2026-12-19"}
+row in grid: Minus test Acme Ayesha Khan Lead $0 Dec 19, 2026 Edit Delete
+
+## Value 1e3
+typed Value keys [1 e 3] → field shows '1e3'
+after leaving Value → field shows '1000'
+typed Close date keys [1 2 1 9 2 0 2 6] → parts '12/19/2026'
+Save pressed → dialog open: false · errors: []
+saved: {"id":26,"name":"Exponent test","company":"Acme","owner":"Ayesha Khan","stage":"Lead","value":1000,"close":"2026-12-19"}
+row in grid: Exponent test Acme Ayesha Khan Lead $1,000 Dec 19, 2026 Edit Delete
+
+## Value 1e3, saved with Enter in the field
+saved: {"id":27,"name":"Enter test","company":"Acme","owner":"Ayesha Khan","stage":"Lead","value":1000,"close":"2026-12-19"}

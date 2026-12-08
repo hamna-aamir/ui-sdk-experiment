@@ -1160,6 +1160,65 @@ const editor = { id: null, opener: null, submitted: false }
 
 f.value.format = { useGrouping: false, maximumFractionDigits: 0 }
 
+// Value: with min 0 the Number Input refuses "-" and "e", so -5 became 5 and 1e3 became 13. The page lets the
+// browser's number characters in and, on leaving, reads a signed or exponent number the way the plain field does
+// (spec 11: below 0 becomes 0, 1e3 is 1000).
+// shortcut: works around ui-sdk 0.1.0-beta.23's Number Input; drop it when the kit reads these itself.
+const valueInput = f.value.querySelector("input")
+f.value.addEventListener("beforeinput", (event) => {
+  if (!event.inputType.startsWith("insert") || event.data === null) return
+  const t = valueInput.value
+  const next = t.slice(0, valueInput.selectionStart ?? t.length) + event.data + t.slice(valueInput.selectionEnd ?? t.length)
+  if (/^[+-]?(\d+\.?\d*|\.\d*)?(e[+-]?\d*)?$/i.test(next)) event.stopPropagation()
+}, true)
+function settleValue() {
+  const text = valueInput.value.trim()
+  const n = Number(text)
+  if (!/[eE+-]/.test(text) || !Number.isFinite(n)) return
+  valueInput.value = String(Math.min(99999999, Math.max(0, Math.round(n))))
+  valueInput.dispatchEvent(new Event("input", { bubbles: true }))
+}
+f.value.addEventListener("focusout", settleValue, true)
+f.value.addEventListener("keydown", (event) => { if (event.key === "Enter") settleValue() }, true)
+
+// Close date: the Date Input fits the day to the month while it is typed, so 02 31 2026 became 3 Feb 0006. The
+// page reads a typed day as 1 to 31, the way the plain field does, and empties a day its month doesn't have, so
+// the date counts as half-typed and Save shows "Enter a full close date" (spec 11, Known differences 10).
+// shortcut: works around ui-sdk 0.1.0-beta.23's Date Input typing; drop it when the kit refuses impossible dates.
+const part = (type) => f.close.querySelector(`input[data-type="${type}"]`)
+const daysIn = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate()
+const emptyDay = () => part("day").dispatchEvent(new InputEvent("beforeinput", { inputType: "deleteContentForward", bubbles: true, cancelable: true }))
+let loneDay = "" // one day digit that may still get a second
+f.close.addEventListener("keydown", (event) => { if (!/^\d$/.test(event.key)) loneDay = "" }, true)
+f.close.addEventListener("beforeinput", (event) => {
+  const type = event.target.dataset?.type
+  const digit = event.inputType === "insertText" && /^\d$/.test(event.data ?? "") ? event.data : null
+  const lone = loneDay
+  loneDay = ""
+  if (!digit || (type !== "day" && type !== "year")) return
+  const yearText = part("year").value
+  // The kit moves to the year after a day digit like 3 in February; the next digit still belongs to the day.
+  if (type === "day" || (lone && !yearText)) {
+    const text = lone + digit
+    const day = Number(text)
+    if (text.length === 1) {
+      if (day * 10 <= 31) loneDay = text
+      return
+    }
+    const month = Number(part("month").value)
+    if (day < 1 || day > 31 || !month || day <= daysIn(/^\d{4}$/.test(yearText) ? Number(yearText) : 2000, month)) return
+    event.preventDefault()
+    event.stopPropagation()
+    emptyDay()
+    if (type === "day") part("year").focus()
+    return
+  }
+  // A typed year can make 29 February a day that doesn't exist; the kit would move it to the 28th.
+  const before = part("day").value
+  // The kit fits the day after this event's microtasks, so look a task later.
+  setTimeout(() => { if (before && part("day").value !== before) emptyDay() })
+}, true)
+
 function readForm() {
   return {
     name: (f.name.value ?? "").trim(),

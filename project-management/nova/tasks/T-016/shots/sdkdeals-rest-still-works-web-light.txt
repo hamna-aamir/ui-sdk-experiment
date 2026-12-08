@@ -1,0 +1,21 @@
+# sdkdeals.html · the rest still works · web light 1440x900 · 2026-12-08T10:04:55Z
+Fresh data, real keys
+
+## Value field, other input
+keys [a b c] → typed '' → after leaving  (null)
+keys [1 2 0 0 . 6] → typed '1200.6' → after leaving 1201 (1201)
+keys [5 ArrowUp ArrowUp ArrowDown] → typed '6' → after leaving 6 (6)
+keys [0 ArrowDown] → typed '0' → after leaving 0 (0)
+keys [1 2 $ ,] → typed '12,' → after leaving 12 (12)
+empty form, Save → errors: [Enter a deal name, Enter a company, Enter a value of 0 or more, Enter a full close date]
+
+## Edit an existing deal (first row), change nothing, Save
+dialog shows value 48000 (48000), date 12/19/2026 (2026-12-19)
+before: {"id":1,"name":"Northwind renewal","company":"Northwind Traders","owner":"Ayesha Khan","stage":"Proposal","value":48000,"close":"2026-12-19"}
+after:  {"id":1,"name":"Northwind renewal","company":"Northwind Traders","owner":"Ayesha Khan","stage":"Proposal","value":48000,"close":"2026-12-19"}
+
+## Grid, sort, bridge
+Value sorted twice → aria-sort descending, first row: Meridian Bank rollout Meridian Bank Daniel Ortiz Proposal $215,000 Mar 31, 2027 Edit Delete
+rows on page: 10 · grid role: grid
+bridge: agent.snapshot() items 38
+page errors during run: [] · page wider than viewport: false

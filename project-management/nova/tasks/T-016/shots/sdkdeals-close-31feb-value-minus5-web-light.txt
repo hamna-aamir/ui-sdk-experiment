@@ -1,0 +1,52 @@
+# sdkdeals.html · Add deal · Close date 31 Feb 2026 and Value -5 · web light 1440x900 · 2026-12-08T09:45:56Z
+Steps (real keys, fresh data): Deal name 'Date test', Company 'Acme', Value keys '-' '5', then month part keys 0 2 3 1 2 0 2 6, then Save pressed.
+
+## Value -5
+after typing: '-5' (the '-' is let in)
+after leaving the field: text '0', Number Input value 0
+
+## Close date after typing 02 31 2026
+parts: month='02' day='' year='2026' · value=null · focus moved to year after the impossible 31
+
+## After Save
+{"dialogOpen":true,"errorsShown":["Enter a full close date"],"closeFieldInvalid":true,"focus":"month","savedDeals":24,"savedHasDateTest":false}
+
+## Structure (orca snapshot, dialog)
+- dialog "Add deal"
+  - heading "Add deal" [level=2, ref=e145]
+  - generic
+    - generic
+      - generic
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e148]: Date test
+        - StaticText "Date test"
+    - generic
+      - generic
+        - StaticText "Company (required)"
+      - textbox "Company (required)" [ref=e149]: Acme
+        - StaticText "Acme"
+    - generic
+      - StaticText "Owner"
+      - combobox "Owner" [expanded=false, ref=e150]: Ayesha Khan
+        - StaticText "Ayesha Khan"
+    - generic
+      - StaticText "Stage"
+      - combobox "Stage" [expanded=false, ref=e151]: Lead
+        - StaticText "Lead"
+    - generic
+      - generic
+        - StaticText "Value in US dollars (required)"
+      - textbox "Value in US dollars (required)" [ref=e152]: 0
+        - StaticText "0"
+    - generic
+      - generic
+        - StaticText "Close date (required)"
+      - group "Close date (required)"
+        - spinbutton "month" [ref=e153]: 2
+          - StaticText "02"
+        - spinbutton "day" [ref=e154]: 0
+        - spinbutton "year" [ref=e155]: 2026
+          - StaticText "2026"
+      - StaticText "Enter a full close date"
+  - button "Cancel" [ref=e146]
+  - button "Add deal" [ref=e147]
