@@ -1,0 +1,69 @@
+# deals · save-error · web 1440x900 · light · 2026-12-08T07:37:26Z
+Reached by: typed Company Cedar Bay Hotels, Value 18000, Close date 12 02 2027 (dd/mm/yyyy region); console: Storage.prototype.setItem throws SecurityError (spec 5); Enter in the date field
+
+## Structure (orca snapshot)
+- dialog "Add deal"
+  - form
+    - heading "Add deal" [level=2, ref=e1343]
+    - alert
+      - StaticText "The deal wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select Add deal again."
+    - LabelText
+      - StaticText "Deal name (required)"
+    - textbox "Deal name (required)" [ref=e1344]: Cedar Bay pilot
+      - StaticText "Cedar Bay pilot"
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e1345]: Cedar Bay Hotels
+      - StaticText "Cedar Bay Hotels"
+    - StaticText "Owner"
+    - combobox "Owner" [expanded=false, ref=e1349]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e1350]: Lead
+      - StaticText "Lead"
+    - LabelText
+      - StaticText "Value in US dollars (required)"
+    - spinbutton "Value in US dollars (required)" [ref=e1346]: 18000
+      - StaticText "18000"
+    - LabelText
+      - StaticText "Close date (required)"
+    - Date "Close date (required)": 2027-02-12
+      - generic
+        - spinbutton "Day Day" [ref=e1351]: 12
+          - StaticText "12"
+        - StaticText "/"
+        - spinbutton "Month Month" [ref=e1352]: 2
+          - StaticText "02"
+        - StaticText "/"
+        - spinbutton "Year Year" [ref=e1353]: 2027
+          - StaticText "2027"
+    - button "Cancel" [ref=e1347]
+    - button "Add deal" [ref=e1348]
+
+## Values
+1440x900 · focus: <button#dlg-save> name "Add deal" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 861.7,655 94.3x40
+dialog: 460,181 520x538 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 24px · gap normal · radius 10px · border none · display block · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+title: 484,205 472x26 · color #1a1a1a · bg none · 20px/26px w700 · pad 0px · gap normal · radius 0px · border none · display block
+alert: 484,247 472x60 · color #c62828 · bg none · 14px/21px w400 · pad 8px 12px · gap normal · radius 6px · border 1px solid #c62828 · display block
+grid: 484,323 472x308 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none · display grid
+label Deal name: 484,323 472x21 · color #1a1a1a · bg none · 14px/21px w500 · pad 0px · gap normal · radius 0px · border none · display block · cursor default
+req span: 557.1,325 64.2x16.5 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display inline · cursor default
+Deal name: 484,348 472x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+err name: 0,0 0x0 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+Company: 484,429 472x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+err company: 0,0 0x0 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+label Owner: 484,485 228x21 · color #1a1a1a · bg none · 14px/21px w500 · pad 0px · gap normal · radius 0px · border none · display block
+Owner select: 484,510 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · cursor pointer
+Stage select: 728,510 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · cursor pointer
+Value: 484,591 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+err value: 0,0 0x0 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+Close date: 728,591 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+err close: 0,0 0x0 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+actions: 484,655 472x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 8px · radius 0px · border none · display flex
+Cancel: 772.6,655 81.1x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor pointer
+Save: 861.7,655 94.3x40 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · outline 2px solid #2b59c3 off 1px · cursor pointer
+
+## Faults
+faults: none
+{"alert":"The deal wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select Add deal again.","role":"alert","values":["Cedar Bay pilot","Cedar Bay Hotels","18000","2027-02-12"],"open":true,"stored":24,"listFirst":"Northwind renewal"}
+Retry after restoring setItem, Enter on Add deal: {"open":false,"stored":25,"first":"Cedar Bay pilot","focus":"Edit Cedar Bay pilot"}

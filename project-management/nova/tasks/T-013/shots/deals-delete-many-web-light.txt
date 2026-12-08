@@ -1,0 +1,23 @@
+# deals · delete-many · web 1440x900 · light · 2026-12-08T07:38:35Z
+Reached by: clicked boxes of rows 1, 2, 4; clicked the bar's Delete, Esc (focus back on the bar's Delete), Enter (real key) so the focus ring shows as in the image
+
+## Structure (orca snapshot)
+- alertdialog "Delete 3 deals?"
+  - heading "Delete 3 deals?" [level=2, ref=e1639]
+  - paragraph
+    - StaticText "Northwind renewal, Bluepeak pilot and Sandline fleet tracking will be deleted. This can’t be undone."
+  - button "Cancel" [ref=e1640]
+  - button "Delete 3 deals" [ref=e1641]
+
+## Values
+1440x900 · focus: <button#cfm-cancel> name "Cancel" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 694.9,485.5 81.1x40
+confirm: 500,350.5 440x199 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 24px · gap normal · radius 10px · border none · display block · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+title: 524,374.5 392x26 · color #1a1a1a · bg none · 20px/26px w700 · pad 0px · gap normal · radius 0px · border none · display block
+text: 524,416.5 392x45 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+Cancel: 694.9,485.5 81.1x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · outline 2px solid #2b59c3 off 1px · cursor pointer
+Delete 3 deals (danger): 784,485.5 132x40 · color #ffffff · bg #c62828 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #c62828 · display flex · cursor pointer
+bar: 935.1,96 384.9x40 · color #1a1a1a · bg #edf2fc · 15px/22.5px w400 · pad 4px 4px 4px 16px · gap 8px · radius 8px · border none · display flex
+
+## Faults
+faults: none
+Note: opened with the mouse, Cancel takes focus without a ring (Chromium's :focus-visible after a pointer press); opened from the keyboard it shows the ring as here.

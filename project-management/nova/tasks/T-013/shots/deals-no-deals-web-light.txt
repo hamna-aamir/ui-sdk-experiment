@@ -1,0 +1,32 @@
+# deals · no-deals · web 1440x900 · light · 2026-12-08T07:34:58Z
+Reached by: stored {deals:[],nextId:25} (what deleting every deal leaves), reload; the delete-all path itself was run in job 1
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e438]
+    - StaticText "0 deals"
+    - button "Add deal" [ref=e439]
+  - generic
+    - heading "No deals yet" [level=2, ref=e440]
+    - paragraph
+      - StaticText "Deals you add show here, with their stage, value and close date."
+    - button "Add your first deal" [ref=e441]
+  - status
+
+## Values
+1440x900 · focus: body
+header: 120,32 1200x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display flex
+count: 194.8,44 49.7x22.5 · color #666666 · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block · tabular-nums
+Add deal: 1225.7,32 94.3x40 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · cursor pointer
+toolbar: 0,0 0x0 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none · display none
+table: 0,0 0x0 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid #e3e3e3 · display none
+pager: 0,0 0x0 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+no-match box: 0,0 0x0 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 48px 16px · gap normal · radius 8px · border 1px solid #e3e3e3 · display none
+no-deals box: 120,96 1200x202.6 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 48px 16px · gap normal · radius 8px · border 1px solid #e3e3e3 · display block
+h2: 137,145 1166x22.1 · color #1a1a1a · bg none · 17px/22.1px w700 · pad 0px · gap normal · radius 0px · border none · display block
+text: 137,171.1 1166x22.5 · color #666666 · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+button: 640.4,209.6 159.3x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display inline-flex · cursor pointer
+
+## Faults
+faults: none

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals · CRM</title>
+<style>
+:root {
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --fg-disabled: #a3a3a3;
+  --line: #e3e3e3;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --accent: #2b59c3;
+  --accent-hover: #234bb0;
+  --err: #c62828;
+  --err-hover: #a51f1f;
+  --on-fill: #ffffff;
+  --field-line: #8a8a8a;
+  --field-line-hover: #5c5c5c;
+  --hover: #eceef2;
+  --row-hover: #f5f7fb;
+  --row-selected: #edf2fc;
+  --bulk-bg: #edf2fc;
+  --scrim: rgba(0,0,0,.35);
+  --stage-lead-bg: #fff4d6; --stage-lead-fg: #7a5200;
+  --stage-qualified-bg: #e1ecfd; --stage-qualified-fg: #1f4b99;
+  --stage-proposal-bg: #efe7fb; --stage-proposal-fg: #5a3592;
+  --stage-won-bg: #dcf3e2; --stage-won-fg: #1d6b35;
+  --stage-lost-bg: #eeeeee; --stage-lost-fg: #555555;
+
+  --shadow-pop: 0 8px 24px rgba(0,0,0,.14);
+  --shadow-dialog: 0 12px 40px rgba(0,0,0,.2);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --radius-sm: 4px; --radius-control: 6px; --radius-box: 8px; --radius-dialog: 10px; --radius-pill: 999px;
+
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-small: 13px; --text-label: 14px; --text-body: 15px; --text-heading: 17px;
+  --text-title: 20px; --text-display: 24px;
+  --leading-body: 1.5; --leading-title: 1.3; --leading-display: 1.25;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  --dur-fast: 150ms;
+
+  --content-max: 1200px;
+  --control-h: 40px; --control-h-sm: 32px; --page-btn: 36px; --row-btn-h: 28px;
+  --row-h: 48px; --head-h: 44px;
+  --check: 18px; --check-edge: 1.5px; --glyph: 12px; --icon: 16px; --pill-h: 24px; --chev: 7px;
+  --focus-w: 2px;
+  --dialog-w: 520px; --confirm-w: 440px; --search-w: 320px; --filter-w: 168px; --menu-min-w: 180px;
+  /* spec 4 "Sort arrows": arrow box 10px wide */
+  --sort-arrow-w: 10px;
+
+  --ease: var(--dur-fast) ease-out;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; font-family: var(--font-family); font-size: var(--text-body); line-height: var(--leading-body);
+  color: var(--fg); background: var(--bg);
+}
+button, input { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+main {
+  max-width: calc(var(--content-max) + 2 * var(--space-8)); margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-16);
+}
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
+.title { display: flex; align-items: baseline; gap: var(--space-3); }
+h1 { margin: 0; font-size: var(--text-display); font-weight: var(--weight-bold); line-height: var(--leading-display); }
+.count { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: var(--control-h); padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--fg); font-size: var(--text-body); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.danger { background: var(--err); border-color: var(--err); color: var(--on-fill); }
+.btn.row { height: var(--row-btn-h); padding: 0 var(--space-3); font-size: var(--text-small); }
+.btn.bar { height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-label); }
+.btn.bar.danger-text { color: var(--err); }
+.btn.page { height: var(--page-btn); min-width: var(--page-btn); padding: 0 var(--space-3); }
+.btn.page.current { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.page[aria-disabled="true"] { color: var(--fg-disabled); background: var(--bg); border-color: var(--line); cursor: default; }
+@media (hover: hover) {
+  .btn:hover { background: var(--hover); }
+  .btn.primary:hover, .btn.page.current:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.danger:hover { background: var(--err-hover); border-color: var(--err-hover); }
+  .btn.bar:hover { background: var(--surface); border-color: var(--field-line); }
+  .btn.page[aria-disabled="true"]:hover { background: var(--bg); border-color: var(--line); }
+}
+.chev {
+  width: var(--chev); height: var(--chev); flex: none;
+  border-right: var(--check-edge) solid var(--muted); border-bottom: var(--check-edge) solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+[aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
+
+/* Toolbar */
+.toolbar { display: flex; align-items: center; gap: var(--space-4); min-height: var(--control-h); margin-bottom: var(--space-4); }
+.search { position: relative; width: var(--search-w); }
+.search svg { position: absolute; left: var(--space-3); top: 50%; width: var(--icon); height: var(--icon); transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.field {
+  width: 100%; height: var(--control-h); padding: 0 var(--space-3); border: 1px solid var(--field-line);
+  border-radius: var(--radius-control); background: var(--surface); font-size: var(--text-body);
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+.search .field { padding-left: calc(var(--space-3) + var(--icon) + var(--space-2)); }
+.field::placeholder { color: var(--muted); }
+.field::-webkit-search-cancel-button { cursor: pointer; }
+@media (hover: hover) { .field:hover { border-color: var(--field-line-hover); } }
+.field[aria-invalid="true"], .field[aria-invalid="true"]:hover { border-color: var(--err); }
+.field[type="number"] { appearance: textfield; }
+.field[type="number"]::-webkit-inner-spin-button, .field[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.field[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+.field[type="date"] { cursor: text; } /* spec 3: date fields keep the text cursor (Chromium gives it the arrow) */
+.field[type="date"].empty { color: var(--muted); }
+.filter { display: flex; align-items: center; gap: var(--space-2); }
+.filter-label { font-size: var(--text-label); color: var(--muted); }
+.filter .select { width: var(--filter-w); }
+
+/* Select and menu */
+.select, .menu-wrap { position: relative; }
+.select-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%;
+  height: var(--control-h); padding: 0 var(--space-3); border: 1px solid var(--field-line); border-radius: var(--radius-control);
+  background: var(--surface); font-size: var(--text-body); text-align: left; cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+.select-btn .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .select-btn:hover { border-color: var(--field-line-hover); } }
+.pop {
+  position: absolute; z-index: 10; top: calc(100% + var(--space-1)); left: 0; min-width: 100%; margin: 0;
+  padding: var(--space-1); list-style: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-box); box-shadow: var(--shadow-pop); font-size: var(--text-body); font-weight: var(--weight-regular);
+}
+.menu.pop { min-width: var(--menu-min-w); }
+.pop [role="option"], .pop [role="menuitem"] {
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; color: var(--fg);
+}
+.pop [aria-selected="true"] { font-weight: var(--weight-semibold); color: var(--accent); }
+.pop .hl, .pop [role="menuitem"]:focus { background: var(--accent); color: var(--on-fill); outline: none; }
+
+/* Selection bar */
+.bulk {
+  display: flex; align-items: center; gap: var(--space-2); margin-left: auto; height: var(--control-h);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--bulk-bg); border-radius: var(--radius-box);
+}
+.bulk-count { font-weight: var(--weight-semibold); margin-right: var(--space-2); }
+
+/* Table */
+table {
+  width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-box);
+}
+th, td {
+  padding: 0 var(--space-3); vertical-align: middle; border-bottom: 1px solid var(--line); text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+th { height: var(--head-h); font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--muted); }
+td { height: var(--row-h); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius-box) - 1px); }
+tbody tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius-box) - 1px); }
+.c-check { padding: 0; text-align: center; cursor: pointer; }
+.c-check .box { display: flex; margin: 0 auto; } /* a block in the cell: exact vertical centre, not on the text baseline */
+.c-name { font-weight: var(--weight-semibold); }
+.c-value { text-align: right; }
+.c-edit { padding-right: var(--space-1); }
+.c-del { padding-left: var(--space-1); }
+@media (hover: hover) { tbody tr:hover td { background: var(--row-hover); } }
+tbody tr.sel td { background: var(--row-selected); }
+
+.sort {
+  display: inline-flex; align-items: center; gap: var(--space-1); height: var(--row-btn-h); padding: 0 var(--space-1);
+  margin-left: calc(-1 * var(--space-1)); border: 0; background: none; color: inherit; font-weight: inherit; cursor: pointer;
+  transition: color var(--ease);
+}
+.c-value .sort { margin-left: 0; margin-right: calc(-1 * var(--space-1)); }
+.sort .arrow { width: var(--sort-arrow-w); text-align: center; }
+th[aria-sort] .sort { color: var(--fg); }
+.sort .arrow:empty::before { content: "↕"; color: var(--muted); visibility: hidden; }
+.sort:focus-visible .arrow:empty::before { visibility: visible; }
+@media (hover: hover) {
+  .sort:hover { color: var(--fg); }
+  .sort:hover .arrow:empty::before { visibility: visible; }
+}
+
+/* Checkbox */
+.box { position: relative; display: inline-flex; width: var(--check); height: var(--check); vertical-align: middle; }
+.box input {
+  appearance: none; margin: 0; width: var(--check); height: var(--check); border: var(--check-edge) solid var(--field-line);
+  border-radius: var(--radius-sm); background: var(--surface); cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+@media (hover: hover) { .box input:hover { border-color: var(--field-line-hover); } }
+.box input:checked, .box input:indeterminate, .box input:checked:hover, .box input:indeterminate:hover { background: var(--accent); border-color: var(--accent); }
+.box svg { position: absolute; top: 50%; left: 50%; width: var(--glyph); height: var(--glyph); transform: translate(-50%, -50%); color: var(--on-fill); pointer-events: none; display: none; }
+.box input:checked:not(:indeterminate) ~ .g-check, .box input:indeterminate ~ .g-mixed { display: block; }
+
+.pill {
+  display: inline-flex; align-items: center; height: var(--pill-h); padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  font-size: var(--text-small); font-weight: var(--weight-medium);
+}
+.pill.Lead { background: var(--stage-lead-bg); color: var(--stage-lead-fg); }
+.pill.Qualified { background: var(--stage-qualified-bg); color: var(--stage-qualified-fg); }
+.pill.Proposal { background: var(--stage-proposal-bg); color: var(--stage-proposal-fg); }
+.pill.Won { background: var(--stage-won-bg); color: var(--stage-won-fg); }
+.pill.Lost { background: var(--stage-lost-bg); color: var(--stage-lost-fg); }
+
+/* Pager */
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-4); }
+.range { font-size: var(--text-label); color: var(--muted); }
+.pages { display: flex; gap: var(--space-2); }
+
+/* Empty box */
+.empty-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  padding: var(--space-12) var(--space-4); text-align: center;
+}
+.empty-box h2 { margin: 0 0 var(--space-1); font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-title); }
+.empty-box p { margin: 0 0 var(--space-4); color: var(--muted); overflow-wrap: anywhere; }
+
+/* Dialogs */
+dialog {
+  width: var(--dialog-w); max-width: none; padding: var(--space-6); border: 0; border-radius: var(--radius-dialog);
+  background: var(--surface); color: var(--fg); box-shadow: var(--shadow-dialog); overflow: visible;
+}
+dialog.confirm { width: var(--confirm-w); }
+dialog::backdrop { background: var(--scrim); }
+dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-title); }
+.alert {
+  margin-bottom: var(--space-4); padding: var(--space-2) var(--space-3); border: 1px solid var(--err);
+  border-radius: var(--radius-control); color: var(--err); font-size: var(--text-label);
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.full { grid-column: 1 / -1; }
+.lbl { display: block; margin-bottom: var(--space-1); font-size: var(--text-label); font-weight: var(--weight-medium); }
+.req { color: var(--muted); font-weight: var(--weight-regular); }
+.err { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--err); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+.confirm p { margin: 0 0 var(--space-6); overflow-wrap: anywhere; }
+.confirm .actions { margin-top: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title"><h1>Deals</h1><span class="count num" id="count"></span></div>
+    <button type="button" class="btn primary" id="add">Add deal</button>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11 L14.5 14.5"/></svg>
+      <input type="search" class="field" id="q" placeholder="Search deals or companies" aria-label="Search deals or companies" autocomplete="off">
+    </div>
+    <div class="filter">
+      <span class="filter-label" id="filter-label">Stage</span>
+      <div class="select" id="filter"></div>
+    </div>
+    <div class="bulk" id="bulk" role="group" aria-label="Selected deals" hidden>
+      <span class="bulk-count num" id="bulk-count"></span>
+      <div class="menu-wrap">
+        <button type="button" class="btn bar" id="stage-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="stage-menu">Change stage<span class="chev" aria-hidden="true"></span></button>
+        <ul class="pop menu" id="stage-menu" role="menu" aria-label="Change stage to" hidden></ul>
+      </div>
+      <button type="button" class="btn bar danger-text" id="bulk-del" aria-label="Delete selected">Delete</button>
+      <button type="button" class="btn bar" id="bulk-clear" aria-label="Clear selection">Clear</button>
+    </div>
+  </div>
+
+  <table id="table" aria-label="Deals">
+    <colgroup>
+      <col style="width:48px"><col><col style="width:200px"><col style="width:150px"><col style="width:124px">
+      <col style="width:128px"><col style="width:132px"><col style="width:68px"><col style="width:84px">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="c-check" id="all-cell"><span class="box"><input type="checkbox" id="all" aria-label="Select all deals on this page"><svg class="g-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="g-mixed" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6 L9 6"/></svg></span></th>
+        <th data-key="name"><button type="button" class="sort" data-key="name" aria-label="Sort by Deal">Deal<span class="arrow" aria-hidden="true"></span></button></th>
+        <th>Company</th>
+        <th>Owner</th>
+        <th>Stage</th>
+        <th class="c-value" data-key="value"><button type="button" class="sort" data-key="value" aria-label="Sort by Value">Value<span class="arrow" aria-hidden="true"></span></button></th>
+        <th data-key="close"><button type="button" class="sort" data-key="close" aria-label="Sort by Close date">Close date<span class="arrow" aria-hidden="true"></span></button></th>
+        <th class="c-edit"><span class="sr">Edit</span></th>
+        <th class="c-del"><span class="sr">Delete</span></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <nav class="pager" id="pager" aria-label="Pages">
+    <span class="range num" id="range"></span>
+    <div class="pages" id="pages"></div>
+  </nav>
+
+  <section class="empty-box" id="nomatch" hidden>
+    <h2>No deals match</h2>
+    <p id="nomatch-text"></p>
+    <button type="button" class="btn" id="nomatch-btn"></button>
+  </section>
+
+  <section class="empty-box" id="nodeals" hidden>
+    <h2>No deals yet</h2>
+    <p>Deals you add show here, with their stage, value and close date.</p>
+    <button type="button" class="btn" id="nodeals-btn">Add your first deal</button>
+  </section>
+
+  <div class="sr" role="status" id="status"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="form" novalidate>
+    <h2 id="dlg-title">Add deal</h2>
+    <div class="alert" id="dlg-alert" role="alert" hidden></div>
+    <div class="grid">
+      <div class="full">
+        <label class="lbl" for="f-name">Deal name <span class="req">(required)</span></label>
+        <input class="field" id="f-name" autocomplete="off">
+        <p class="err" id="e-name" hidden>Enter a deal name</p>
+      </div>
+      <div class="full">
+        <label class="lbl" for="f-company">Company <span class="req">(required)</span></label>
+        <input class="field" id="f-company" autocomplete="off">
+        <p class="err" id="e-company" hidden>Enter a company</p>
+      </div>
+      <div>
+        <span class="lbl" id="l-owner">Owner</span>
+        <div class="select" id="f-owner"></div>
+      </div>
+      <div>
+        <span class="lbl" id="l-stage">Stage</span>
+        <div class="select" id="f-stage"></div>
+      </div>
+      <div>
+        <label class="lbl" for="f-value">Value in US dollars <span class="req">(required)</span></label>
+        <input class="field" id="f-value" type="number" min="0" max="99999999" step="1" inputmode="numeric">
+        <p class="err" id="e-value" hidden>Enter a value of 0 or more</p>
+      </div>
+      <div>
+        <label class="lbl" for="f-close">Close date <span class="req">(required)</span></label>
+        <input class="field empty" id="f-close" type="date">
+        <p class="err" id="e-close" hidden>Enter a full close date</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="dlg-cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="dlg-save">Add deal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cfm" class="confirm" role="alertdialog" aria-labelledby="cfm-title" aria-describedby="cfm-text">
+  <h2 id="cfm-title"></h2>
+  <p id="cfm-text"></p>
+  <div class="actions">
+    <button type="button" class="btn" id="cfm-cancel">Cancel</button>
+    <button type="button" class="btn danger" id="cfm-ok"></button>
+  </div>
+</dialog>
+
+<script>
+const KEY = 'deals.v1';
+const PER_PAGE = 10;
+const OWNERS = ['Ayesha Khan', 'Daniel Ortiz', 'Mei Chen', 'Sofia Rossi'];
+const STAGES = ['Lead', 'Qualified', 'Proposal', 'Won', 'Lost'];
+const SAMPLE = [
+  ['Northwind renewal', 'Northwind Traders', 0, 2, 48000, '2026-12-19'],
+  ['Bluepeak pilot', 'Bluepeak Labs', 1, 1, 12500, '2027-01-15'],
+  ['Harbor expansion', 'Harbor & Co.', 2, 3, 86000, '2026-11-28'],
+  ['Sandline fleet tracking', 'Sandline Logistics', 3, 0, 23000, '2027-02-27'],
+  ['Verde Studio rebrand', 'Verde Studio', 0, 4, 9800, '2026-11-14'],
+  ['Cliffside media plan', 'Cliffside Media', 1, 2, 31200, '2027-01-08'],
+  ['Monsoon analytics seats', 'Monsoon Analytics', 2, 1, 54000, '2027-02-10'],
+  ['Atelier Nord storefront', 'Atelier Nord', 3, 0, 7500, '2027-03-05'],
+  ['Kumo Systems support', 'Kumo Systems', 0, 3, 19900, '2026-10-30'],
+  ['Copperleaf upgrade', 'Copperleaf Software', 1, 2, 64500, '2026-12-31'],
+  ['Fjordline onboarding', 'Fjordline Shipping', 2, 0, 15000, '2027-03-20'],
+  ['Granite & Oak fit-out', 'Granite & Oak', 3, 1, 128000, '2027-04-02'],
+  ['Lumen Health pilot', 'Lumen Health', 0, 2, 42000, '2027-01-22'],
+  ['Saltmarsh licences', 'Saltmarsh Foods', 1, 4, 11000, '2026-11-05'],
+  ['Brightwater analytics', 'Brightwater Energy', 2, 3, 73400, '2026-12-02'],
+  ['Tallis Robotics trial', 'Tallis Robotics', 3, 0, 5000, '2027-02-14'],
+  ['Orchard Lane catalogue', 'Orchard Lane', 0, 1, 26800, '2027-01-29'],
+  ['Meridian Bank rollout', 'Meridian Bank', 1, 2, 215000, '2027-03-31'],
+  ['Pinecrest renewal', 'Pinecrest Schools', 2, 3, 38000, '2026-11-20'],
+  ['Quayside events package', 'Quayside Events', 3, 0, 8900, '2027-04-18'],
+  ['Redstone audit tools', 'Redstone Mining', 0, 1, 47500, '2027-02-06'],
+  ['Silverline add-on seats', 'Silverline Telecom', 1, 0, 3600, '2027-01-12'],
+  ['Tidewater data migration', 'Tidewater Ports', 2, 2, 91000, '2027-02-20'],
+  ['Union Square retail kit', 'Union Square Retail', 3, 4, 17250, '2026-10-24'],
+].map(([name, company, o, s, value, close], i) => ({ id: i + 1, name, company, owner: OWNERS[o], stage: STAGES[s], value, close }));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => '$' + n.toLocaleString('en-US');
+const dateFmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+// ---------- data ----------
+function valid(d) {
+  return d && Array.isArray(d.deals) && Number.isInteger(d.nextId) && d.deals.every(x => x && Number.isInteger(x.id) &&
+    typeof x.name === 'string' && typeof x.company === 'string' && OWNERS.includes(x.owner) && STAGES.includes(x.stage) &&
+    Number.isInteger(x.value) && /^\d{4}-\d{2}-\d{2}$/.test(x.close));
+}
+function write(data) { localStorage.setItem(KEY, JSON.stringify(data)); }
+function load() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch { d = null; }
+  if (valid(d)) return d;
+  d = { deals: SAMPLE.map(x => ({ ...x })), nextId: 25 };
+  try { write(d); } catch {}
+  return d;
+}
+let data = load();
+const view = { q: '', stage: 'all', sort: null, page: 1 };
+const sel = new Set();
+
+function shown() {
+  const q = view.q.trim().toLowerCase();
+  let list = data.deals.filter(d => (view.stage === 'all' || d.stage === view.stage) &&
+    (!q || d.name.toLowerCase().includes(q) || d.company.toLowerCase().includes(q)));
+  if (view.sort) {
+    const { key, dir } = view.sort, m = dir === 'ascending' ? 1 : -1;
+    const cmp = key === 'name' ? (a, b) => a.name.localeCompare(b.name) : key === 'value' ? (a, b) => a.value - b.value : (a, b) => a.close < b.close ? -1 : a.close > b.close ? 1 : 0;
+    list = list.slice().sort((a, b) => m * cmp(a, b)); // Array.sort is stable: equal values keep saved order
+  }
+  return list;
+}
+function pageCount(n) { return Math.max(1, Math.ceil(n / PER_PAGE)); }
+function pageRows() { const all = shown(); return all.slice((view.page - 1) * PER_PAGE, view.page * PER_PAGE); }
+
+let statusT;
+function announce(text) {
+  const s = $('status'); s.textContent = '';
+  clearTimeout(statusT); statusT = setTimeout(() => { s.textContent = text; }, 50);
+}
+
+// ---------- select (APG select-only combobox) ----------
+function makeSelect(root, labelId, options, onChoose) {
+  const id = root.id;
+  root.innerHTML = `<button type="button" class="select-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-lb" aria-labelledby="${labelId}"><span class="val"></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="pop" role="listbox" id="${id}-lb" aria-labelledby="${labelId}" tabindex="-1" hidden>${options.map((o, i) => `<div role="option" id="${id}-o${i}" data-i="${i}">${esc(o.label)}</div>`).join('')}</div>`;
+  const btn = root.querySelector('button'), lb = root.querySelector('[role=listbox]'), opts = [...lb.children];
+  let value = options[0].value, hl = -1;
+  const idx = () => options.findIndex(o => o.value === value);
+  function paint() {
+    btn.querySelector('.val').textContent = options[idx()].label;
+    opts.forEach((o, i) => { o.setAttribute('aria-selected', i === idx()); o.classList.toggle('hl', i === hl); });
+    if (hl >= 0) btn.setAttribute('aria-activedescendant', opts[hl].id); else btn.removeAttribute('aria-activedescendant');
+  }
+  const isOpen = () => !lb.hidden;
+  function open() { closePopups(); lb.hidden = false; btn.setAttribute('aria-expanded', 'true'); hl = idx(); paint(); openPop = api; }
+  function close() { lb.hidden = true; btn.setAttribute('aria-expanded', 'false'); hl = -1; paint(); if (openPop === api) openPop = null; }
+  function choose(i) { const changed = options[i].value !== value; value = options[i].value; close(); btn.focus(); if (changed) onChoose(value); }
+  function nextByLetter(from, ch) {
+    for (let k = 1; k <= options.length; k++) { const i = (from + k) % options.length; if (options[i].label.toLowerCase().startsWith(ch)) return i; }
+    return -1;
+  }
+  btn.addEventListener('click', () => isOpen() ? close() : open());
+  btn.addEventListener('keydown', e => {
+    const k = e.key, n = options.length;
+    if (!isOpen()) {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(k)) { e.preventDefault(); open(); }
+      else if (k.length === 1 && /\S/.test(k) && !e.metaKey && !e.ctrlKey && !e.altKey) { const i = nextByLetter(idx(), k.toLowerCase()); if (i >= 0) choose(i); }
+      return;
+    }
+    if (k === 'ArrowDown') { e.preventDefault(); hl = (hl + 1) % n; paint(); }
+    else if (k === 'ArrowUp') { e.preventDefault(); hl = (hl - 1 + n) % n; paint(); }
+    else if (k === 'Home') { e.preventDefault(); hl = 0; paint(); }
+    else if (k === 'End') { e.preventDefault(); hl = n - 1; paint(); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(hl); }
+    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (k === 'Tab') close();
+    else if (k.length === 1 && /\S/.test(k) && !e.metaKey && !e.ctrlKey && !e.altKey) { const i = nextByLetter(hl, k.toLowerCase()); if (i >= 0) { hl = i; paint(); } }
+  });
+  lb.addEventListener('pointermove', e => { const o = e.target.closest('[role=option]'); if (o && +o.dataset.i !== hl) { hl = +o.dataset.i; paint(); } });
+  lb.addEventListener('mousedown', e => e.preventDefault()); // keep focus on the trigger
+  lb.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if (o) choose(+o.dataset.i); });
+  const api = {
+    root, close, isOpen,
+    get value() { return value; },
+    set value(v) { value = v; paint(); },
+    get btn() { return btn; },
+  };
+  paint();
+  return api;
+}
+
+// ---------- menu (APG menu button) ----------
+const menuBtn = $('stage-btn'), menu = $('stage-menu');
+menu.innerHTML = STAGES.map(s => `<li role="menuitem" tabindex="-1">${s}</li>`).join('');
+const items = [...menu.children];
+const menuApi = { root: menu.parentElement, isOpen: () => !menu.hidden, close: () => closeMenu(false) };
+function openMenu(at) {
+  closePopups(); menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); openPop = menuApi;
+  items[at].focus();
+}
+function closeMenu(focusBtn) {
+  menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); if (openPop === menuApi) openPop = null;
+  if (focusBtn) menuBtn.focus();
+}
+menuBtn.addEventListener('click', () => menu.hidden ? openMenu(0) : closeMenu(true));
+menuBtn.addEventListener('keydown', e => {
+  if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openMenu(0); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(items.length - 1); }
+});
+menu.addEventListener('keydown', e => {
+  const i = items.indexOf(document.activeElement), n = items.length, k = e.key;
+  if (k === 'ArrowDown') { e.preventDefault(); items[(i + 1) % n].focus(); }
+  else if (k === 'ArrowUp') { e.preventDefault(); items[(i - 1 + n) % n].focus(); }
+  else if (k === 'Home') { e.preventDefault(); items[0].focus(); }
+  else if (k === 'End') { e.preventDefault(); items[n - 1].focus(); }
+  else if (k === 'Enter' || k === ' ') { e.preventDefault(); changeStage(items[i].textContent); }
+  else if (k === 'Escape') { e.preventDefault(); closeMenu(true); }
+  else if (k === 'Tab') { closeMenu(false); }
+  else if (k.length === 1 && /\S/.test(k)) {
+    for (let s = 1; s <= n; s++) { const j = (i + s) % n; if (items[j].textContent.toLowerCase().startsWith(k.toLowerCase())) { items[j].focus(); break; } }
+  }
+});
+menu.addEventListener('pointermove', e => { const it = e.target.closest('[role=menuitem]'); if (it && it !== document.activeElement) it.focus(); });
+menu.addEventListener('click', e => { const it = e.target.closest('[role=menuitem]'); if (it) changeStage(it.textContent); });
+
+let openPop = null;
+function closePopups() { if (openPop) openPop.close(); }
+document.addEventListener('pointerdown', e => { if (openPop && !openPop.root.contains(e.target)) closePopups(); });
+
+// ---------- render ----------
+const filterSel = makeSelect($('filter'), 'filter-label', [{ value: 'all', label: 'All stages' }, ...STAGES.map(s => ({ value: s, label: s }))], v => {
+  view.stage = v; view.page = 1; sel.clear(); render();
+});
+
+function render() {
+  $('count').textContent = plural(data.deals.length, 'deal', 'deals');
+  const none = data.deals.length === 0;
+  $('toolbar').hidden = none; $('nodeals').hidden = !none;
+  const all = shown();
+  const nomatch = !none && all.length === 0;
+  $('nomatch').hidden = !nomatch;
+  $('table').hidden = $('pager').hidden = none || nomatch;
+  if (nomatch) {
+    const q = view.q.trim(), st = view.stage !== 'all';
+    $('nomatch-text').textContent = q && st ? `Nothing found for “${q}” in ${view.stage}. Try another name or stage.`
+      : q ? `Nothing found for “${q}”. Try another deal or company name.` : `Nothing found in ${view.stage}. Try another stage.`;
+    $('nomatch-btn').textContent = q && st ? 'Clear search and stage' : q ? 'Clear search' : 'Show all stages';
+  }
+  const pages = pageCount(all.length);
+  view.page = Math.min(view.page, pages);
+  const rows = pageRows();
+  for (const id of [...sel]) if (!rows.some(r => r.id === id)) sel.delete(id);
+
+  $('rows').innerHTML = rows.map(d => `<tr data-id="${d.id}">
+    <td class="c-check"><span class="box"><input type="checkbox" aria-label="Select ${esc(d.name)}"><svg class="g-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg></span></td>
+    <td class="c-name" title="${esc(d.name)}">${esc(d.name)}</td>
+    <td title="${esc(d.company)}">${esc(d.company)}</td>
+    <td>${esc(d.owner)}</td>
+    <td><span class="pill ${d.stage}">${d.stage}</span></td>
+    <td class="c-value num">${money(d.value)}</td>
+    <td class="num">${dateFmt(d.close)}</td>
+    <td class="c-edit"><button type="button" class="btn row" data-act="edit" aria-label="Edit ${esc(d.name)}">Edit</button></td>
+    <td class="c-del"><button type="button" class="btn row" data-act="del" aria-label="Delete ${esc(d.name)}">Delete</button></td>
+  </tr>`).join('');
+
+  const first = (view.page - 1) * PER_PAGE + 1, last = first + rows.length - 1;
+  $('range').textContent = all.length === 1 ? 'Showing 1 deal'
+    : rows.length === 1 ? `Showing ${first} of ${all.length} deals` : `Showing ${first}–${last} of ${all.length} deals`;
+  let html = `<button type="button" class="btn page" data-page="prev" aria-label="Previous page" aria-disabled="${view.page === 1}">Previous</button>`;
+  for (let p = 1; p <= pages; p++) html += `<button type="button" class="btn page num${p === view.page ? ' current' : ''}" data-page="${p}" aria-label="Page ${p}"${p === view.page ? ' aria-current="page"' : ''}>${p}</button>`;
+  html += `<button type="button" class="btn page" data-page="next" aria-label="Next page" aria-disabled="${view.page === pages}">Next</button>`;
+  $('pages').innerHTML = html;
+
+  document.querySelectorAll('thead th[data-key]').forEach(th => {
+    const on = view.sort && view.sort.key === th.dataset.key;
+    if (on) th.setAttribute('aria-sort', view.sort.dir); else th.removeAttribute('aria-sort');
+    th.querySelector('.arrow').textContent = on ? (view.sort.dir === 'ascending' ? '↑' : '↓') : '';
+  });
+  paintSelection();
+}
+
+function paintSelection() {
+  const trs = [...$('rows').children];
+  trs.forEach(tr => { const on = sel.has(+tr.dataset.id); tr.classList.toggle('sel', on); tr.querySelector('input').checked = on; });
+  const all = $('all');
+  all.checked = trs.length > 0 && sel.size === trs.length;
+  all.indeterminate = sel.size > 0 && sel.size < trs.length;
+  $('bulk').hidden = sel.size === 0;
+  if (sel.size === 0 && !menu.hidden) closeMenu(false);
+  $('bulk-count').textContent = sel.size + ' selected';
+}
+
+// Focus the first visible control in the list given; spec 5 "Focus after any change to the list".
+function focusFirst(...cands) {
+  for (const c of [...cands, $('all'), $('nomatch-btn'), $('nodeals-btn'), $('add')]) {
+    const el = typeof c === 'string' ? document.querySelector(c) : c;
+    if (el && el.getClientRects().length) { el.focus(); return el; }
+  }
+}
+
+function save(next) { write(next); data = next; }
+function saveQuiet(next) { data = next; try { write(next); } catch {} } // approved: delete and Change stage show no storage error
+
+// ---------- toolbar events ----------
+$('q').addEventListener('input', e => { view.q = e.target.value; view.page = 1; sel.clear(); render(); });
+$('nomatch-btn').addEventListener('click', () => {
+  view.q = ''; $('q').value = ''; view.stage = 'all'; filterSel.value = 'all'; view.page = 1; sel.clear(); render(); $('q').focus();
+});
+
+// ---------- table events ----------
+document.querySelectorAll('.sort').forEach(b => b.addEventListener('click', () => {
+  const key = b.dataset.key;
+  const dir = view.sort && view.sort.key === key && view.sort.dir === 'ascending' ? 'descending' : 'ascending';
+  view.sort = { key, dir }; view.page = 1; sel.clear(); render();
+  announce(`Sorted by ${b.textContent.replace(/[↑↓]/g, '')}, ${dir}`);
+}));
+
+$('all-cell').addEventListener('click', e => { if (e.target !== $('all')) $('all').click(); });
+$('all').addEventListener('change', () => {
+  const rows = pageRows();
+  if (sel.size === rows.length) sel.clear(); else rows.forEach(r => sel.add(r.id));
+  paintSelection(); announce(sel.size + ' selected');
+});
+
+$('rows').addEventListener('click', e => {
+  const tr = e.target.closest('tr'); if (!tr) return;
+  const id = +tr.dataset.id;
+  const cell = e.target.closest('.c-check');
+  if (cell && e.target.tagName !== 'INPUT') { cell.querySelector('input').click(); return; }
+  if (e.target.type === 'checkbox') {
+    if (e.target.checked) sel.add(id); else sel.delete(id);
+    paintSelection(); announce(sel.size + ' selected'); return;
+  }
+  const btn = e.target.closest('button[data-act]');
+  if (btn && btn.dataset.act === 'edit') openDialog(data.deals.find(d => d.id === id), btn);
+  if (btn && btn.dataset.act === 'del') openConfirm([id], btn);
+});
+
+$('pages').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  const pages = pageCount(shown().length), key = b.dataset.page;
+  const p = key === 'prev' ? view.page - 1 : key === 'next' ? view.page + 1 : +key;
+  if (p < 1 || p > pages) return;
+  const changed = p !== view.page;
+  view.page = p; sel.clear(); render();
+  focusFirst(`#pages [data-page="${key}"]`);
+  if (changed) announce(`Page ${p} of ${pages}`);
+});
+
+// ---------- selection bar ----------
+$('bulk-clear').addEventListener('click', () => { sel.clear(); paintSelection(); focusFirst(); announce('Selection cleared'); });
+$('bulk-del').addEventListener('click', e => openConfirm(pageRows().filter(r => sel.has(r.id)).map(r => r.id), e.currentTarget));
+function changeStage(stage) {
+  const ids = new Set(sel), n = ids.size;
+  closeMenu(false);
+  saveQuiet({ ...data, deals: data.deals.map(d => ids.has(d.id) ? { ...d, stage } : d) });
+  sel.clear(); render();
+  focusFirst();
+  announce(`${plural(n, 'deal', 'deals')} moved to ${stage}`);
+}
+
+// ---------- dialogs: shared ----------
+let opener = null;
+function trapTab(dlg) {
+  dlg.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...dlg.querySelectorAll('button, input')].filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // Esc closes it here, not natively, so focus moves at once (an open list's Esc stops before this).
+  dlg.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); shut(dlg, opener); } });
+  dlg.addEventListener('close', () => { if (!dlg.open && dlg.returnValue !== 'done') focusFirst(opener); }); // any other close
+}
+// Close a dialog and put focus on the given control (Cancel/Esc: the opener, still on screen; nothing changed).
+function shut(d, target) { d.close('done'); focusFirst(target); }
+
+// ---------- add / edit dialog ----------
+const dlg = $('dlg');
+const ownerSel = makeSelect($('f-owner'), 'l-owner', OWNERS.map(o => ({ value: o, label: o })), () => {});
+const stageSel = makeSelect($('f-stage'), 'l-stage', STAGES.map(s => ({ value: s, label: s })), () => {});
+const F = { name: $('f-name'), company: $('f-company'), value: $('f-value'), close: $('f-close') };
+let editing = null, tried = false;
+trapTab(dlg);
+
+function paintDate() { F.close.classList.toggle('empty', F.close.value === '' && !F.close.validity.badInput); }
+function tidyValue() {
+  if (F.value.value === '') return;
+  const n = Math.min(99999999, Math.max(0, Math.round(Number(F.value.value))));
+  F.value.value = String(n);
+}
+F.value.addEventListener('wheel', e => { if (document.activeElement === F.value) e.preventDefault(); }, { passive: false });
+F.value.addEventListener('change', tidyValue);
+for (const ev of ['input', 'keyup', 'blur']) F.close.addEventListener(ev, paintDate); // a half-typed date fires no input
+
+function errors() {
+  return {
+    name: !F.name.value.trim(),
+    company: !F.company.value.trim(),
+    value: F.value.value === '',
+    close: F.close.value === '',
+  };
+}
+function paintErrors() {
+  const e = errors();
+  for (const k in F) {
+    F[k].setAttribute('aria-invalid', e[k] ? 'true' : 'false');
+    $('e-' + k).hidden = !e[k];
+    if (e[k]) F[k].setAttribute('aria-describedby', 'e-' + k); else F[k].removeAttribute('aria-describedby');
+  }
+  return e;
+}
+for (const k in F) F[k].addEventListener('input', () => { if (tried) paintErrors(); });
+
+function openDialog(deal, from) {
+  closePopups();
+  opener = from; editing = deal || null; tried = false;
+  $('dlg-title').textContent = deal ? 'Edit deal' : 'Add deal';
+  $('dlg-save').textContent = deal ? 'Save changes' : 'Add deal';
+  $('dlg-alert').hidden = true;
+  F.name.value = deal ? deal.name : ''; F.company.value = deal ? deal.company : '';
+  F.value.value = deal ? String(deal.value) : ''; F.close.value = deal ? deal.close : '';
+  ownerSel.value = deal ? deal.owner : OWNERS[0]; stageSel.value = deal ? deal.stage : STAGES[0];
+  for (const k in F) { F[k].removeAttribute('aria-invalid'); F[k].removeAttribute('aria-describedby'); $('e-' + k).hidden = true; }
+  paintDate();
+  dlg.returnValue = '';
+  dlg.showModal();
+  F.name.focus();
+}
+$('add').addEventListener('click', e => openDialog(null, e.currentTarget));
+$('nodeals-btn').addEventListener('click', e => openDialog(null, e.currentTarget));
+$('dlg-cancel').addEventListener('click', () => shut(dlg, opener));
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  closePopups();
+  tidyValue();
+  tried = true;
+  const err = paintErrors();
+  const bad = Object.keys(F).find(k => err[k]);
+  if (bad) { F[bad].focus(); return; }
+  const fields = { name: F.name.value.trim(), company: F.company.value.trim(), owner: ownerSel.value, stage: stageSel.value, value: Number(F.value.value), close: F.close.value };
+  const id = editing ? editing.id : data.nextId;
+  const next = editing
+    ? { ...data, deals: data.deals.map(d => d.id === id ? { id, ...fields } : d) }
+    : { deals: [{ id, ...fields }, ...data.deals], nextId: data.nextId + 1 };
+  try { save(next); } catch {
+    const a = $('dlg-alert');
+    a.textContent = `The deal wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select ${editing ? 'Save changes' : 'Add deal'} again.`;
+    a.hidden = false; $('dlg-save').focus(); return;
+  }
+  // The saved deal is always shown: clear search/filter if they hide it, go to its page.
+  if (!shown().some(d => d.id === id)) { view.q = ''; $('q').value = ''; view.stage = 'all'; filterSel.value = 'all'; }
+  view.page = Math.floor(shown().findIndex(d => d.id === id) / PER_PAGE) + 1;
+  sel.clear(); render();
+  dlg.close('done');
+  focusFirst(`#rows tr[data-id="${id}"] [data-act="edit"]`);
+  announce(`${editing ? 'Saved' : 'Added'} ${fields.name}`);
+});
+
+// ---------- delete confirm ----------
+const cfm = $('cfm');
+let delIds = [];
+trapTab(cfm);
+function openConfirm(ids, from) {
+  closePopups();
+  opener = from; delIds = ids;
+  const rows = shown().filter(d => ids.includes(d.id)); // page order, top to bottom
+  const names = rows.map(d => d.name);
+  if (ids.length === 1) {
+    $('cfm-title').textContent = 'Delete this deal?';
+    $('cfm-text').textContent = `${rows[0].name} (${rows[0].company}) will be deleted. This can’t be undone.`;
+    $('cfm-ok').textContent = 'Delete deal';
+  } else {
+    const n = ids.length;
+    const list = n <= 3 ? names.slice(0, -1).join(', ') + ' and ' + names[n - 1] : names.slice(0, 3).join(', ') + ` and ${n - 3} more`;
+    $('cfm-title').textContent = `Delete ${n} deals?`;
+    $('cfm-text').textContent = `${list} will be deleted. This can’t be undone.`;
+    $('cfm-ok').textContent = `Delete ${n} deals`;
+  }
+  cfm.returnValue = '';
+  cfm.showModal();
+  $('cfm-cancel').focus();
+}
+$('cfm-cancel').addEventListener('click', () => shut(cfm, opener));
+$('cfm-ok').addEventListener('click', () => {
+  const ids = new Set(delIds), one = ids.size === 1;
+  const before = pageRows(), at = before.findIndex(r => ids.has(r.id));
+  const name = one ? data.deals.find(d => ids.has(d.id)).name : '';
+  saveQuiet({ ...data, deals: data.deals.filter(d => !ids.has(d.id)) });
+  for (const id of ids) sel.delete(id);
+  const pageBefore = view.page;
+  if (one && before.length === 1 && view.page > 1) view.page--;
+  render();
+  cfm.close('done');
+  if (one) {
+    const trs = $('rows').children, wentBack = before.length === 1 && view.page < pageBefore;
+    const tr = trs[wentBack ? trs.length - 1 : Math.min(at, trs.length - 1)];
+    focusFirst(tr && tr.querySelector('[data-act="del"]'));
+  } else focusFirst();
+  announce(one ? `Deleted ${name}` : `Deleted ${ids.size} deals`);
+});
+
+render();
+</script>
+</body>
+</html>

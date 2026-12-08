@@ -1,0 +1,126 @@
+# deals · page-3 · web 1440x900 · light · 2026-12-08T07:35:43Z
+Reached by: reset, reload, clicked page button 3; pointer moved off
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e843]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e844]
+  - generic
+    - searchbox "Search deals or companies" [ref=e845]
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e846]: All stages
+      - StaticText "All stages"
+  - table "Deals"
+    - rowgroup
+      - row
+        - columnheader "Select all deals on this page" [ref=e852] clickable [cursor:pointer]
+          - checkbox "Select all deals on this page" [checked=false, ref=e951]
+        - columnheader "Sort by Deal" [ref=e853]
+          - button "Sort by Deal" [ref=e952]
+            - StaticText "Deal"
+        - columnheader "Company" [ref=e854]
+        - columnheader "Owner" [ref=e855]
+        - columnheader "Stage" [ref=e856]
+        - columnheader "Sort by Value" [ref=e857]
+          - button "Sort by Value" [ref=e953]
+            - StaticText "Value"
+        - columnheader "Sort by Close date" [ref=e858]
+          - button "Sort by Close date" [ref=e954]
+            - StaticText "Close date"
+        - columnheader "Edit" [ref=e859]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e860]
+          - StaticText "Delete"
+    - rowgroup
+      - row
+        - cell "Select Redstone audit tools" [ref=e990] clickable [cursor:pointer]
+          - checkbox "Select Redstone audit tools" [checked=false, ref=e1026]
+        - cell "Redstone audit tools" [ref=e991]
+        - cell "Redstone Mining" [ref=e992]
+        - cell "Ayesha Khan" [ref=e993]
+        - cell "Qualified" [ref=e994]
+        - cell "$47,500" [ref=e995]
+        - cell "Feb 6, 2027" [ref=e996]
+        - cell "Edit Redstone audit tools" [ref=e997]
+          - button "Edit Redstone audit tools" [ref=e1027]
+            - StaticText "Edit"
+        - cell "Delete Redstone audit tools" [ref=e998]
+          - button "Delete Redstone audit tools" [ref=e1028]
+            - StaticText "Delete"
+      - row
+        - cell "Select Silverline add-on seats" [ref=e999] clickable [cursor:pointer]
+          - checkbox "Select Silverline add-on seats" [checked=false, ref=e1029]
+        - cell "Silverline add-on seats" [ref=e1000]
+        - cell "Silverline Telecom" [ref=e1001]
+        - cell "Daniel Ortiz" [ref=e1002]
+        - cell "Lead" [ref=e1003]
+        - cell "$3,600" [ref=e1004]
+        - cell "Jan 12, 2027" [ref=e1005]
+        - cell "Edit Silverline add-on seats" [ref=e1006]
+          - button "Edit Silverline add-on seats" [ref=e1030]
+            - StaticText "Edit"
+        - cell "Delete Silverline add-on seats" [ref=e1007]
+          - button "Delete Silverline add-on seats" [ref=e1031]
+            - StaticText "Delete"
+      - row
+        - cell "Select Tidewater data migration" [ref=e1008] clickable [cursor:pointer]
+          - checkbox "Select Tidewater data migration" [checked=false, ref=e1032]
+        - cell "Tidewater data migration" [ref=e1009]
+        - cell "Tidewater Ports" [ref=e1010]
+        - cell "Mei Chen" [ref=e1011]
+        - cell "Proposal" [ref=e1012]
+        - cell "$91,000" [ref=e1013]
+        - cell "Feb 20, 2027" [ref=e1014]
+        - cell "Edit Tidewater data migration" [ref=e1015]
+          - button "Edit Tidewater data migration" [ref=e1033]
+            - StaticText "Edit"
+        - cell "Delete Tidewater data migration" [ref=e1016]
+          - button "Delete Tidewater data migration" [ref=e1034]
+            - StaticText "Delete"
+      - row
+        - cell "Select Union Square retail kit" [ref=e1017] clickable [cursor:pointer]
+          - checkbox "Select Union Square retail kit" [checked=false, ref=e1035]
+        - cell "Union Square retail kit" [ref=e1018]
+        - cell "Union Square Retail" [ref=e1019]
+        - cell "Sofia Rossi" [ref=e1020]
+        - cell "Lost" [ref=e1021]
+        - cell "$17,250" [ref=e1022]
+        - cell "Oct 24, 2026" [ref=e1023]
+        - cell "Edit Union Square retail kit" [ref=e1024]
+          - button "Edit Union Square retail kit" [ref=e1036]
+            - StaticText "Edit"
+        - cell "Delete Union Square retail kit" [ref=e1025]
+          - button "Delete Union Square retail kit" [ref=e1037]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e842]
+    - StaticText "Showing 21–24 of 24 deals"
+    - generic
+      - button "Previous page" [ref=e985]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e986]
+        - StaticText "1"
+      - button "Page 2" [ref=e987]
+        - StaticText "2"
+      - button "Page 3" [ref=e988]
+        - StaticText "3"
+      - button "Next page" [disabled, ref=e989]
+        - StaticText "Next"
+  - status
+    - StaticText "Page 3 of 3"
+
+## Values
+1440x900 · focus: <button> name "Page 3" · focus-visible false · outline 3px none #ffffff offset 0px · 1218.2,406 36x36
+table: 120,152 1200x238 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid #e3e3e3 · display table
+row4 (last) first td: 121,341 48x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px 0px 0px 7px · border none · display table-cell · cursor pointer
+row4 last td: 1235,341 84x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px 12px 0px 4px · gap normal · radius 0px 0px 7px · border none · display table-cell
+pager: 120,406 1200x36 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display flex
+range: 120,413.5 177.8x21 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display block · tabular-nums
+Previous: 1037.3,406 84.9x36 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor pointer
+page 3 (current): 1218.2,406 36x36 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · tabular-nums · cursor pointer
+Next (disabled): 1262.2,406 57.8x36 · color #a3a3a3 · bg #fafafa · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor default
+
+## Faults
+faults: none
+{"rows":["Redstone audit tools","Silverline add-on seats","Tidewater data migration","Union Square retail kit"],"range":"Showing 21–24 of 24 deals","next":"true","prev":"false","current":"Page 3","status":"Page 3 of 3"}

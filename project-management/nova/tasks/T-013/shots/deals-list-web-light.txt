@@ -1,0 +1,234 @@
+# deals · list · web 1440x900 · light · 2026-12-08T07:34:47Z
+Reached by: reset deals.v1, reload at 1440x900, nothing pressed, pointer off the page content
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e293]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e294]
+  - generic
+    - searchbox "Search deals or companies" [ref=e295]
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e296]: All stages
+      - StaticText "All stages"
+  - table "Deals"
+    - rowgroup
+      - row
+        - columnheader "Select all deals on this page" [ref=e302] clickable [cursor:pointer]
+          - checkbox "Select all deals on this page" [checked=false, ref=e401]
+        - columnheader "Sort by Deal" [ref=e303]
+          - button "Sort by Deal" [ref=e402]
+            - StaticText "Deal"
+        - columnheader "Company" [ref=e304]
+        - columnheader "Owner" [ref=e305]
+        - columnheader "Stage" [ref=e306]
+        - columnheader "Sort by Value" [ref=e307]
+          - button "Sort by Value" [ref=e403]
+            - StaticText "Value"
+        - columnheader "Sort by Close date" [ref=e308]
+          - button "Sort by Close date" [ref=e404]
+            - StaticText "Close date"
+        - columnheader "Edit" [ref=e309]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e310]
+          - StaticText "Delete"
+    - rowgroup
+      - row
+        - cell "Select Northwind renewal" [ref=e311] clickable [cursor:pointer]
+          - checkbox "Select Northwind renewal" [checked=false, ref=e405]
+        - cell "Northwind renewal" [ref=e312]
+        - cell "Northwind Traders" [ref=e313]
+        - cell "Ayesha Khan" [ref=e314]
+        - cell "Proposal" [ref=e315]
+        - cell "$48,000" [ref=e316]
+        - cell "Dec 19, 2026" [ref=e317]
+        - cell "Edit Northwind renewal" [ref=e318]
+          - button "Edit Northwind renewal" [ref=e406]
+            - StaticText "Edit"
+        - cell "Delete Northwind renewal" [ref=e319]
+          - button "Delete Northwind renewal" [ref=e407]
+            - StaticText "Delete"
+      - row
+        - cell "Select Bluepeak pilot" [ref=e320] clickable [cursor:pointer]
+          - checkbox "Select Bluepeak pilot" [checked=false, ref=e408]
+        - cell "Bluepeak pilot" [ref=e321]
+        - cell "Bluepeak Labs" [ref=e322]
+        - cell "Daniel Ortiz" [ref=e323]
+        - cell "Qualified" [ref=e324]
+        - cell "$12,500" [ref=e325]
+        - cell "Jan 15, 2027" [ref=e326]
+        - cell "Edit Bluepeak pilot" [ref=e327]
+          - button "Edit Bluepeak pilot" [ref=e409]
+            - StaticText "Edit"
+        - cell "Delete Bluepeak pilot" [ref=e328]
+          - button "Delete Bluepeak pilot" [ref=e410]
+            - StaticText "Delete"
+      - row
+        - cell "Select Harbor expansion" [ref=e329] clickable [cursor:pointer]
+          - checkbox "Select Harbor expansion" [checked=false, ref=e411]
+        - cell "Harbor expansion" [ref=e330]
+        - cell "Harbor & Co." [ref=e331]
+        - cell "Mei Chen" [ref=e332]
+        - cell "Won" [ref=e333]
+        - cell "$86,000" [ref=e334]
+        - cell "Nov 28, 2026" [ref=e335]
+        - cell "Edit Harbor expansion" [ref=e336]
+          - button "Edit Harbor expansion" [ref=e412]
+            - StaticText "Edit"
+        - cell "Delete Harbor expansion" [ref=e337]
+          - button "Delete Harbor expansion" [ref=e413]
+            - StaticText "Delete"
+      - row
+        - cell "Select Sandline fleet tracking" [ref=e338] clickable [cursor:pointer]
+          - checkbox "Select Sandline fleet tracking" [checked=false, ref=e414]
+        - cell "Sandline fleet tracking" [ref=e339]
+        - cell "Sandline Logistics" [ref=e340]
+        - cell "Sofia Rossi" [ref=e341]
+        - cell "Lead" [ref=e342]
+        - cell "$23,000" [ref=e343]
+        - cell "Feb 27, 2027" [ref=e344]
+        - cell "Edit Sandline fleet tracking" [ref=e345]
+          - button "Edit Sandline fleet tracking" [ref=e415]
+            - StaticText "Edit"
+        - cell "Delete Sandline fleet tracking" [ref=e346]
+          - button "Delete Sandline fleet tracking" [ref=e416]
+            - StaticText "Delete"
+      - row
+        - cell "Select Verde Studio rebrand" [ref=e347] clickable [cursor:pointer]
+          - checkbox "Select Verde Studio rebrand" [checked=false, ref=e417]
+        - cell "Verde Studio rebrand" [ref=e348]
+        - cell "Verde Studio" [ref=e349]
+        - cell "Ayesha Khan" [ref=e350]
+        - cell "Lost" [ref=e351]
+        - cell "$9,800" [ref=e352]
+        - cell "Nov 14, 2026" [ref=e353]
+        - cell "Edit Verde Studio rebrand" [ref=e354]
+          - button "Edit Verde Studio rebrand" [ref=e418]
+            - StaticText "Edit"
+        - cell "Delete Verde Studio rebrand" [ref=e355]
+          - button "Delete Verde Studio rebrand" [ref=e419]
+            - StaticText "Delete"
+      - row
+        - cell "Select Cliffside media plan" [ref=e356] clickable [cursor:pointer]
+          - checkbox "Select Cliffside media plan" [checked=false, ref=e420]
+        - cell "Cliffside media plan" [ref=e357]
+        - cell "Cliffside Media" [ref=e358]
+        - cell "Daniel Ortiz" [ref=e359]
+        - cell "Proposal" [ref=e360]
+        - cell "$31,200" [ref=e361]
+        - cell "Jan 8, 2027" [ref=e362]
+        - cell "Edit Cliffside media plan" [ref=e363]
+          - button "Edit Cliffside media plan" [ref=e421]
+            - StaticText "Edit"
+        - cell "Delete Cliffside media plan" [ref=e364]
+          - button "Delete Cliffside media plan" [ref=e422]
+            - StaticText "Delete"
+      - row
+        - cell "Select Monsoon analytics seats" [ref=e365] clickable [cursor:pointer]
+          - checkbox "Select Monsoon analytics seats" [checked=false, ref=e423]
+        - cell "Monsoon analytics seats" [ref=e366]
+        - cell "Monsoon Analytics" [ref=e367]
+        - cell "Mei Chen" [ref=e368]
+        - cell "Qualified" [ref=e369]
+        - cell "$54,000" [ref=e370]
+        - cell "Feb 10, 2027" [ref=e371]
+        - cell "Edit Monsoon analytics seats" [ref=e372]
+          - button "Edit Monsoon analytics seats" [ref=e424]
+            - StaticText "Edit"
+        - cell "Delete Monsoon analytics seats" [ref=e373]
+          - button "Delete Monsoon analytics seats" [ref=e425]
+            - StaticText "Delete"
+      - row
+        - cell "Select Atelier Nord storefront" [ref=e374] clickable [cursor:pointer]
+          - checkbox "Select Atelier Nord storefront" [checked=false, ref=e426]
+        - cell "Atelier Nord storefront" [ref=e375]
+        - cell "Atelier Nord" [ref=e376]
+        - cell "Sofia Rossi" [ref=e377]
+        - cell "Lead" [ref=e378]
+        - cell "$7,500" [ref=e379]
+        - cell "Mar 5, 2027" [ref=e380]
+        - cell "Edit Atelier Nord storefront" [ref=e381]
+          - button "Edit Atelier Nord storefront" [ref=e427]
+            - StaticText "Edit"
+        - cell "Delete Atelier Nord storefront" [ref=e382]
+          - button "Delete Atelier Nord storefront" [ref=e428]
+            - StaticText "Delete"
+      - row
+        - cell "Select Kumo Systems support" [ref=e383] clickable [cursor:pointer]
+          - checkbox "Select Kumo Systems support" [checked=false, ref=e429]
+        - cell "Kumo Systems support" [ref=e384]
+        - cell "Kumo Systems" [ref=e385]
+        - cell "Ayesha Khan" [ref=e386]
+        - cell "Won" [ref=e387]
+        - cell "$19,900" [ref=e388]
+        - cell "Oct 30, 2026" [ref=e389]
+        - cell "Edit Kumo Systems support" [ref=e390]
+          - button "Edit Kumo Systems support" [ref=e430]
+            - StaticText "Edit"
+        - cell "Delete Kumo Systems support" [ref=e391]
+          - button "Delete Kumo Systems support" [ref=e431]
+            - StaticText "Delete"
+      - row
+        - cell "Select Copperleaf upgrade" [ref=e392] clickable [cursor:pointer]
+          - checkbox "Select Copperleaf upgrade" [checked=false, ref=e432]
+        - cell "Copperleaf upgrade" [ref=e393]
+        - cell "Copperleaf Software" [ref=e394]
+        - cell "Daniel Ortiz" [ref=e395]
+        - cell "Proposal" [ref=e396]
+        - cell "$64,500" [ref=e397]
+        - cell "Dec 31, 2026" [ref=e398]
+        - cell "Edit Copperleaf upgrade" [ref=e399]
+          - button "Edit Copperleaf upgrade" [ref=e433]
+            - StaticText "Edit"
+        - cell "Delete Copperleaf upgrade" [ref=e400]
+          - button "Delete Copperleaf upgrade" [ref=e434]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e292]
+    - StaticText "Showing 1–10 of 24 deals"
+    - generic
+      - button "Previous page" [disabled, ref=e297]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e298]
+        - StaticText "1"
+      - button "Page 2" [ref=e299]
+        - StaticText "2"
+      - button "Page 3" [ref=e300]
+        - StaticText "3"
+      - button "Next page" [ref=e301]
+        - StaticText "Next"
+  - status
+
+## Values
+1440x900 · focus: body
+header: 120,32 1200x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display flex
+h1: 120,37 62.8x30 · color #1a1a1a · bg none · 24px/30px w700 · pad 0px · gap normal · radius 0px · border none · display block
+count: 194.8,44 58.9x22.5 · color #666666 · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block · tabular-nums
+Add deal: 1225.7,32 94.3x40 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · cursor pointer
+toolbar: 120,96 1200x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none · display flex
+search input: 120,96 320x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px 0px 36px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+search icon: 132,108 16x16 · color #666666 · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+filter label: 456,105.5 37.5x21 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display block
+filter trigger: 501.5,96 168x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · cursor pointer
+table: 120,152 1200x526 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid #e3e3e3 · display table
+th Deal: 169,153 264x44 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell
+sort Deal: 177,160.5 50.2x28 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · display inline-flex · cursor pointer
+sort Value: 970.1,160.5 56.9x28 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · display inline-flex · cursor pointer
+sort Close: 1043,160.5 89.2x28 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · display inline-flex · cursor pointer
+hdr box: 136,165.5 18x18 · color #666666 · bg #ffffff · 13px/19.5px w600 · pad 0px · gap normal · radius 4px · border 1.5px solid #8a8a8a · display block · cursor pointer
+row1 box: 136,211.5 18x18 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 4px · border 1.5px solid #8a8a8a · display block · cursor pointer
+row1 name: 169,197 264x48 · color #1a1a1a · bg none · 15px/22.5px w600 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell
+row1 company: 433,197 200x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell
+pill row1: 795,208.6 70.3x24 · color #5a3592 · bg #efe7fb · 13px/19.5px w500 · pad 0px 8px · gap normal · radius 999px · border none · display inline-flex
+row1 value: 907,197 128x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell · tabular-nums
+row1 Edit: 1179,206.5 49.4x28 · color #1a1a1a · bg #ffffff · 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display inline-flex · cursor pointer
+row1 Delete: 1239,206.5 65.2x28 · color #1a1a1a · bg #ffffff · 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display inline-flex · cursor pointer
+pager: 120,694 1200x36 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display flex
+range: 120,701.5 169.1x21 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display block · tabular-nums
+Previous: 1037.3,694 84.9x36 · color #a3a3a3 · bg #fafafa · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor default
+page 1: 1130.2,694 36x36 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · tabular-nums · cursor pointer
+page 2: 1174.2,694 36x36 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · tabular-nums · cursor pointer
+Next: 1262.2,694 57.8x36 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor pointer
+
+## Faults
+faults: none

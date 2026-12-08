@@ -1,0 +1,24 @@
+# deals · delete-one · web 1440x900 · light · 2026-12-08T07:38:07Z
+Reached by: Esc (list closes), Esc (dialog closes, focus back on Edit Northwind renewal), Tab x4 to Delete Bluepeak pilot, Enter (real keys)
+
+## Structure (orca snapshot)
+- alertdialog "Delete this deal?"
+  - heading "Delete this deal?" [level=2, ref=e1639]
+  - paragraph
+    - StaticText "Bluepeak pilot (Bluepeak Labs) will be deleted. This can’t be undone."
+  - button "Cancel" [ref=e1640]
+  - button "Delete deal" [ref=e1641]
+
+## Values
+1440x900 · focus: <button#cfm-cancel> name "Cancel" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 715.6,485.5 81.1x40
+confirm: 500,350.5 440x199 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 24px · gap normal · radius 10px · border none · display block · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+title: 524,374.5 392x26 · color #1a1a1a · bg none · 20px/26px w700 · pad 0px · gap normal · radius 0px · border none · display block
+text: 524,416.5 392x45 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+actions: 524,485.5 392x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 8px · radius 0px · border none · display flex
+Cancel: 715.6,485.5 81.1x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · outline 2px solid #2b59c3 off 1px · cursor pointer
+Delete deal (danger): 804.8,485.5 111.2x40 · color #ffffff · bg #c62828 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #c62828 · display flex · cursor pointer
+
+## Faults
+faults: none
+{"role":"alertdialog","labelledby":"cfm-title","describedby":"cfm-text","modal":true}
+After Esc: focus: <button> name "Delete Bluepeak pilot" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 1239,254.5 65.2x28 · confirm open false

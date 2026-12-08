@@ -1,0 +1,37 @@
+# deals · search-empty · web 1440x900 · light · 2026-12-08T07:34:33Z
+Reached by: click search, typed zenith (real keys), pointer moved off to 1400,880
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e145]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e146]
+  - generic
+    - searchbox "Search deals or companies" [ref=e147]: zenith
+      - StaticText "zenith"
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e148]: All stages
+      - StaticText "All stages"
+  - generic
+    - heading "No deals match" [level=2, ref=e290]
+    - paragraph
+      - StaticText "Nothing found for “zenith”. Try another deal or company name."
+    - button "Clear search" [ref=e291]
+  - status
+    - StaticText "0 selected"
+
+## Values
+1440x900 · focus: <input#q> name "Search deals or companies" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 120,96 320x40
+toolbar: 120,96 1200x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none · display flex
+search input: 120,96 320x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px 0px 36px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · outline 2px solid #2b59c3 off 1px · cursor text
+no-match box: 120,152 1200x202.6 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 48px 16px · gap normal · radius 8px · border 1px solid #e3e3e3 · display block
+h2: 137,201 1166x22.1 · color #1a1a1a · bg none · 17px/22.1px w700 · pad 0px · gap normal · radius 0px · border none · display block
+text: 137,227.1 1166x22.5 · color #666666 · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+button: 660,265.6 119.9x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display inline-flex · cursor pointer
+table: 0,0 0x0 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid #e3e3e3 · display none
+pager: 0,0 0x0 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+no-deals box: 0,0 0x0 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 48px 16px · gap normal · radius 8px · border 1px solid #e3e3e3 · display none
+
+## Faults
+faults: none

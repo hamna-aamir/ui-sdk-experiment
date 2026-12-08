@@ -1,0 +1,67 @@
+# deals · dialog-select-open · web 1440x900 · light · 2026-12-08T07:37:51Z
+Reached by: from edit-filled: Tab x3 to Stage, Enter (opens on Proposal), ArrowDown (real keys)
+
+## Structure (orca snapshot)
+- dialog "Edit deal"
+  - form
+    - heading "Edit deal" [level=2, ref=e1479]
+    - LabelText
+      - StaticText "Deal name (required)"
+    - textbox "Deal name (required)" [ref=e1480]: Northwind renewal
+      - StaticText "Northwind renewal"
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e1481]: Northwind Traders
+      - StaticText "Northwind Traders"
+    - StaticText "Owner"
+    - combobox "Owner" [expanded=false, ref=e1485]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Stage"
+    - generic
+      - combobox "Stage" [expanded=true, ref=e1486]: Proposal
+        - StaticText "Proposal"
+      - listbox "Stage" [ref=e1490]
+        - option "Lead" [ref=e1491]
+        - option "Qualified" [ref=e1492]
+        - option "Proposal" [selected, ref=e1493]
+        - option "Won" [ref=e1494]
+        - option "Lost" [ref=e1495]
+    - LabelText
+      - StaticText "Value in US dollars (required)"
+    - spinbutton "Value in US dollars (required)" [ref=e1482]: 48000
+      - StaticText "48000"
+    - LabelText
+      - StaticText "Close date (required)"
+    - Date "Close date (required)": 2026-12-19
+      - generic
+        - spinbutton "Day Day" [ref=e1487]: 19
+          - StaticText "19"
+        - StaticText "/"
+        - spinbutton "Month Month" [ref=e1488]: 12
+          - StaticText "12"
+        - StaticText "/"
+        - spinbutton "Year Year" [ref=e1489]: 2026
+          - StaticText "2026"
+    - button "Cancel" [ref=e1483]
+    - button "Save changes" [ref=e1484]
+
+## Values
+1440x900 · focus: <button> name "Proposal" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 728,472 228x40
+dialog: 460,219 520x462 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 24px · gap normal · radius 10px · border none · display block · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+Stage trigger: 728,472 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · outline 2px solid #2b59c3 off 1px · cursor pointer
+chevron (open): 934.6,489.1 9.9x9.9 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block · cursor pointer
+list: 728,516 228x162.5 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 4px · gap normal · radius 8px · border 1px solid #e3e3e3 · display block · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px
+opt Lead: 733,521 218x30.5 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Proposal (chosen): 733,582 218x30.5 · color #2b59c3 · bg none · 15px/22.5px w600 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Won (highlighted): 733,612.5 218x30.5 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Lost: 733,643 218x30.5 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+Value: 484,553 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+Close date: 728,553 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+
+## Faults
+faults:
+covered: <input> "" by <div#f-stage-o1.>
+covered: <button> "Cancel" by <div#f-stage-o3.hl>
+covered: <button> "Save changes" by <div#f-stage-o3.hl>
+{"expanded":"true","ad":"f-stage-o3","name":"l-stage"}
+Note: the 'covered' lines are the Close date field and the dialog buttons under the open list (by design).

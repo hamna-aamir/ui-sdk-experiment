@@ -1,0 +1,70 @@
+# deals · add-errors · web 1440x900 · light · 2026-12-08T07:37:03Z
+Reached by: from add-empty: clicked Add deal (save) on the empty form (focus went to Deal name), typed Cedar Bay pilot, Tab to Company (real keys)
+
+## Structure (orca snapshot)
+- dialog "Add deal"
+  - form
+    - heading "Add deal" [level=2, ref=e1343]
+    - LabelText
+      - StaticText "Deal name (required)"
+    - textbox "Deal name (required)" [ref=e1344]: Cedar Bay pilot
+      - StaticText "Cedar Bay pilot"
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e1345]
+    - paragraph
+      - StaticText "Enter a company"
+    - StaticText "Owner"
+    - combobox "Owner" [expanded=false, ref=e1349]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e1350]: Lead
+      - StaticText "Lead"
+    - LabelText
+      - StaticText "Value in US dollars (required)"
+    - spinbutton "Value in US dollars (required)" [ref=e1346]
+    - paragraph
+      - StaticText "Enter a value of 0 or more"
+    - LabelText
+      - StaticText "Close date (required)"
+    - Date "Close date (required)"
+      - generic
+        - spinbutton "Day Day" [ref=e1351]: 0
+          - StaticText "dd"
+        - StaticText "/"
+        - spinbutton "Month Month" [ref=e1352]: 0
+          - StaticText "mm"
+        - StaticText "/"
+        - spinbutton "Year Year" [ref=e1353]: 0
+          - StaticText "yyyy"
+    - paragraph
+      - StaticText "Enter a full close date"
+    - button "Cancel" [ref=e1347]
+    - button "Add deal" [ref=e1348]
+
+## Values
+1440x900 · focus: <input#f-company> name "" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 484,367.5 472x40
+dialog: 460,195.5 520x509 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 24px · gap normal · radius 10px · border none · display block · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+title: 484,219.5 472x26 · color #1a1a1a · bg none · 20px/26px w700 · pad 0px · gap normal · radius 0px · border none · display block
+alert: 0,0 0x0 · color #c62828 · bg none · 14px/21px w400 · pad 8px 12px · gap normal · radius 6px · border 1px solid #c62828 · display none
+grid: 484,261.5 472x355 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none · display grid
+label Deal name: 484,261.5 472x21 · color #1a1a1a · bg none · 14px/21px w500 · pad 0px · gap normal · radius 0px · border none · display block · cursor default
+req span: 557.1,263.5 64.2x16.5 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display inline · cursor default
+Deal name: 484,286.5 472x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #8a8a8a · display inline-block · cursor text
+err name: 0,0 0x0 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display none
+Company: 484,367.5 472x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #c62828 · display inline-block · outline 2px solid #2b59c3 off 1px · cursor text
+err company: 484,411.5 472x19.5 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+label Owner: 484,447 228x21 · color #1a1a1a · bg none · 14px/21px w500 · pad 0px · gap normal · radius 0px · border none · display block
+Owner select: 484,472 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · cursor pointer
+Stage select: 728,472 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · cursor pointer
+Value: 484,553 228x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #c62828 · display inline-block · cursor text
+err value: 484,597 228x19.5 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+Close date: 728,553 228x40 · color #666666 · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 6px · border 1px solid #c62828 · display inline-block · cursor text
+err close: 728,597 228x19.5 · color #c62828 · bg none · 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border none · display block
+actions: 484,640.5 472x40 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap 8px · radius 0px · border none · display flex
+Cancel: 772.6,640.5 81.1x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #e3e3e3 · display flex · cursor pointer
+Save: 861.7,640.5 94.3x40 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px solid #2b59c3 · display flex · cursor pointer
+
+## Faults
+faults: none
+["f-name invalid=false describedby=null","f-company invalid=true describedby=e-company","f-value invalid=true describedby=e-value","f-close invalid=true describedby=e-close"]

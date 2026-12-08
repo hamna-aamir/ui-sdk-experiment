@@ -1,0 +1,216 @@
+# deals · sorted · web 1440x900 · light · 2026-12-08T07:35:30Z
+Reached by: Esc closed the list; clicked Sort by Value twice (ascending, then descending); pointer moved off
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e443]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e444]
+  - generic
+    - searchbox "Search deals or companies" [ref=e445]
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e446]: All stages
+      - StaticText "All stages"
+  - table "Deals"
+    - rowgroup
+      - row
+        - columnheader "Select all deals on this page" [ref=e452] clickable [cursor:pointer]
+          - checkbox "Select all deals on this page" [checked=false, ref=e551]
+        - columnheader "Sort by Deal" [ref=e453]
+          - button "Sort by Deal" [ref=e552]
+            - StaticText "Deal"
+        - columnheader "Company" [ref=e454]
+        - columnheader "Owner" [ref=e455]
+        - columnheader "Stage" [ref=e456]
+        - columnheader "Sort by Value" [ref=e457]
+          - button "Sort by Value" [ref=e553]
+            - StaticText "Value"
+        - columnheader "Sort by Close date" [ref=e458]
+          - button "Sort by Close date" [ref=e554]
+            - StaticText "Close date"
+        - columnheader "Edit" [ref=e459]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e460]
+          - StaticText "Delete"
+    - rowgroup
+      - row
+        - cell "Select Meridian Bank rollout" [ref=e722] clickable [cursor:pointer]
+          - checkbox "Select Meridian Bank rollout" [checked=false, ref=e812]
+        - cell "Meridian Bank rollout" [ref=e723]
+        - cell "Meridian Bank" [ref=e724]
+        - cell "Daniel Ortiz" [ref=e725]
+        - cell "Proposal" [ref=e726]
+        - cell "$215,000" [ref=e727]
+        - cell "Mar 31, 2027" [ref=e728]
+        - cell "Edit Meridian Bank rollout" [ref=e729]
+          - button "Edit Meridian Bank rollout" [ref=e813]
+            - StaticText "Edit"
+        - cell "Delete Meridian Bank rollout" [ref=e730]
+          - button "Delete Meridian Bank rollout" [ref=e814]
+            - StaticText "Delete"
+      - row
+        - cell "Select Granite & Oak fit-out" [ref=e731] clickable [cursor:pointer]
+          - checkbox "Select Granite & Oak fit-out" [checked=false, ref=e815]
+        - cell "Granite & Oak fit-out" [ref=e732]
+        - cell "Granite & Oak" [ref=e733]
+        - cell "Sofia Rossi" [ref=e734]
+        - cell "Qualified" [ref=e735]
+        - cell "$128,000" [ref=e736]
+        - cell "Apr 2, 2027" [ref=e737]
+        - cell "Edit Granite & Oak fit-out" [ref=e738]
+          - button "Edit Granite & Oak fit-out" [ref=e816]
+            - StaticText "Edit"
+        - cell "Delete Granite & Oak fit-out" [ref=e739]
+          - button "Delete Granite & Oak fit-out" [ref=e817]
+            - StaticText "Delete"
+      - row
+        - cell "Select Tidewater data migration" [ref=e740] clickable [cursor:pointer]
+          - checkbox "Select Tidewater data migration" [checked=false, ref=e818]
+        - cell "Tidewater data migration" [ref=e741]
+        - cell "Tidewater Ports" [ref=e742]
+        - cell "Mei Chen" [ref=e743]
+        - cell "Proposal" [ref=e744]
+        - cell "$91,000" [ref=e745]
+        - cell "Feb 20, 2027" [ref=e746]
+        - cell "Edit Tidewater data migration" [ref=e747]
+          - button "Edit Tidewater data migration" [ref=e819]
+            - StaticText "Edit"
+        - cell "Delete Tidewater data migration" [ref=e748]
+          - button "Delete Tidewater data migration" [ref=e820]
+            - StaticText "Delete"
+      - row
+        - cell "Select Harbor expansion" [ref=e749] clickable [cursor:pointer]
+          - checkbox "Select Harbor expansion" [checked=false, ref=e821]
+        - cell "Harbor expansion" [ref=e750]
+        - cell "Harbor & Co." [ref=e751]
+        - cell "Mei Chen" [ref=e752]
+        - cell "Won" [ref=e753]
+        - cell "$86,000" [ref=e754]
+        - cell "Nov 28, 2026" [ref=e755]
+        - cell "Edit Harbor expansion" [ref=e756]
+          - button "Edit Harbor expansion" [ref=e822]
+            - StaticText "Edit"
+        - cell "Delete Harbor expansion" [ref=e757]
+          - button "Delete Harbor expansion" [ref=e823]
+            - StaticText "Delete"
+      - row
+        - cell "Select Brightwater analytics" [ref=e758] clickable [cursor:pointer]
+          - checkbox "Select Brightwater analytics" [checked=false, ref=e824]
+        - cell "Brightwater analytics" [ref=e759]
+        - cell "Brightwater Energy" [ref=e760]
+        - cell "Mei Chen" [ref=e761]
+        - cell "Won" [ref=e762]
+        - cell "$73,400" [ref=e763]
+        - cell "Dec 2, 2026" [ref=e764]
+        - cell "Edit Brightwater analytics" [ref=e765]
+          - button "Edit Brightwater analytics" [ref=e825]
+            - StaticText "Edit"
+        - cell "Delete Brightwater analytics" [ref=e766]
+          - button "Delete Brightwater analytics" [ref=e826]
+            - StaticText "Delete"
+      - row
+        - cell "Select Copperleaf upgrade" [ref=e767] clickable [cursor:pointer]
+          - checkbox "Select Copperleaf upgrade" [checked=false, ref=e827]
+        - cell "Copperleaf upgrade" [ref=e768]
+        - cell "Copperleaf Software" [ref=e769]
+        - cell "Daniel Ortiz" [ref=e770]
+        - cell "Proposal" [ref=e771]
+        - cell "$64,500" [ref=e772]
+        - cell "Dec 31, 2026" [ref=e773]
+        - cell "Edit Copperleaf upgrade" [ref=e774]
+          - button "Edit Copperleaf upgrade" [ref=e828]
+            - StaticText "Edit"
+        - cell "Delete Copperleaf upgrade" [ref=e775]
+          - button "Delete Copperleaf upgrade" [ref=e829]
+            - StaticText "Delete"
+      - row
+        - cell "Select Monsoon analytics seats" [ref=e776] clickable [cursor:pointer]
+          - checkbox "Select Monsoon analytics seats" [checked=false, ref=e830]
+        - cell "Monsoon analytics seats" [ref=e777]
+        - cell "Monsoon Analytics" [ref=e778]
+        - cell "Mei Chen" [ref=e779]
+        - cell "Qualified" [ref=e780]
+        - cell "$54,000" [ref=e781]
+        - cell "Feb 10, 2027" [ref=e782]
+        - cell "Edit Monsoon analytics seats" [ref=e783]
+          - button "Edit Monsoon analytics seats" [ref=e831]
+            - StaticText "Edit"
+        - cell "Delete Monsoon analytics seats" [ref=e784]
+          - button "Delete Monsoon analytics seats" [ref=e832]
+            - StaticText "Delete"
+      - row
+        - cell "Select Northwind renewal" [ref=e785] clickable [cursor:pointer]
+          - checkbox "Select Northwind renewal" [checked=false, ref=e833]
+        - cell "Northwind renewal" [ref=e786]
+        - cell "Northwind Traders" [ref=e787]
+        - cell "Ayesha Khan" [ref=e788]
+        - cell "Proposal" [ref=e789]
+        - cell "$48,000" [ref=e790]
+        - cell "Dec 19, 2026" [ref=e791]
+        - cell "Edit Northwind renewal" [ref=e792]
+          - button "Edit Northwind renewal" [ref=e834]
+            - StaticText "Edit"
+        - cell "Delete Northwind renewal" [ref=e793]
+          - button "Delete Northwind renewal" [ref=e835]
+            - StaticText "Delete"
+      - row
+        - cell "Select Redstone audit tools" [ref=e794] clickable [cursor:pointer]
+          - checkbox "Select Redstone audit tools" [checked=false, ref=e836]
+        - cell "Redstone audit tools" [ref=e795]
+        - cell "Redstone Mining" [ref=e796]
+        - cell "Ayesha Khan" [ref=e797]
+        - cell "Qualified" [ref=e798]
+        - cell "$47,500" [ref=e799]
+        - cell "Feb 6, 2027" [ref=e800]
+        - cell "Edit Redstone audit tools" [ref=e801]
+          - button "Edit Redstone audit tools" [ref=e837]
+            - StaticText "Edit"
+        - cell "Delete Redstone audit tools" [ref=e802]
+          - button "Delete Redstone audit tools" [ref=e838]
+            - StaticText "Delete"
+      - row
+        - cell "Select Lumen Health pilot" [ref=e803] clickable [cursor:pointer]
+          - checkbox "Select Lumen Health pilot" [checked=false, ref=e839]
+        - cell "Lumen Health pilot" [ref=e804]
+        - cell "Lumen Health" [ref=e805]
+        - cell "Ayesha Khan" [ref=e806]
+        - cell "Proposal" [ref=e807]
+        - cell "$42,000" [ref=e808]
+        - cell "Jan 22, 2027" [ref=e809]
+        - cell "Edit Lumen Health pilot" [ref=e810]
+          - button "Edit Lumen Health pilot" [ref=e840]
+            - StaticText "Edit"
+        - cell "Delete Lumen Health pilot" [ref=e811]
+          - button "Delete Lumen Health pilot" [ref=e841]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e442]
+    - StaticText "Showing 1–10 of 24 deals"
+    - generic
+      - button "Previous page" [disabled, ref=e717]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e718]
+        - StaticText "1"
+      - button "Page 2" [ref=e719]
+        - StaticText "2"
+      - button "Page 3" [ref=e720]
+        - StaticText "3"
+      - button "Next page" [ref=e721]
+        - StaticText "Next"
+  - status
+    - StaticText "Sorted by Value, descending"
+
+## Values
+1440x900 · focus: <button> name "Sort by Value" · focus-visible false · outline 3px none #1a1a1a offset 0px · 970.1,160.5 56.9x28
+th Value: 907,153 128x44 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell
+sort Value: 970.1,160.5 56.9x28 · color #1a1a1a · bg none · 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · display inline-flex · cursor pointer
+arrow: 1013,164.8 10x19.5 · color #1a1a1a · bg none · 13px/19.5px w600 · pad 0px · gap normal · radius 0px · border none · display block · cursor pointer
+sort Deal (unsorted): 177,160.5 50.2x28 · color #666666 · bg none · 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · display inline-flex · cursor pointer
+row1 name: 169,197 264x48 · color #1a1a1a · bg none · 15px/22.5px w600 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell
+row1 value: 907,197 128x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell · tabular-nums
+row2 value: 907,245 128x48 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px 12px · gap normal · radius 0px · border none · display table-cell · tabular-nums
+range: 120,701.5 169.1x21 · color #666666 · bg none · 14px/21px w400 · pad 0px · gap normal · radius 0px · border none · display block · tabular-nums
+
+## Faults
+faults: none
+{"ariaSort":[null,null,null,null,null,"descending",null,null,null],"arrow":"↓","values":"$215,000 $128,000 $91,000 $86,000 $73,400 $64,500 $54,000 $48,000 $47,500 $42,000","first":"Meridian Bank rollout","status":"Sorted by Value, descending"}

@@ -1,0 +1,10 @@
+T-013 · rework 1 · B-Y1 · long text with no spaces · deals.html on 8101 · own Orca tab, orca viewport 1440×900 (innerWidth 1440, innerHeight 900 read in each run) · data reset with localStorage.removeItem('deals.v1') first
+
+Fix: overflow-wrap: anywhere on .empty-box p (deals.html:233) and .confirm p (deals.html:253).
+
+1. Search "x" × 200 (no spaces), set in #q with an input event → no-match box
+   documentElement.scrollWidth 1440 (was 1678) · #nomatch-text 1166 wide, scrollWidth 1166 = clientWidth 1166 (was 1541 in a 1198 box) · text x 137–1303 inside box 120–1320 · 3 lines, box 152–399.6 · computed overflow-wrap anywhere
+2. Deal name "N" × 400 (no spaces) added through the Add deal form, then its row's Delete → confirm
+   #cfm-text scrollWidth 392 = clientWidth 392 (was 5713 against 392) · text x 524–916 inside dialog 500–940 · dialog 440 wide, scrollWidth 440, 446.5 high (grows down, actions end at y 649.25, inside 900) · document scrollWidth 1440 · computed overflow-wrap anywhere
+3. Normal text unchanged: delete one "Northwind renewal" confirm 500,350.5 440×199 (as before) · no-match for "zenith" one line 22.5 high, box 152–354.6 (as before) · document scrollWidth 1440
+Faults: none. Test deal removed (storage reset); tab closed.

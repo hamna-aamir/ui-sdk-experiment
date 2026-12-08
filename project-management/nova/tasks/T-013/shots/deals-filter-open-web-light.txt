@@ -1,0 +1,227 @@
+# deals · filter-open · web 1440x900 · light · 2026-12-08T07:35:13Z
+Reached by: click search, Tab to the Stage filter, Enter (opens on All stages), ArrowDown x4 (real keys)
+
+## Structure (orca snapshot)
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e443]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e444]
+  - generic
+    - searchbox "Search deals or companies" [ref=e445]
+    - StaticText "Stage"
+    - generic
+      - combobox "Stage" [expanded=true, ref=e446]: All stages
+        - StaticText "All stages"
+      - listbox "Stage" [ref=e585]
+        - option "All stages" [selected, ref=e586]
+        - option "Lead" [ref=e587]
+        - option "Qualified" [ref=e588]
+        - option "Proposal" [ref=e589]
+        - option "Won" [ref=e590]
+        - option "Lost" [ref=e591]
+  - table "Deals"
+    - rowgroup
+      - row
+        - columnheader "Select all deals on this page" [ref=e452] clickable [cursor:pointer]
+          - checkbox "Select all deals on this page" [checked=false, ref=e551]
+        - columnheader "Sort by Deal" [ref=e453]
+          - button "Sort by Deal" [ref=e552]
+            - StaticText "Deal"
+        - columnheader "Company" [ref=e454]
+        - columnheader "Owner" [ref=e455]
+        - columnheader "Stage" [ref=e456]
+        - columnheader "Sort by Value" [ref=e457]
+          - button "Sort by Value" [ref=e553]
+            - StaticText "Value"
+        - columnheader "Sort by Close date" [ref=e458]
+          - button "Sort by Close date" [ref=e554]
+            - StaticText "Close date"
+        - columnheader "Edit" [ref=e459]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e460]
+          - StaticText "Delete"
+    - rowgroup
+      - row
+        - cell "Select Northwind renewal" [ref=e461] clickable [cursor:pointer]
+          - checkbox "Select Northwind renewal" [checked=false, ref=e555]
+        - cell "Northwind renewal" [ref=e462]
+        - cell "Northwind Traders" [ref=e463]
+        - cell "Ayesha Khan" [ref=e464]
+        - cell "Proposal" [ref=e465]
+        - cell "$48,000" [ref=e466]
+        - cell "Dec 19, 2026" [ref=e467]
+        - cell "Edit Northwind renewal" [ref=e468]
+          - button "Edit Northwind renewal" [ref=e556]
+            - StaticText "Edit"
+        - cell "Delete Northwind renewal" [ref=e469]
+          - button "Delete Northwind renewal" [ref=e557]
+            - StaticText "Delete"
+      - row
+        - cell "Select Bluepeak pilot" [ref=e470] clickable [cursor:pointer]
+          - checkbox "Select Bluepeak pilot" [checked=false, ref=e558]
+        - cell "Bluepeak pilot" [ref=e471]
+        - cell "Bluepeak Labs" [ref=e472]
+        - cell "Daniel Ortiz" [ref=e473]
+        - cell "Qualified" [ref=e474]
+        - cell "$12,500" [ref=e475]
+        - cell "Jan 15, 2027" [ref=e476]
+        - cell "Edit Bluepeak pilot" [ref=e477]
+          - button "Edit Bluepeak pilot" [ref=e559]
+            - StaticText "Edit"
+        - cell "Delete Bluepeak pilot" [ref=e478]
+          - button "Delete Bluepeak pilot" [ref=e560]
+            - StaticText "Delete"
+      - row
+        - cell "Select Harbor expansion" [ref=e479] clickable [cursor:pointer]
+          - checkbox "Select Harbor expansion" [checked=false, ref=e561]
+        - cell "Harbor expansion" [ref=e480]
+        - cell "Harbor & Co." [ref=e481]
+        - cell "Mei Chen" [ref=e482]
+        - cell "Won" [ref=e483]
+        - cell "$86,000" [ref=e484]
+        - cell "Nov 28, 2026" [ref=e485]
+        - cell "Edit Harbor expansion" [ref=e486]
+          - button "Edit Harbor expansion" [ref=e562]
+            - StaticText "Edit"
+        - cell "Delete Harbor expansion" [ref=e487]
+          - button "Delete Harbor expansion" [ref=e563]
+            - StaticText "Delete"
+      - row
+        - cell "Select Sandline fleet tracking" [ref=e488] clickable [cursor:pointer]
+          - checkbox "Select Sandline fleet tracking" [checked=false, ref=e564]
+        - cell "Sandline fleet tracking" [ref=e489]
+        - cell "Sandline Logistics" [ref=e490]
+        - cell "Sofia Rossi" [ref=e491]
+        - cell "Lead" [ref=e492]
+        - cell "$23,000" [ref=e493]
+        - cell "Feb 27, 2027" [ref=e494]
+        - cell "Edit Sandline fleet tracking" [ref=e495]
+          - button "Edit Sandline fleet tracking" [ref=e565]
+            - StaticText "Edit"
+        - cell "Delete Sandline fleet tracking" [ref=e496]
+          - button "Delete Sandline fleet tracking" [ref=e566]
+            - StaticText "Delete"
+      - row
+        - cell "Select Verde Studio rebrand" [ref=e497] clickable [cursor:pointer]
+          - checkbox "Select Verde Studio rebrand" [checked=false, ref=e567]
+        - cell "Verde Studio rebrand" [ref=e498]
+        - cell "Verde Studio" [ref=e499]
+        - cell "Ayesha Khan" [ref=e500]
+        - cell "Lost" [ref=e501]
+        - cell "$9,800" [ref=e502]
+        - cell "Nov 14, 2026" [ref=e503]
+        - cell "Edit Verde Studio rebrand" [ref=e504]
+          - button "Edit Verde Studio rebrand" [ref=e568]
+            - StaticText "Edit"
+        - cell "Delete Verde Studio rebrand" [ref=e505]
+          - button "Delete Verde Studio rebrand" [ref=e569]
+            - StaticText "Delete"
+      - row
+        - cell "Select Cliffside media plan" [ref=e506] clickable [cursor:pointer]
+          - checkbox "Select Cliffside media plan" [checked=false, ref=e570]
+        - cell "Cliffside media plan" [ref=e507]
+        - cell "Cliffside Media" [ref=e508]
+        - cell "Daniel Ortiz" [ref=e509]
+        - cell "Proposal" [ref=e510]
+        - cell "$31,200" [ref=e511]
+        - cell "Jan 8, 2027" [ref=e512]
+        - cell "Edit Cliffside media plan" [ref=e513]
+          - button "Edit Cliffside media plan" [ref=e571]
+            - StaticText "Edit"
+        - cell "Delete Cliffside media plan" [ref=e514]
+          - button "Delete Cliffside media plan" [ref=e572]
+            - StaticText "Delete"
+      - row
+        - cell "Select Monsoon analytics seats" [ref=e515] clickable [cursor:pointer]
+          - checkbox "Select Monsoon analytics seats" [checked=false, ref=e573]
+        - cell "Monsoon analytics seats" [ref=e516]
+        - cell "Monsoon Analytics" [ref=e517]
+        - cell "Mei Chen" [ref=e518]
+        - cell "Qualified" [ref=e519]
+        - cell "$54,000" [ref=e520]
+        - cell "Feb 10, 2027" [ref=e521]
+        - cell "Edit Monsoon analytics seats" [ref=e522]
+          - button "Edit Monsoon analytics seats" [ref=e574]
+            - StaticText "Edit"
+        - cell "Delete Monsoon analytics seats" [ref=e523]
+          - button "Delete Monsoon analytics seats" [ref=e575]
+            - StaticText "Delete"
+      - row
+        - cell "Select Atelier Nord storefront" [ref=e524] clickable [cursor:pointer]
+          - checkbox "Select Atelier Nord storefront" [checked=false, ref=e576]
+        - cell "Atelier Nord storefront" [ref=e525]
+        - cell "Atelier Nord" [ref=e526]
+        - cell "Sofia Rossi" [ref=e527]
+        - cell "Lead" [ref=e528]
+        - cell "$7,500" [ref=e529]
+        - cell "Mar 5, 2027" [ref=e530]
+        - cell "Edit Atelier Nord storefront" [ref=e531]
+          - button "Edit Atelier Nord storefront" [ref=e577]
+            - StaticText "Edit"
+        - cell "Delete Atelier Nord storefront" [ref=e532]
+          - button "Delete Atelier Nord storefront" [ref=e578]
+            - StaticText "Delete"
+      - row
+        - cell "Select Kumo Systems support" [ref=e533] clickable [cursor:pointer]
+          - checkbox "Select Kumo Systems support" [checked=false, ref=e579]
+        - cell "Kumo Systems support" [ref=e534]
+        - cell "Kumo Systems" [ref=e535]
+        - cell "Ayesha Khan" [ref=e536]
+        - cell "Won" [ref=e537]
+        - cell "$19,900" [ref=e538]
+        - cell "Oct 30, 2026" [ref=e539]
+        - cell "Edit Kumo Systems support" [ref=e540]
+          - button "Edit Kumo Systems support" [ref=e580]
+            - StaticText "Edit"
+        - cell "Delete Kumo Systems support" [ref=e541]
+          - button "Delete Kumo Systems support" [ref=e581]
+            - StaticText "Delete"
+      - row
+        - cell "Select Copperleaf upgrade" [ref=e542] clickable [cursor:pointer]
+          - checkbox "Select Copperleaf upgrade" [checked=false, ref=e582]
+        - cell "Copperleaf upgrade" [ref=e543]
+        - cell "Copperleaf Software" [ref=e544]
+        - cell "Daniel Ortiz" [ref=e545]
+        - cell "Proposal" [ref=e546]
+        - cell "$64,500" [ref=e547]
+        - cell "Dec 31, 2026" [ref=e548]
+        - cell "Edit Copperleaf upgrade" [ref=e549]
+          - button "Edit Copperleaf upgrade" [ref=e583]
+            - StaticText "Edit"
+        - cell "Delete Copperleaf upgrade" [ref=e550]
+          - button "Delete Copperleaf upgrade" [ref=e584]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e442]
+    - StaticText "Showing 1–10 of 24 deals"
+    - generic
+      - button "Previous page" [disabled, ref=e447]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e448]
+        - StaticText "1"
+      - button "Page 2" [ref=e449]
+        - StaticText "2"
+      - button "Page 3" [ref=e450]
+        - StaticText "3"
+      - button "Next page" [ref=e451]
+        - StaticText "Next"
+  - status
+
+## Values
+1440x900 · focus: <button> name "All stages" · focus-visible true · outline 2px solid #2b59c3 offset 1px · 501.5,96 168x40
+filter trigger: 501.5,96 168x40 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid #8a8a8a · display flex · outline 2px solid #2b59c3 off 1px · cursor pointer
+chevron (open): 648.1,113.1 9.9x9.9 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 0px · gap normal · radius 0px · border none · display block · cursor pointer
+list: 501.5,140 168x193 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 4px · gap normal · radius 8px · border 1px solid #e3e3e3 · display block · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px
+opt All stages (chosen): 506.5,145 158x30.5 · color #2b59c3 · bg none · 15px/22.5px w600 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Lead: 506.5,175.5 158x30.5 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Won (highlighted): 506.5,267 158x30.5 · color #ffffff · bg #2b59c3 · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+opt Lost: 506.5,297.5 158x30.5 · color #1a1a1a · bg none · 15px/22.5px w400 · pad 4px 12px · gap normal · radius 4px · border none · display block · cursor pointer
+table: 120,152 1200x526 · color #1a1a1a · bg #ffffff · 15px/22.5px w400 · pad 0px · gap normal · radius 8px · border 1px solid #e3e3e3 · display table
+
+## Faults
+faults:
+covered: <th> "Company" by <div#filter-o0.>
+covered: <td> "Northwind Traders" by <div#filter-o2.>
+covered: <td> "Bluepeak Labs" by <div#filter-o4.hl>
+covered: <td> "Harbor & Co." by <div#filter-o5.>
+Note: the 4 'covered' lines are the table cells under the open list (by design); the list and its options are not covered. aria-expanded true, aria-activedescendant filter-o4 (Won), chevron transform matrix(-0.707,-0.707,0.707,-0.707,0,2) = translateY(2px) rotate(-135deg). Image highlights Proposal, spec 10 says Won: spec wins (spec header).
