@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Deals table · mock-up states</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;margin:32px;color:#1a1a1a}h1{font-size:22px}li{margin:2px 0}a{color:#2b59c3}.tag{color:#666;font-size:13px}code{font-size:13px}</style></head>
+<body><h1>Deals table · every state at 1440</h1>
+<p class="tag">The spec builders work from is <code>../handoff/spec.md</code>; where this mock-up and the spec differ, the spec wins.</p>
+<p>Each link opens <code>deals.html?state=…</code>. Every state is also a working page: search, filter, sort, pages, selection, dialogs and delete all work. Add <code>&amp;kit=sdk</code> to any state to try the ui-sdk version's grid keyboard (one Tab stop, arrows between cells, Space selects the row).</p>
+<ol>
+<li><a href="deals.html?state=list">list</a> · page 1, no sort</li>
+<li><a href="deals.html?state=hover-focus">hover-focus</a> · pointer on row 3, keyboard focus on row 2's Edit</li>
+<li><a href="deals.html?state=grid-focus">grid-focus</a> · keyboard focus on a table cell (Company, row 2) <span class="tag">ui-sdk version only</span></li>
+<li><a href="deals.html?state=search-empty">search-empty</a> · search with no results</li>
+<li><a href="deals.html?state=no-deals">no-deals</a> · no deals at all</li>
+<li><a href="deals.html?state=filter-open">filter-open</a> · the Stage filter open</li>
+<li><a href="deals.html?state=sorted">sorted</a> · Value, high to low</li>
+<li><a href="deals.html?state=page-3">page-3</a> · the last page</li>
+<li><a href="deals.html?state=selected">selected</a> · 3 rows selected, the selection bar</li>
+<li><a href="deals.html?state=stage-menu">stage-menu</a> · the Change stage menu open</li>
+<li><a href="deals.html?state=add-empty">add-empty</a> · Add deal dialog, empty</li>
+<li><a href="deals.html?state=add-errors">add-errors</a> · Add deal after Save with empty fields (Deal name fixed since; Close date shows the browser region's order)</li>
+<li><a href="deals.html?state=save-error">save-error</a> · the browser refused to save</li>
+<li><a href="deals.html?state=edit-filled">edit-filled</a> · Edit deal, filled</li>
+<li><a href="deals.html?state=dialog-select-open">dialog-select-open</a> · the Stage select open in the dialog</li>
+<li><a href="deals.html?state=delete-one">delete-one</a> · delete confirm, one deal</li>
+<li><a href="deals.html?state=delete-many">delete-many</a> · delete confirm, several deals</li>
+<li><a href="deals.html?state=dev">dev</a> · the Dev button (the table is a grid here too) <span class="tag">ui-sdk version only</span></li>
+<li><a href="deals.html?state=dev-panel">dev-panel</a> · the Agent bridge panel open, docked at the bottom (entries and calls show the shapes only) <span class="tag">ui-sdk version only</span></li>
+<li><a href="deals.html?state=dev-panel-focus">dev-panel-focus</a> · the panel open, keyboard focus on row 10 scrolled clear above it <span class="tag">ui-sdk version only</span></li>
+</ol></body></html>
