@@ -5,3 +5,9 @@
 - Need an exact 1440 or 390 viewport in a narrower Orca tab → load the page in an iframe of that size and measure inside it (T-007)
 - A computed colour read right after `orca hover` was mid-transition → wait past the transition time before reading hover styles (T-007)
 - Reading a hover style 0.4s after `orca hover` gave stale values for half the elements → wait 0.8s and confirm e.matches(":hover") in the same read (T-007)
+- Real Tab presses via `orca keypress` jumped focus backwards (T-012) → prove Tab order from DOM order of focusable, shown, enabled controls and test flows with clicks plus single-key presses
+- A design for two kits (plain + ui-sdk) → check each field's behaviour against the ui-sdk component page (Date Input is segmented, Number Input clamps), not just that the component exists (T-012)
+- A fixed docked panel → focus() the controls under it and use elementFromPoint; room to scroll does not stop focus hiding behind it (T-012)
+- Orca tab had no page focus (hasFocus false, no :focus-visible) → `orca tab switch --page <id> --focus` made it true; real Tab presses then ran in order (T-013)
+- The ui-sdk agent bridge keeps removed stateful parts as offPage ghosts (registry retire → keepOffPage) → after a delete or re-render, query the deleted name and count the offPage entries in snapshot (T-014)
+- `impeccable detect <file>` names the element behind a design hook's flag → run it, then check whether the element is a top-layer popup (:popover-open) before you call it nested cards (T-014)

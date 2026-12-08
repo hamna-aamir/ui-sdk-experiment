@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals · CRM</title>
+<script type="importmap">
+  {
+    "imports": {
+      "@ui-sdk/core": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/index.js",
+      "@ui-sdk/core/calendar": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/calendar/calendar.js",
+      "@ui-sdk/core/menu": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/menu/menu.js",
+      "@ui-sdk/core/popover": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/popover/popover.js",
+      "@ui-sdk/core/dialog": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/dialog/dialog.js",
+      "@ui-sdk/core/alert-dialog": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/dialog/alert-dialog.js",
+      "@ui-sdk/core/drawer": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/drawer/drawer.js",
+      "@ui-sdk/core/toast": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/toast/toast.js",
+      "@ui-sdk/core/overlays": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/page/overlays/overlays.js",
+      "@ui-sdk/core/tooltip": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/tooltip/tooltip.js",
+      "@ui-sdk/core/hover-card": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/hover-card/hover-card.js",
+      "@ui-sdk/core/shortcuts": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/page/shortcuts/shortcuts.js",
+      "@ui-sdk/core/tabs": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/tabs/tabs.js",
+      "@ui-sdk/core/accordion": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/accordion/accordion.js",
+      "@ui-sdk/core/collapsible": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/collapsible/collapsible.js",
+      "@ui-sdk/core/checkbox": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/checkbox/checkbox.js",
+      "@ui-sdk/core/switch": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/switch/switch.js",
+      "@ui-sdk/core/radio": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/radio/radio.js",
+      "@ui-sdk/core/rating": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/rating/rating.js",
+      "@ui-sdk/core/field": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/field/field.js",
+      "@ui-sdk/core/label": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/label/label.js",
+      "@ui-sdk/core/button": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/button/button.js",
+      "@ui-sdk/core/toggle": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/toggle/toggle.js",
+      "@ui-sdk/core/toolbar": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/toolbar/toolbar.js",
+      "@ui-sdk/core/menubar": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/menubar/menubar.js",
+      "@ui-sdk/core/separator": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/separator/separator.js",
+      "@ui-sdk/core/select": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/select/select.js",
+      "@ui-sdk/core/segmented-control": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/segmented-control/segmented-control.js",
+      "@ui-sdk/core/combobox": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/combobox/combobox.js",
+      "@ui-sdk/core/command": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/command/command.js",
+      "@ui-sdk/core/autocomplete": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/autocomplete/autocomplete.js",
+      "@ui-sdk/core/input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/input/input.js",
+      "@ui-sdk/core/slider": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/slider/slider.js",
+      "@ui-sdk/core/color-picker": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/color-picker/color-picker.js",
+      "@ui-sdk/core/image-cropper": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/image-cropper/image-cropper.js",
+      "@ui-sdk/core/number-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/number-input/number-input.js",
+      "@ui-sdk/core/file-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/file-input/file-input.js",
+      "@ui-sdk/core/trigger-menu": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/trigger-menu/trigger-menu.js",
+      "@ui-sdk/core/token-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/token-input/token-input.js",
+      "@ui-sdk/core/avatar": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/avatar/avatar.js",
+      "@ui-sdk/core/progress": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/progress/progress.js",
+      "@ui-sdk/core/meter": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/meter/meter.js",
+      "@ui-sdk/core/otp-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/otp-input/otp-input.js",
+      "@ui-sdk/core/scroll-area": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/scroll-area/scroll-area.js",
+      "@ui-sdk/core/resizable": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/resizable/resizable.js",
+      "@ui-sdk/core/navigation-menu": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/navigation-menu/navigation-menu.js",
+      "@ui-sdk/core/password-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/password-input/password-input.js",
+      "@ui-sdk/core/pagination": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/pagination/pagination.js",
+      "@ui-sdk/core/carousel": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/carousel/carousel.js",
+      "@ui-sdk/core/listbox": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/listbox/listbox-root.js",
+      "@ui-sdk/core/tree": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/tree/tree.js",
+      "@ui-sdk/core/waterfall": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/waterfall/waterfall.js",
+      "@ui-sdk/core/async-options": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/lists/async-options.js",
+      "@ui-sdk/core/text-match": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/text/text-match.js",
+      "@ui-sdk/core/date": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/date/date.js",
+      "@ui-sdk/core/number": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/number/number.js",
+      "@ui-sdk/core/date-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/date-input/date-input.js",
+      "@ui-sdk/core/time-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/date-input/time-input.js",
+      "@ui-sdk/core/timeline": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/timeline/timeline.js",
+      "@ui-sdk/core/color": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/color/color.js",
+      "@ui-sdk/core/image": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/image/image.js",
+      "@ui-sdk/core/date-picker": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/components/date-picker/date-picker.js",
+      "@ui-sdk/core/agent": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/page/agent/agent.js",
+      "@ui-sdk/core/observe": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/page/observe/observe.js",
+      "@ui-sdk/core/history": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/page/history/history.js",
+      "@ui-sdk/core/gesture": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/motion/gesture.js",
+      "@ui-sdk/core/renderer": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/renderer.js",
+      "@ui-sdk/core/testing": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/testing.js",
+      "@ui-sdk/web": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/index.js",
+      "@ui-sdk/web/alert-dialog": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/alert-dialog.js",
+      "@ui-sdk/web/button": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/button.js",
+      "@ui-sdk/web/checkbox": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/checkbox.js",
+      "@ui-sdk/web/date-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/date-input.js",
+      "@ui-sdk/web/dialog": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/dialog.js",
+      "@ui-sdk/web/field": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/field.js",
+      "@ui-sdk/web/input": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/input.js",
+      "@ui-sdk/web/agent": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/agent.js",
+      "@ui-sdk/web/menu": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/menu.js",
+      "@ui-sdk/web/number-input": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/number-input.js",
+      "@ui-sdk/web/pagination": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/pagination.js",
+      "@ui-sdk/web/select": "https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.23/dist/entries/select.js",
+      "#dev": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/kernel/dev-stub.js",
+      "#name-check": "https://cdn.jsdelivr.net/npm/@ui-sdk/core@0.1.0-beta.23/dist/foundation/text/name-check-stub.js"
+    }
+  }
+</script>
+<style>
+@layer ui-sdk;
+
+:root {
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --fg-disabled: #a3a3a3;
+  --line: #e3e3e3;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --accent: #2b59c3;
+  --accent-hover: #234bb0;
+  --err: #c62828;
+  --err-hover: #a51f1f;
+  --on-fill: #ffffff;
+  --field-line: #8a8a8a;
+  --field-line-hover: #5c5c5c;
+  --hover: #eceef2;
+  --row-hover: #f5f7fb;
+  --row-selected: #edf2fc;
+  --bulk-bg: #edf2fc;
+  --scrim: rgba(0, 0, 0, .35);
+  --stage-lead-bg: #fff4d6;
+  --stage-lead-fg: #7a5200;
+  --stage-qualified-bg: #e1ecfd;
+  --stage-qualified-fg: #1f4b99;
+  --stage-proposal-bg: #efe7fb;
+  --stage-proposal-fg: #5a3592;
+  --stage-won-bg: #dcf3e2;
+  --stage-won-fg: #1d6b35;
+  --stage-lost-bg: #eeeeee;
+  --stage-lost-fg: #555555;
+
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .14);
+  --shadow-dialog: 0 12px 40px rgba(0, 0, 0, .2);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-box: 8px;
+  --radius-dialog: 10px;
+  --radius-pill: 999px;
+
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-mono: 12px;
+  --text-small: 13px;
+  --text-label: 14px;
+  --text-body: 15px;
+  --text-heading: 17px;
+  --text-title: 20px;
+  --text-display: 24px;
+  --leading-body: 1.5;
+  --leading-title: 1.3;
+  --leading-display: 1.25;
+  --leading-mono: 1.45;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --dur-fast: 150ms;
+
+  --content-max: 1200px;
+  --control-h: 40px;
+  --control-h-sm: 32px;
+  --page-btn: 36px;
+  --row-btn-h: 28px;
+  --row-h: 48px;
+  --head-h: 44px;
+  --check: 18px;
+  --check-edge: 1.5px;
+  --glyph: 12px;
+  --icon: 16px;
+  --pill-h: 24px;
+  --chev: 7px;
+  --focus-w: 2px;
+  --dialog-w: 520px;
+  --confirm-w: 440px;
+  --search-w: 320px;
+  --filter-w: 168px;
+  --menu-min-w: 180px;
+  --dev-h: 300px;
+
+  --dev-room: calc(var(--dev-h) + var(--control-h-sm) + var(--space-2) + 2 * var(--space-4));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html.dev-open { scroll-padding-bottom: var(--dev-room); }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--fg);
+  background: var(--bg);
+}
+button, input { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+main {
+  max-width: calc(var(--content-max) + 2 * var(--space-8));
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-16);
+}
+html.dev-open main { padding-bottom: var(--dev-room); }
+
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+/* Header */
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
+.title { display: flex; align-items: baseline; gap: var(--space-3); }
+.title h1 { font-size: var(--text-display); font-weight: var(--weight-bold); line-height: var(--leading-display); }
+.count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: var(--control-h); padding: 0 var(--space-4); margin: 0;
+  font-size: var(--text-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.danger { background: var(--err); border-color: var(--err); color: var(--on-fill); }
+.btn.row { height: var(--row-btn-h); padding: 0 var(--space-3); font-size: var(--text-small); }
+.btn.bar { height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-label); }
+.btn.danger-text { color: var(--err); }
+@media (hover: hover) {
+  .btn:hover { background: var(--hover); }
+  .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.danger:hover { background: var(--err-hover); border-color: var(--err-hover); }
+  .btn.bar:hover { background: var(--surface); border-color: var(--field-line); }
+}
+
+.chev {
+  display: inline-block; width: var(--chev); height: var(--chev); flex: none;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+[data-open] > .chev, [aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
+
+/* Toolbar */
+.toolbar { display: flex; align-items: center; gap: var(--space-4); min-height: var(--control-h); margin-bottom: var(--space-4); }
+.search-wrap { position: relative; width: var(--search-w); flex: none; }
+.search-icon {
+  position: absolute; left: var(--space-3); top: 50%; transform: translateY(-50%);
+  width: var(--icon); height: var(--icon); color: var(--muted); pointer-events: none;
+}
+.text-field {
+  display: block; width: 100%; height: var(--control-h); margin: 0;
+  padding: 0 var(--space-3); background: var(--surface);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control);
+  font-size: var(--text-body);
+  transition: border-color var(--dur-fast) ease-out;
+}
+.text-field::placeholder { color: var(--muted); opacity: 1; }
+.search-wrap .text-field { padding-left: calc(var(--space-3) + var(--icon) + var(--space-2)); }
+.text-field::-webkit-search-cancel-button { cursor: pointer; }
+@media (hover: hover) { .text-field:hover { border-color: var(--field-line-hover); } }
+.text-field[aria-invalid="true"], .text-field[aria-invalid="true"]:hover { border-color: var(--err); }
+
+.filter { display: flex; align-items: center; gap: var(--space-2); }
+.filter-label { font-size: var(--text-label); color: var(--muted); }
+.filter .select-btn { width: var(--filter-w); }
+
+.select-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  width: 100%; height: var(--control-h); margin: 0; padding: 0 var(--space-3);
+  background: var(--surface); color: var(--fg); text-align: left; font-size: var(--text-body);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control); cursor: pointer;
+  transition: border-color var(--dur-fast) ease-out;
+}
+.select-btn ui-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .select-btn:hover { border-color: var(--field-line-hover); } }
+.select-btn[aria-invalid="true"], .select-btn[aria-invalid="true"]:hover { border-color: var(--err); }
+
+.list {
+  margin: 0; padding: var(--space-1); min-width: var(--anchor-width);
+  background: var(--surface); color: var(--fg); font-size: var(--text-body); line-height: var(--leading-body);
+  border: 1px solid var(--line); border-radius: var(--radius-box); box-shadow: var(--shadow-pop);
+}
+.list.menu { min-width: max(var(--menu-min-w), var(--anchor-width)); }
+.list ui-select-item, .list ui-menu-item {
+  display: block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm);
+  cursor: pointer; outline: none;
+}
+.list ui-select-item[data-selected] { font-weight: var(--weight-semibold); color: var(--accent); }
+.list ui-select-item[data-highlighted], .list ui-menu-item[data-highlighted] { background: var(--accent); color: var(--on-fill); }
+
+/* Selection bar */
+.bulk {
+  display: flex; align-items: center; gap: var(--space-2); margin-left: auto;
+  height: calc(var(--control-h-sm) + 2 * var(--space-1));
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  background: var(--bulk-bg); border-radius: var(--radius-box);
+}
+.bulk-count { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
+
+/* Table */
+deals-grid { display: block; }
+.table {
+  width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+}
+.table .w-box { width: 48px; }
+.table .w-company { width: 200px; }
+.table .w-owner { width: 150px; }
+.table .w-stage { width: 124px; }
+.table .w-value { width: 128px; }
+.table .w-close { width: 132px; }
+.table .w-edit { width: 68px; }
+.table .w-del { width: 84px; }
+.table th, .table td {
+  padding: 0 var(--space-3); vertical-align: middle; text-align: left;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: background-color var(--dur-fast) ease-out;
+}
+.table th { height: var(--head-h); font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--muted); }
+.table td { height: var(--row-h); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius-box) - 1px); }
+.table tbody tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius-box) - 1px); }
+.table .c-box { padding: 0; text-align: center; cursor: pointer; }
+.table .c-value { text-align: right; }
+.table .c-edit { padding-right: var(--space-1); }
+.table .c-del { padding-left: var(--space-1); }
+.table td.c-deal { font-weight: var(--weight-semibold); }
+.table td.c-value, .table td.c-close { font-variant-numeric: tabular-nums; }
+.table td:focus-visible, .table th:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+@media (hover: hover) { .table tbody tr:hover td { background: var(--row-hover); } }
+.table tbody tr[aria-selected="true"] td { background: var(--row-selected); }
+
+.sort {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: var(--row-btn-h); padding: 0 var(--space-1); margin: 0 0 0 calc(-1 * var(--space-1));
+  background: none; border: 0; border-radius: var(--radius-sm);
+  color: inherit; font: inherit; cursor: pointer;
+  transition: color var(--dur-fast) ease-out;
+}
+.c-value .sort { margin: 0 calc(-1 * var(--space-1)) 0 0; }
+.sort .arrow { display: inline-block; width: 10px; text-align: center; }
+th[aria-sort] .sort { color: var(--fg); }
+@media (hover: hover) { .sort:hover { color: var(--fg); } }
+th:not([aria-sort]) .sort:focus-visible .arrow::before { content: "↕"; color: var(--muted); }
+@media (hover: hover) { th:not([aria-sort]) .sort:hover .arrow::before { content: "↕"; color: var(--muted); } }
+th[aria-sort="ascending"] .sort .arrow::before { content: "↑"; }
+th[aria-sort="descending"] .sort .arrow::before { content: "↓"; }
+
+ui-checkbox {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: var(--check); height: var(--check);
+  background: var(--surface); border: var(--check-edge) solid var(--field-line); border-radius: var(--radius-sm);
+  color: var(--on-fill); cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out;
+}
+@media (hover: hover) { ui-checkbox[data-unchecked]:hover, .c-box:hover ui-checkbox[data-unchecked] { border-color: var(--field-line-hover); } }
+ui-checkbox[data-checked], ui-checkbox[data-indeterminate] { background: var(--accent); border-color: var(--accent); }
+ui-checkbox-indicator { display: flex; }
+ui-checkbox-indicator svg { width: var(--glyph); height: var(--glyph); }
+ui-checkbox-indicator .g-dash, ui-checkbox-indicator[data-indeterminate] .g-check { display: none; }
+ui-checkbox-indicator[data-indeterminate] .g-dash { display: block; }
+
+.pill {
+  display: inline-flex; align-items: center; height: var(--pill-h); padding: 0 var(--space-2);
+  border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: var(--weight-medium);
+}
+.pill[data-stage="Lead"] { background: var(--stage-lead-bg); color: var(--stage-lead-fg); }
+.pill[data-stage="Qualified"] { background: var(--stage-qualified-bg); color: var(--stage-qualified-fg); }
+.pill[data-stage="Proposal"] { background: var(--stage-proposal-bg); color: var(--stage-proposal-fg); }
+.pill[data-stage="Won"] { background: var(--stage-won-bg); color: var(--stage-won-fg); }
+.pill[data-stage="Lost"] { background: var(--stage-lost-bg); color: var(--stage-lost-fg); }
+
+/* Pager */
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-4); }
+.range { font-size: var(--text-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pages-list { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.btn.page { height: var(--page-btn); min-width: var(--page-btn); padding: 0 var(--space-3); font-variant-numeric: tabular-nums; }
+.btn.page[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.page[aria-disabled="true"] { background: var(--bg); border-color: var(--line); color: var(--fg-disabled); cursor: default; }
+@media (hover: hover) {
+  .btn.page[aria-current="page"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.page[aria-disabled="true"]:hover { background: var(--bg); border-color: var(--line); }
+}
+
+/* Empty and no-match */
+.empty {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  padding: var(--space-12) var(--space-4); text-align: center;
+}
+.empty h2 { font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-title); margin-bottom: var(--space-1); }
+.empty p { color: var(--muted); margin-bottom: var(--space-4); }
+
+/* Dialogs */
+.scrim { position: fixed; inset: 0; background: var(--scrim); }
+.dialog {
+  position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 2 * var(--space-6)); overflow: auto;
+  width: var(--dialog-w); padding: var(--space-6);
+  background: var(--surface); color: var(--fg); border: 0; border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog);
+}
+.dialog.confirm { width: var(--confirm-w); }
+.dialog-title { display: block; font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-title); margin: 0 0 var(--space-4); }
+.alert {
+  margin-bottom: var(--space-4); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--err); border-radius: var(--radius-control);
+  color: var(--err); font-size: var(--text-label);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.form-grid .full { grid-column: 1 / -1; }
+ui-field { display: block; min-width: 0; }
+.label { display: block; font-size: var(--text-label); font-weight: var(--weight-medium); margin-bottom: var(--space-1); }
+.req { color: var(--muted); font-weight: var(--weight-regular); }
+.err { display: block; margin-top: var(--space-1); font-size: var(--text-small); color: var(--err); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+.confirm-text { display: block; margin-bottom: var(--space-6); }
+.confirm .actions { margin-top: 0; }
+
+ui-number-input, ui-number-input-control { display: block; }
+.num-field { font-variant-numeric: tabular-nums; }
+
+ui-date-input {
+  display: flex; align-items: center; height: var(--control-h); padding: 0 var(--space-3);
+  background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums; cursor: text;
+  transition: border-color var(--dur-fast) ease-out;
+}
+@media (hover: hover) { ui-date-input:hover { border-color: var(--field-line-hover); } }
+ui-date-input:focus-within:has(:focus-visible) { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+ui-date-input[aria-invalid="true"], ui-date-input[aria-invalid="true"]:hover, ui-field[data-invalid] ui-date-input { border-color: var(--err); }
+ui-date-input-segment input {
+  border: 0; padding: 0; margin: 0; background: transparent; outline: none;
+  font: inherit; color: var(--fg); field-sizing: content; min-width: 1ch; text-align: center;
+  border-radius: var(--radius-sm);
+}
+ui-date-input-segment input:focus { background: var(--accent); color: var(--on-fill); }
+ui-date-input-segment input[data-empty] { color: var(--muted); }
+ui-date-input-segment input[data-empty]::placeholder { color: var(--muted); opacity: 1; }
+ui-date-input-segment input[data-empty]:focus, ui-date-input-segment input[data-empty]:focus::placeholder { color: var(--on-fill); }
+ui-date-input-segment[data-type="literal"] { color: var(--muted); }
+
+/* Dev */
+.dev-btn {
+  position: fixed; left: var(--space-4); bottom: var(--space-4); z-index: 10;
+  height: var(--control-h-sm); padding: 0 var(--space-3);
+  font-size: var(--text-small); font-weight: var(--weight-semibold); box-shadow: var(--shadow-pop);
+}
+.dev-btn[aria-expanded="true"], .dev-btn[aria-expanded="true"]:hover { background: var(--fg); border-color: var(--fg); color: var(--on-fill); }
+.dev-panel {
+  position: fixed; z-index: 10; left: var(--space-4); right: var(--space-4);
+  bottom: calc(var(--space-4) + var(--control-h-sm) + var(--space-2)); height: var(--dev-h);
+  display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: var(--space-4); row-gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-dialog);
+  box-shadow: var(--shadow-dialog); font-size: var(--text-small);
+}
+.dev-head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-2); }
+.dev-head h2 { font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-title); margin-right: var(--space-2); }
+.dev-status { flex: 1; color: var(--muted); }
+.dev-head .btn { height: var(--row-btn-h); padding: 0 var(--space-3); font-size: var(--text-small); }
+.dev-h { font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--muted); }
+.dev-h code { font-family: var(--font-mono-family); font-size: var(--text-mono); }
+.dev-list {
+  margin: 0; padding: 0; list-style: none; overflow: auto; overscroll-behavior: contain; min-height: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  font-family: var(--font-mono-family); font-size: var(--text-mono); line-height: var(--leading-mono);
+}
+.dev-list li { padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; word-break: break-all; }
+.dev-list li:last-child { border-bottom: 0; }
+.dev-list .ref { color: var(--accent); font-weight: var(--weight-bold); }
+.dev-list .m { color: var(--muted); }
+.dev-list .e { color: var(--err); }
+.dev-list .line { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div class="title">
+      <h1>Deals</h1>
+      <span class="count" id="count">24 deals</span>
+    </div>
+    <ui-button id="add-btn"><button class="btn primary" type="button">Add deal</button></ui-button>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11 14.5 14.5"/></svg>
+      <ui-input id="search"><input class="text-field" type="search" placeholder="Search deals or companies" aria-label="Search deals or companies" autocomplete="off"></ui-input>
+    </div>
+    <ui-select class="filter" id="filter" default-value="all" virtual-focus>
+      <ui-select-label class="filter-label">Stage</ui-select-label>
+      <ui-select-trigger><button class="select-btn" type="button"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+      <ui-select-content class="list" side="bottom" align="start" side-offset="4" hidden>
+        <ui-select-item value="all">All stages</ui-select-item>
+        <ui-select-item value="Lead">Lead</ui-select-item>
+        <ui-select-item value="Qualified">Qualified</ui-select-item>
+        <ui-select-item value="Proposal">Proposal</ui-select-item>
+        <ui-select-item value="Won">Won</ui-select-item>
+        <ui-select-item value="Lost">Lost</ui-select-item>
+      </ui-select-content>
+    </ui-select>
+    <div class="bulk" id="bulk" role="group" aria-label="Selected deals" hidden>
+      <span class="bulk-count" id="bulk-count">0 selected</span>
+      <ui-menu id="stage-menu">
+        <ui-menu-trigger><button class="btn bar" type="button">Change stage<span class="chev" aria-hidden="true"></span></button></ui-menu-trigger>
+        <ui-menu-content class="list menu" aria-label="Change stage to" side="bottom" align="start" side-offset="4" hidden>
+          <ui-menu-item value="Lead">Lead</ui-menu-item>
+          <ui-menu-item value="Qualified">Qualified</ui-menu-item>
+          <ui-menu-item value="Proposal">Proposal</ui-menu-item>
+          <ui-menu-item value="Won">Won</ui-menu-item>
+          <ui-menu-item value="Lost">Lost</ui-menu-item>
+        </ui-menu-content>
+      </ui-menu>
+      <ui-button id="bulk-delete"><button class="btn bar danger-text" type="button" aria-label="Delete selected">Delete</button></ui-button>
+      <ui-button id="bulk-clear"><button class="btn bar" type="button" aria-label="Clear selection">Clear</button></ui-button>
+    </div>
+  </div>
+
+  <deals-grid id="grid">
+    <table class="table" id="table" role="grid" aria-label="Deals" aria-multiselectable="true">
+      <colgroup>
+        <col class="w-box"><col><col class="w-company"><col class="w-owner"><col class="w-stage"><col class="w-value"><col class="w-close"><col class="w-edit"><col class="w-del">
+      </colgroup>
+      <thead>
+        <tr role="row">
+          <th role="columnheader" class="c-box" scope="col"><ui-checkbox id="all-box" aria-label="Select all deals on this page"><ui-checkbox-indicator aria-hidden="true"><svg class="g-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="g-dash" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6 L9 6"/></svg></ui-checkbox-indicator></ui-checkbox></th>
+          <th role="columnheader" scope="col" data-sort="name"><ui-button><button class="sort" type="button" aria-label="Sort by Deal">Deal<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+          <th role="columnheader" scope="col">Company</th>
+          <th role="columnheader" scope="col">Owner</th>
+          <th role="columnheader" scope="col">Stage</th>
+          <th role="columnheader" scope="col" class="c-value" data-sort="value"><ui-button><button class="sort" type="button" aria-label="Sort by Value">Value<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+          <th role="columnheader" scope="col" data-sort="close"><ui-button><button class="sort" type="button" aria-label="Sort by Close date">Close date<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+          <th role="columnheader" scope="col" class="c-edit"><span class="sr-only">Edit</span></th>
+          <th role="columnheader" scope="col" class="c-del"><span class="sr-only">Delete</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </deals-grid>
+
+  <div class="pager" id="pager">
+    <p class="range" id="range"></p>
+    <ui-pagination id="pages" aria-label="Pages" page-count="1">
+      <ui-pagination-list class="pages-list" id="pages-list"></ui-pagination-list>
+    </ui-pagination>
+  </div>
+
+  <section class="empty" id="empty" aria-labelledby="empty-title" hidden>
+    <h2 id="empty-title"></h2>
+    <p id="empty-text"></p>
+    <ui-button id="empty-btn"><button class="btn" type="button"></button></ui-button>
+  </section>
+</main>
+
+<div class="sr-only" role="status" aria-live="polite" id="announce"></div>
+
+<ui-dialog id="deal-dialog" close-on-outside-press="false">
+  <ui-dialog-backdrop class="scrim" hidden></ui-dialog-backdrop>
+  <ui-dialog-content class="dialog" initial-focus="#f-name" final-focus="none" hidden>
+    <ui-dialog-title class="dialog-title" id="dlg-title">Add deal</ui-dialog-title>
+    <div class="alert" role="alert" id="save-alert" hidden></div>
+    <div class="form-grid" id="form">
+      <ui-field class="full" id="fld-name">
+        <ui-field-label class="label">Deal name <span class="req">(required)</span></ui-field-label>
+        <ui-input id="f-name-el"><input class="text-field" id="f-name" autocomplete="off"></ui-input>
+        <ui-field-error class="err" match="false">Enter a deal name</ui-field-error>
+      </ui-field>
+      <ui-field class="full" id="fld-company">
+        <ui-field-label class="label">Company <span class="req">(required)</span></ui-field-label>
+        <ui-input id="f-company-el"><input class="text-field" id="f-company" autocomplete="off"></ui-input>
+        <ui-field-error class="err" match="false">Enter a company</ui-field-error>
+      </ui-field>
+      <ui-field id="fld-owner">
+        <ui-field-label class="label">Owner</ui-field-label>
+        <ui-select id="f-owner" default-value="Ayesha Khan" virtual-focus>
+          <ui-select-trigger><button class="select-btn" type="button"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+          <ui-select-content class="list" side="bottom" align="start" side-offset="4" hidden>
+            <ui-select-item value="Ayesha Khan">Ayesha Khan</ui-select-item>
+            <ui-select-item value="Daniel Ortiz">Daniel Ortiz</ui-select-item>
+            <ui-select-item value="Mei Chen">Mei Chen</ui-select-item>
+            <ui-select-item value="Sofia Rossi">Sofia Rossi</ui-select-item>
+          </ui-select-content>
+        </ui-select>
+      </ui-field>
+      <ui-field id="fld-stage">
+        <ui-field-label class="label">Stage</ui-field-label>
+        <ui-select id="f-stage" default-value="Lead" virtual-focus>
+          <ui-select-trigger><button class="select-btn" type="button"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+          <ui-select-content class="list" side="bottom" align="start" side-offset="4" hidden>
+            <ui-select-item value="Lead">Lead</ui-select-item>
+            <ui-select-item value="Qualified">Qualified</ui-select-item>
+            <ui-select-item value="Proposal">Proposal</ui-select-item>
+            <ui-select-item value="Won">Won</ui-select-item>
+            <ui-select-item value="Lost">Lost</ui-select-item>
+          </ui-select-content>
+        </ui-select>
+      </ui-field>
+      <ui-field id="fld-value">
+        <ui-field-label class="label">Value in US dollars <span class="req">(required)</span></ui-field-label>
+        <ui-number-input id="f-value" min="0" max="99999999" step="1">
+          <ui-number-input-control><input class="text-field num-field" inputmode="numeric" autocomplete="off"></ui-number-input-control>
+        </ui-number-input>
+        <ui-field-error class="err" match="false">Enter a value of 0 or more</ui-field-error>
+      </ui-field>
+      <ui-field id="fld-close">
+        <ui-field-label class="label">Close date <span class="req">(required)</span></ui-field-label>
+        <ui-date-input id="f-close" locale="en-US"></ui-date-input>
+        <ui-field-error class="err" match="false">Enter a full close date</ui-field-error>
+      </ui-field>
+    </div>
+    <div class="actions">
+      <ui-dialog-close><button class="btn" type="button">Cancel</button></ui-dialog-close>
+      <ui-button id="save-btn"><button class="btn primary" type="button" id="save-btn-el">Add deal</button></ui-button>
+    </div>
+  </ui-dialog-content>
+</ui-dialog>
+
+<ui-alert-dialog id="confirm">
+  <ui-alert-dialog-backdrop class="scrim" hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content class="dialog confirm" final-focus="none" hidden>
+    <ui-alert-dialog-title class="dialog-title" id="confirm-title"></ui-alert-dialog-title>
+    <ui-alert-dialog-description class="confirm-text" id="confirm-text"></ui-alert-dialog-description>
+    <div class="actions">
+      <ui-alert-dialog-close><button class="btn" type="button">Cancel</button></ui-alert-dialog-close>
+      <ui-alert-dialog-close value="confirm" id="confirm-ok"><button class="btn danger" type="button" id="confirm-ok-el">Delete deal</button></ui-alert-dialog-close>
+    </div>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+
+<div data-agent-hidden>
+  <button class="btn dev-btn" type="button" id="dev-btn" aria-expanded="false" aria-controls="dev-panel">Dev</button>
+  <div class="dev-panel" id="dev-panel" role="dialog" aria-modal="false" aria-labelledby="dev-title" hidden>
+    <div class="dev-head">
+      <h2 id="dev-title">Agent bridge</h2>
+      <p class="dev-status" role="status" id="dev-status"></p>
+      <button class="btn" type="button" id="dev-act">Sample act</button>
+      <button class="btn" type="button" id="dev-query">Sample query</button>
+      <button class="btn" type="button" id="dev-refresh">Refresh</button>
+      <button class="btn" type="button" id="dev-copy">Copy JSON</button>
+      <button class="btn" type="button" id="dev-close">Close</button>
+    </div>
+    <h3 class="dev-h">What an agent sees · <code>agent.snapshot()</code></h3>
+    <h3 class="dev-h">Calls · <code>agent.act</code> and <code>agent.query</code></h3>
+    <ol class="dev-list" id="snap-list"></ol>
+    <ol class="dev-list" id="calls-list"></ol>
+  </div>
+</div>
+
+<script type="module">
+import "@ui-sdk/web/button"
+import "@ui-sdk/web/checkbox"
+import "@ui-sdk/web/input"
+import "@ui-sdk/web/field"
+import "@ui-sdk/web/select"
+import "@ui-sdk/web/menu"
+import "@ui-sdk/web/dialog"
+import "@ui-sdk/web/alert-dialog"
+import "@ui-sdk/web/number-input"
+import "@ui-sdk/web/date-input"
+import "@ui-sdk/web/pagination"
+import { createParts } from "@ui-sdk/web"
+import { createGridFocus, definePrimitive } from "@ui-sdk/core"
+import { createAgent, registerTools } from "@ui-sdk/web/agent"
+
+const KEY = "deals.v1"
+const PAGE_SIZE = 10
+const COLS = 9
+const STAGES = ["Lead", "Qualified", "Proposal", "Won", "Lost"]
+const SAMPLE = [
+  [1, "Northwind renewal", "Northwind Traders", "Ayesha Khan", "Proposal", 48000, "2026-12-19"],
+  [2, "Bluepeak pilot", "Bluepeak Labs", "Daniel Ortiz", "Qualified", 12500, "2027-01-15"],
+  [3, "Harbor expansion", "Harbor & Co.", "Mei Chen", "Won", 86000, "2026-11-28"],
+  [4, "Sandline fleet tracking", "Sandline Logistics", "Sofia Rossi", "Lead", 23000, "2027-02-27"],
+  [5, "Verde Studio rebrand", "Verde Studio", "Ayesha Khan", "Lost", 9800, "2026-11-14"],
+  [6, "Cliffside media plan", "Cliffside Media", "Daniel Ortiz", "Proposal", 31200, "2027-01-08"],
+  [7, "Monsoon analytics seats", "Monsoon Analytics", "Mei Chen", "Qualified", 54000, "2027-02-10"],
+  [8, "Atelier Nord storefront", "Atelier Nord", "Sofia Rossi", "Lead", 7500, "2027-03-05"],
+  [9, "Kumo Systems support", "Kumo Systems", "Ayesha Khan", "Won", 19900, "2026-10-30"],
+  [10, "Copperleaf upgrade", "Copperleaf Software", "Daniel Ortiz", "Proposal", 64500, "2026-12-31"],
+  [11, "Fjordline onboarding", "Fjordline Shipping", "Mei Chen", "Lead", 15000, "2027-03-20"],
+  [12, "Granite & Oak fit-out", "Granite & Oak", "Sofia Rossi", "Qualified", 128000, "2027-04-02"],
+  [13, "Lumen Health pilot", "Lumen Health", "Ayesha Khan", "Proposal", 42000, "2027-01-22"],
+  [14, "Saltmarsh licences", "Saltmarsh Foods", "Daniel Ortiz", "Lost", 11000, "2026-11-05"],
+  [15, "Brightwater analytics", "Brightwater Energy", "Mei Chen", "Won", 73400, "2026-12-02"],
+  [16, "Tallis Robotics trial", "Tallis Robotics", "Sofia Rossi", "Lead", 5000, "2027-02-14"],
+  [17, "Orchard Lane catalogue", "Orchard Lane", "Ayesha Khan", "Qualified", 26800, "2027-01-29"],
+  [18, "Meridian Bank rollout", "Meridian Bank", "Daniel Ortiz", "Proposal", 215000, "2027-03-31"],
+  [19, "Pinecrest renewal", "Pinecrest Schools", "Mei Chen", "Won", 38000, "2026-11-20"],
+  [20, "Quayside events package", "Quayside Events", "Sofia Rossi", "Lead", 8900, "2027-04-18"],
+  [21, "Redstone audit tools", "Redstone Mining", "Ayesha Khan", "Qualified", 47500, "2027-02-06"],
+  [22, "Silverline add-on seats", "Silverline Telecom", "Daniel Ortiz", "Lead", 3600, "2027-01-12"],
+  [23, "Tidewater data migration", "Tidewater Ports", "Mei Chen", "Proposal", 91000, "2027-02-20"],
+  [24, "Union Square retail kit", "Union Square Retail", "Sofia Rossi", "Lost", 17250, "2026-10-24"],
+].map(([id, name, company, owner, stage, value, close]) => ({ id, name, company, owner, stage, value, close }))
+
+const $ = (id) => document.getElementById(id)
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const fmtDate = (iso) => dateFmt.format(new Date(`${iso}T00:00:00Z`))
+
+/* ---------- data ---------- */
+
+function isDeal(d) {
+  return d && Number.isInteger(d.id) && typeof d.name === "string" && typeof d.company === "string" &&
+    typeof d.owner === "string" && STAGES.includes(d.stage) && Number.isInteger(d.value) &&
+    typeof d.close === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.close)
+}
+
+function load() {
+  let raw = null
+  try { raw = localStorage.getItem(KEY) } catch {}
+  if (raw !== null) {
+    try {
+      const data = JSON.parse(raw)
+      if (data && Array.isArray(data.deals) && data.deals.every(isDeal) && Number.isInteger(data.nextId)) return data
+    } catch {}
+  }
+  const data = { deals: SAMPLE.map((d) => ({ ...d })), nextId: 25 }
+  try { localStorage.setItem(KEY, JSON.stringify(data)) } catch {}
+  return data
+}
+
+const store = load()
+const write = () => localStorage.setItem(KEY, JSON.stringify(store))
+const writeQuietly = () => { try { write() } catch {} }
+
+const state = { search: "", stage: "all", sort: null, page: 1, selected: new Set() }
+
+function shown() {
+  const q = state.search.trim().toLowerCase()
+  let list = store.deals.filter((d) =>
+    (state.stage === "all" || d.stage === state.stage) &&
+    (!q || d.name.toLowerCase().includes(q) || d.company.toLowerCase().includes(q)))
+  if (state.sort) {
+    const { key, dir } = state.sort
+    const f = dir === "ascending" ? 1 : -1
+    list = list.slice().sort((a, b) => f * (key === "name" ? a.name.localeCompare(b.name) : key === "value" ? a.value - b.value : a.close < b.close ? -1 : a.close > b.close ? 1 : 0))
+  }
+  return list
+}
+const pageCount = (n) => Math.max(1, Math.ceil(n / PAGE_SIZE))
+function pageRows() {
+  const list = shown()
+  state.page = Math.min(Math.max(1, state.page), pageCount(list.length))
+  return { list, rows: list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE) }
+}
+
+/* ---------- announcements ---------- */
+
+const announcer = $("announce")
+function announce(text) {
+  announcer.textContent = ""
+  requestAnimationFrame(() => { announcer.textContent = text })
+}
+
+/* ---------- the grid, from @ui-sdk/core createGridFocus ---------- */
+
+let grid = null
+let gridStore = null
+let gridRows = 1
+const cellCleanups = []
+
+const dealsGrid = definePrimitive({
+  name: "deals-grid",
+  state: () => ({ active: null }),
+  api: (context) => {
+    gridStore = context.store
+    grid = createGridFocus(context, {
+      key: "active",
+      rows: () => gridRows,
+      cols: () => COLS,
+      onMove: () => { syncTabStops(); keepAbovePanel() },
+    })
+    return { grid }
+  },
+  // The grid only moves focus; agents use each row's checkbox, Edit and Delete.
+  agent: { actions: [], shown: () => false },
+  slots: (slot) => ({
+    root: slot({
+      on: { keydown: (event, { api }) => api.grid.keydown(event) },
+    }),
+  }),
+})
+createParts(dealsGrid, { root: { tag: "deals-grid", display: "block" } })
+
+const table = $("table")
+const tbody = $("rows")
+const allBox = $("all-box")
+
+const activeCell = () => grid?.active() ?? { row: 0, col: 0 }
+function cellTarget(td) {
+  return td.querySelector("ui-checkbox, button") ?? td
+}
+function bindCells() {
+  while (cellCleanups.length) cellCleanups.pop()?.()
+  ;[...table.rows].forEach((tr, row) => {
+    ;[...tr.cells].forEach((td, col) => {
+      const el = cellTarget(td)
+      el.dataset.cell = `${row}:${col}`
+      const cleanup = grid.bind(el, { row, col })
+      if (typeof cleanup === "function") cellCleanups.push(cleanup)
+    })
+  })
+  syncTabStops()
+}
+function syncTabStops() {
+  const { row, col } = activeCell()
+  for (const el of table.querySelectorAll("[data-cell]")) {
+    const want = el.dataset.cell === `${row}:${col}` ? "0" : "-1"
+    if (el.getAttribute("tabindex") !== want) el.setAttribute("tabindex", want)
+  }
+}
+// ui-checkbox writes tabindex="0" on every state change; the grid owns the tab stop.
+new MutationObserver(syncTabStops).observe(table, { subtree: true, attributes: true, attributeFilter: ["tabindex"] })
+function setActive(cell) {
+  gridStore.set({ active: cell })
+  syncTabStops()
+}
+function focusCell(row, col) {
+  grid.focus({ row, col })
+  syncTabStops()
+  keepAbovePanel()
+}
+
+table.addEventListener("focusin", (event) => {
+  const el = event.target.closest?.("[data-cell]")
+  if (!el) return
+  const [row, col] = el.dataset.cell.split(":").map(Number)
+  const now = grid.active()
+  if (!now || now.row !== row || now.col !== col) setActive({ row, col })
+})
+
+table.addEventListener("keydown", (event) => {
+  if (event.key !== " " || event.target.tagName !== "TD") return
+  const tr = event.target.closest("tr")
+  if (!tr?.dataset.id) return
+  event.preventDefault()
+  toggleRow(Number(tr.dataset.id))
+})
+
+table.addEventListener("click", (event) => {
+  const td = event.target.closest(".c-box")
+  if (!td || event.target.closest("ui-checkbox")) return
+  td.querySelector("ui-checkbox")?.api.toggle()
+})
+
+/* ---------- render ---------- */
+
+const checkboxHtml = (label) => `<ui-checkbox aria-label="${esc(label)}"><ui-checkbox-indicator aria-hidden="true"><svg class="g-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="g-dash" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6 L9 6"/></svg></ui-checkbox-indicator></ui-checkbox>`
+
+function rowHtml(d) {
+  return `<tr role="row" data-id="${d.id}" aria-selected="false">
+    <td role="gridcell" class="c-box">${checkboxHtml(`Select ${d.name}`)}</td>
+    <td role="gridcell" class="c-deal" title="${esc(d.name)}">${esc(d.name)}</td>
+    <td role="gridcell" title="${esc(d.company)}">${esc(d.company)}</td>
+    <td role="gridcell">${esc(d.owner)}</td>
+    <td role="gridcell"><span class="pill" data-stage="${d.stage}">${d.stage}</span></td>
+    <td role="gridcell" class="c-value">${money.format(d.value)}</td>
+    <td role="gridcell" class="c-close">${fmtDate(d.close)}</td>
+    <td role="gridcell" class="c-edit"><ui-button data-act="edit"><button class="btn row" type="button" aria-label="Edit ${esc(d.name)}">Edit</button></ui-button></td>
+    <td role="gridcell" class="c-del"><ui-button data-act="delete"><button class="btn row" type="button" aria-label="Delete ${esc(d.name)}">Delete</button></ui-button></td>
+  </tr>`
+}
+
+// One <tr> per deal id, kept across renders and updated in place, so each deal keeps
+// one set of components (and one agent ref) through sorts, pages and saves.
+const rowEls = new Map()
+let settleBridge = () => {}
+function setIf(el, key, value) {
+  if (el[key] !== value) el[key] = value
+}
+function setAttr(el, name, value) {
+  if (el.getAttribute(name) !== value) el.setAttribute(name, value)
+}
+function rowEl(d) {
+  let tr = rowEls.get(d.id)
+  if (!tr) {
+    const t = document.createElement("template")
+    t.innerHTML = rowHtml(d).trim()
+    tr = t.content.firstElementChild
+    rowEls.set(d.id, tr)
+    return tr
+  }
+  const c = tr.cells
+  setIf(c[1], "textContent", d.name); setIf(c[1], "title", d.name)
+  setIf(c[2], "textContent", d.company); setIf(c[2], "title", d.company)
+  setIf(c[3], "textContent", d.owner)
+  const pill = c[4].firstElementChild
+  setAttr(pill, "data-stage", d.stage); setIf(pill, "textContent", d.stage)
+  setIf(c[5], "textContent", money.format(d.value))
+  setIf(c[6], "textContent", fmtDate(d.close))
+  setAttr(c[0].querySelector("ui-checkbox"), "aria-label", `Select ${d.name}`)
+  setAttr(c[7].querySelector("button"), "aria-label", `Edit ${d.name}`)
+  setAttr(c[8].querySelector("button"), "aria-label", `Delete ${d.name}`)
+  return tr
+}
+function placeRows(rows) {
+  const want = rows.map(rowEl)
+  const keep = new Set(want)
+  const leaving = [...tbody.rows].filter((tr) => !keep.has(tr))
+  // The kit keeps a removed component offPage with its last state; marking a leaving row
+  // off limits and letting the bridge read it first makes the kit forget it instead.
+  for (const tr of leaving) tr.setAttribute("data-agent-hidden", "")
+  settleBridge()
+  for (const tr of leaving) tr.remove()
+  want.forEach((tr, i) => {
+    tr.removeAttribute("data-agent-hidden")
+    if (tbody.rows[i] !== tr) tbody.insertBefore(tr, tbody.rows[i] ?? null)
+  })
+  const live = new Set(store.deals.map((d) => d.id))
+  for (const id of rowEls.keys()) if (!live.has(id)) rowEls.delete(id)
+}
+
+let lastPageCount = 0
+function renderPager(count) {
+  const pages = $("pages")
+  if (count !== lastPageCount) {
+    lastPageCount = count
+    const step = (tag, label, text) => `<ui-pagination-item><${tag}><button class="btn page" type="button" aria-label="${label}">${text}</button></${tag}></ui-pagination-item>`
+    let html = step("ui-pagination-previous", "Previous page", "Previous")
+    for (let p = 1; p <= count; p++) {
+      html += `<ui-pagination-item><ui-pagination-link page="${p}"><button class="btn page" type="button" aria-label="Page ${p}">${p}</button></ui-pagination-link></ui-pagination-item>`
+    }
+    html += step("ui-pagination-next", "Next page", "Next")
+    pages.pageCount = count
+    $("pages-list").innerHTML = html
+  }
+  pages.page = state.page
+}
+
+function render() {
+  const total = store.deals.length
+  $("count").textContent = total === 1 ? "1 deal" : `${total} deals`
+  const { list, rows } = pageRows()
+  for (const id of [...state.selected]) if (!rows.some((d) => d.id === id)) state.selected.delete(id)
+
+  const none = total === 0
+  const noMatch = !none && list.length === 0
+  $("toolbar").hidden = none
+  $("grid").hidden = none || noMatch
+  $("pager").hidden = none || noMatch
+  $("empty").hidden = !(none || noMatch)
+
+  if (none) {
+    $("empty-title").textContent = "No deals yet"
+    $("empty-text").textContent = "Deals you add show here, with their stage, value and close date."
+    emptyBtn.textContent = "Add your first deal"
+  } else if (noMatch) {
+    const q = state.search.trim()
+    const st = state.stage !== "all" ? state.stage : null
+    $("empty-title").textContent = "No deals match"
+    $("empty-text").textContent = q && st ? `Nothing found for “${q}” in ${st}. Try another name or stage.`
+      : q ? `Nothing found for “${q}”. Try another deal or company name.`
+      : `Nothing found in ${st}. Try another stage.`
+    emptyBtn.textContent = q && st ? "Clear search and stage" : q ? "Clear search" : "Show all stages"
+  }
+
+  for (const th of table.tHead.rows[0].cells) {
+    const key = th.dataset.sort
+    if (key && state.sort?.key === key) th.setAttribute("aria-sort", state.sort.dir)
+    else th.removeAttribute("aria-sort")
+  }
+
+  placeRows(rows)
+  gridRows = rows.length + 1
+  if (grid) {
+    const a = grid.active()
+    if (a && a.row > rows.length) gridStore.set({ active: { row: rows.length, col: a.col } })
+    bindCells()
+  }
+
+  const n = list.length
+  const start = (state.page - 1) * PAGE_SIZE + 1
+  const end = start + rows.length - 1
+  $("range").textContent = n === 1 ? "Showing 1 deal" : start === end ? `Showing ${start} of ${n} deals` : `Showing ${start}–${end} of ${n} deals`
+  renderPager(pageCount(n))
+  syncSelection()
+}
+
+function syncSelection() {
+  const rows = [...tbody.rows]
+  let count = 0
+  for (const tr of rows) {
+    const on = state.selected.has(Number(tr.dataset.id))
+    if (on) count++
+    tr.setAttribute("aria-selected", String(on))
+    const box = tr.querySelector("ui-checkbox")
+    if (box && box.checked !== on) box.checked = on
+  }
+  const all = count > 0 && count === rows.length ? true : count > 0 ? "indeterminate" : false
+  if (allBox.checked !== all) allBox.checked = all
+  $("bulk").hidden = count === 0
+  $("bulk-count").textContent = `${count} selected`
+}
+
+function toggleRow(id, on = !state.selected.has(id)) {
+  on ? state.selected.add(id) : state.selected.delete(id)
+  syncSelection()
+  announce(`${state.selected.size} selected`)
+}
+
+table.addEventListener("checkedchange", (event) => {
+  const box = event.target
+  if (box === allBox) {
+    const ids = [...tbody.rows].map((tr) => Number(tr.dataset.id))
+    const every = ids.length > 0 && ids.every((id) => state.selected.has(id))
+    state.selected = new Set(every ? [] : ids)
+    queueMicrotask(syncSelection)
+    announce(`${state.selected.size} selected`)
+    return
+  }
+  const id = Number(box.closest("tr")?.dataset.id)
+  if (!id) return
+  const on = event.detail.value === true
+  on ? state.selected.add(id) : state.selected.delete(id)
+  queueMicrotask(syncSelection)
+  announce(`${state.selected.size} selected`)
+}, { capture: true })
+
+/* ---------- focus ---------- */
+
+const emptyBtn = $("empty-btn").querySelector("button")
+const visible = (el) => el && el.isConnected && el.getClientRects().length > 0
+
+function focusEl(el) {
+  el.focus()
+  keepAbovePanel()
+}
+function focusHeaderBox() {
+  if (!$("grid").hidden) focusCell(0, 0)
+  else if (!$("empty").hidden) focusEl(emptyBtn)
+  else focusEl(addBtn)
+}
+function rowIndexOf(id) {
+  return [...tbody.rows].findIndex((tr) => Number(tr.dataset.id) === id) + 1
+}
+function focusFallback(el) {
+  if (visible(el)) focusEl(el)
+  else focusHeaderBox()
+}
+
+/* ---------- toolbar ---------- */
+
+const search = $("search")
+const searchInput = search.querySelector("input")
+const filter = $("filter")
+
+function resetView() {
+  state.page = 1
+  state.selected.clear()
+}
+search.addEventListener("valuechange", (event) => {
+  state.search = event.detail.value
+  resetView()
+  render()
+})
+filter.addEventListener("valuechange", (event) => {
+  state.stage = event.detail.value ?? "all"
+  resetView()
+  render()
+})
+
+for (const th of table.tHead.rows[0].cells) {
+  if (!th.dataset.sort) continue
+  th.querySelector("ui-button").addEventListener("action", () => {
+    const key = th.dataset.sort
+    const dir = state.sort?.key === key && state.sort.dir === "ascending" ? "descending" : "ascending"
+    state.sort = { key, dir }
+    resetView()
+    render()
+    const label = { name: "Deal", value: "Value", close: "Close date" }[key]
+    announce(`Sorted by ${label}, ${dir}`)
+    if (table.contains(document.activeElement)) keepAbovePanel()
+  })
+}
+
+$("pages").addEventListener("pagechange", (event) => {
+  state.page = event.detail.value
+  state.selected.clear()
+  render()
+  announce(`Page ${state.page} of ${lastPageCount}`)
+  keepAbovePanel()
+})
+
+$("bulk-clear").addEventListener("action", () => {
+  state.selected.clear()
+  syncSelection()
+  announce("Selection cleared")
+  focusHeaderBox()
+})
+
+const stageMenu = $("stage-menu")
+const stageMenuContent = stageMenu.querySelector("ui-menu-content")
+// ui-sdk's Menu always names its content by the trigger (aria-labelledby wins over aria-label);
+// the spec names the menu "Change stage to", so drop the kit's labelledby whenever it is set.
+new MutationObserver(() => stageMenuContent.removeAttribute("aria-labelledby"))
+  .observe(stageMenuContent, { attributes: true, attributeFilter: ["aria-labelledby"] })
+stageMenuContent.removeAttribute("aria-labelledby")
+let pendingStage = null
+stageMenu.addEventListener("action", (event) => {
+  pendingStage = event.detail.value
+  stageMenuContent.finalFocus = "none"
+})
+stageMenu.addEventListener("openchangecomplete", (event) => {
+  if (event.detail.value || !pendingStage) return
+  const stage = pendingStage
+  pendingStage = null
+  stageMenuContent.finalFocus = "trigger"
+  const ids = [...state.selected]
+  for (const d of store.deals) if (state.selected.has(d.id)) d.stage = stage
+  writeQuietly()
+  state.selected.clear()
+  render()
+  announce(`${ids.length} ${ids.length === 1 ? "deal" : "deals"} moved to ${stage}`)
+  focusHeaderBox()
+})
+
+emptyBtn.closest("ui-button").addEventListener("action", () => {
+  if (store.deals.length === 0) {
+    openDealDialog(null, emptyBtn)
+    return
+  }
+  state.search = ""
+  state.stage = "all"
+  search.value = ""
+  filter.value = "all"
+  resetView()
+  render()
+  focusEl(searchInput)
+})
+
+/* ---------- add and edit ---------- */
+
+const dialog = $("deal-dialog")
+const addBtn = $("add-btn").querySelector("button")
+const saveBtn = $("save-btn-el")
+const saveAlert = $("save-alert")
+const f = {
+  name: $("f-name-el"), company: $("f-company-el"), owner: $("f-owner"),
+  stage: $("f-stage"), value: $("f-value"), close: $("f-close"),
+}
+const fields = { name: $("fld-name"), company: $("fld-company"), value: $("fld-value"), close: $("fld-close") }
+const editor = { id: null, opener: null, submitted: false }
+
+f.value.format = { useGrouping: false, maximumFractionDigits: 0 }
+
+function readForm() {
+  return {
+    name: (f.name.value ?? "").trim(),
+    company: (f.company.value ?? "").trim(),
+    owner: f.owner.value,
+    stage: f.stage.value,
+    value: f.value.value,
+    close: f.close.value,
+  }
+}
+function errorsOf(v) {
+  return {
+    name: !v.name,
+    company: !v.company,
+    value: v.value === null || v.value === undefined || Number.isNaN(v.value),
+    close: !v.close,
+  }
+}
+function showErrors() {
+  const errs = errorsOf(readForm())
+  for (const [k, field] of Object.entries(fields)) {
+    const show = editor.submitted && errs[k]
+    // match="true" shows an error part whatever `invalid` says, so the match follows the error too.
+    field.querySelector("ui-field-error").setAttribute("match", String(show))
+    field.invalid = show
+  }
+  return errs
+}
+
+function openDealDialog(deal, opener) {
+  editor.id = deal?.id ?? null
+  editor.opener = opener ?? document.activeElement
+  editor.submitted = false
+  saveAlert.hidden = true
+  saveAlert.textContent = ""
+  $("dlg-title").textContent = deal ? "Edit deal" : "Add deal"
+  saveBtn.textContent = deal ? "Save changes" : "Add deal"
+  f.name.value = deal?.name ?? ""
+  f.company.value = deal?.company ?? ""
+  f.owner.value = deal?.owner ?? "Ayesha Khan"
+  f.stage.value = deal?.stage ?? "Lead"
+  f.value.value = deal ? deal.value : null
+  if (deal) f.close.value = deal.close
+  else f.close.api.clear()
+  showErrors()
+  dialog.api.open().then(() => {
+    if (editor.saved) {
+      editor.saved = false
+      return
+    }
+    focusFallback(editor.opener)
+  })
+}
+
+for (const el of [f.name, f.company, f.value, f.close, f.owner, f.stage]) {
+  el.addEventListener("valuechange", () => queueMicrotask(() => { if (editor.submitted) showErrors() }))
+}
+dialog.querySelector("ui-dialog-content").addEventListener("input", () => { if (editor.submitted) showErrors() })
+dialog.querySelector("ui-dialog-content").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.target.tagName !== "INPUT") return
+  event.preventDefault()
+  queueMicrotask(save)
+})
+
+function save() {
+  editor.submitted = true
+  const v = readForm()
+  const errs = showErrors()
+  const first = ["name", "company", "value", "close"].find((k) => errs[k])
+  if (first) {
+    if (first === "close") f.close.api.focus()
+    else fields[first].querySelector("input").focus()
+    return
+  }
+  const value = Math.min(99999999, Math.max(0, Math.round(v.value)))
+  const before = JSON.stringify(store)
+  let deal
+  if (editor.id === null) {
+    deal = { id: store.nextId, name: v.name, company: v.company, owner: v.owner, stage: v.stage, value, close: v.close }
+    store.deals.unshift(deal)
+    store.nextId++
+  } else {
+    deal = store.deals.find((d) => d.id === editor.id)
+    Object.assign(deal, { name: v.name, company: v.company, owner: v.owner, stage: v.stage, value, close: v.close })
+  }
+  try {
+    write()
+  } catch {
+    Object.assign(store, JSON.parse(before))
+    saveAlert.textContent = `The deal wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select ${editor.id === null ? "Add deal" : "Save changes"} again.`
+    saveAlert.hidden = false
+    saveBtn.focus()
+    return
+  }
+  const added = editor.id === null
+  editor.saved = true
+  dialog.api.close()
+  if (!shown().some((d) => d.id === deal.id)) {
+    state.search = ""
+    state.stage = "all"
+    search.value = ""
+    filter.value = "all"
+  }
+  const index = shown().findIndex((d) => d.id === deal.id)
+  state.page = Math.floor(index / PAGE_SIZE) + 1
+  state.selected.clear()
+  render()
+  announce(added ? `Added ${deal.name}` : `Saved ${deal.name}`)
+  requestAnimationFrame(() => focusCell(rowIndexOf(deal.id), 7))
+}
+
+$("save-btn").addEventListener("action", save)
+$("add-btn").addEventListener("action", () => openDealDialog(null, addBtn))
+
+/* ---------- delete ---------- */
+
+const confirmDlg = $("confirm")
+const confirmOk = $("confirm-ok")
+
+function listNames(names) {
+  if (names.length <= 3) return names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+  return `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`
+}
+
+async function askDelete(ids, opener, bulk) {
+  const deals = ids.map((id) => store.deals.find((d) => d.id === id))
+  const one = deals.length === 1
+  $("confirm-title").textContent = one ? "Delete this deal?" : `Delete ${deals.length} deals?`
+  $("confirm-text").textContent = one
+    ? `${deals[0].name} (${deals[0].company}) will be deleted. This can’t be undone.`
+    : `${listNames(deals.map((d) => d.name))} will be deleted. This can’t be undone.`
+  $("confirm-ok-el").textContent = one ? "Delete deal" : `Delete ${deals.length} deals`
+  confirmOk.dataset.agentConfirm = one ? `Deletes ${deals[0].name} for good` : `Deletes ${deals.length} deals for good`
+
+  const row = bulk ? 0 : rowIndexOf(ids[0])
+  const pageBefore = state.page
+  const { returnValue } = await confirmDlg.api.open()
+  if (returnValue !== "confirm") {
+    focusFallback(opener)
+    return
+  }
+  store.deals = store.deals.filter((d) => !ids.includes(d.id))
+  writeQuietly()
+  for (const id of ids) state.selected.delete(id)
+  render()
+  announce(one && !bulk ? `Deleted ${deals[0].name}` : `Deleted ${deals.length} ${deals.length === 1 ? "deal" : "deals"}`)
+
+  if (store.deals.length === 0 || $("grid").hidden) return focusEl(emptyBtn)
+  if (bulk) return focusHeaderBox()
+  const count = tbody.rows.length
+  if (state.page < pageBefore) return focusCell(count, 8)
+  focusCell(Math.min(row, count), 8)
+}
+
+tbody.addEventListener("action", (event) => {
+  const btn = event.target.closest("ui-button[data-act]")
+  if (!btn) return
+  const id = Number(btn.closest("tr").dataset.id)
+  const opener = btn.querySelector("button")
+  if (btn.dataset.act === "edit") openDealDialog(store.deals.find((d) => d.id === id), opener)
+  else askDelete([id], opener, false)
+}, { capture: true })
+
+$("bulk-delete").addEventListener("action", () => {
+  const order = [...tbody.rows].map((tr) => Number(tr.dataset.id)).filter((id) => state.selected.has(id))
+  askDelete(order, $("bulk-delete").querySelector("button"), true)
+})
+
+/* ---------- agent bridge ---------- */
+
+const bridge = createAgent({
+  allow: (step) => step.confirm ? window.confirm(`An agent asks to: ${step.confirm}. Allow it?`) : true,
+})
+
+const calls = []
+function logCall(kind, arg, result) {
+  calls.push({ kind, arg, result })
+  if (calls.length > 50) calls.shift()
+  if (!devPanel.hidden) { renderCalls(); renderSnapshot() }
+}
+const agent = Object.create(bridge)
+agent.snapshot = (...args) => bridge.snapshot(...args)
+agent.act = async (arg, ...rest) => {
+  const result = await bridge.act(arg, ...rest)
+  logCall("act", arg, result)
+  return result
+}
+agent.query = async (arg, ...rest) => {
+  const result = await bridge.query(arg, ...rest)
+  logCall("query", arg, result)
+  return result
+}
+window.agent = agent
+settleBridge = () => bridge.snapshot()
+if (document.modelContext) registerTools(agent, { allow: () => true })
+
+/* ---------- dev panel ---------- */
+
+const devBtn = $("dev-btn")
+const devPanel = $("dev-panel")
+const devStatus = $("dev-status")
+const cut = (s, n) => (s.length > n ? `${s.slice(0, n)}…` : s)
+
+function renderSnapshot() {
+  const snap = agent.snapshot()
+  $("snap-list").innerHTML = snap.map((e) => {
+    const row = e.row && e.row !== e.label ? ` <span class="m">row "${esc(cut(e.row, 60))}"</span>` : ""
+    const st = ["value", "checked", "open"].filter((k) => k in e).map((k) => `${k} ${esc(JSON.stringify(e[k]))}`).join(" · ")
+    const items = e.items?.length ? `<span class="line m">items: ${esc(e.items.map((i) => i.label ?? i.value).join(", "))}</span>` : ""
+    return `<li><span class="line"><span class="ref">${esc(e.ref)}</span> ${esc(e.component)} · "${esc(e.label ?? "")}"${row}</span>${st ? `<span class="line">${st}</span>` : ""}${items}<span class="line m">actions: ${esc((e.actions ?? []).join(", "))}</span></li>`
+  }).join("")
+  const t = new Date().toLocaleTimeString("en-GB", { hour12: false })
+  devStatus.textContent = `${snap.length} entries · read ${t}`
+}
+
+function renderCalls() {
+  const list = $("calls-list")
+  if (!calls.length) {
+    list.innerHTML = `<li class="m">No calls yet. Use Sample act or Sample query, or call window.agent in the console.</li>`
+    return
+  }
+  list.innerHTML = calls.map(({ kind, arg, result }) => {
+    let out
+    if (kind === "act") {
+      out = result?.ok
+        ? `→ ok <span class="m">${esc(cut(JSON.stringify(result), 300))}</span>`
+        : `<span class="e">→ error · steps[${esc(result?.error?.step)}]: ${esc(result?.error?.message)}</span>`
+    } else {
+      out = Array.isArray(result)
+        ? `→ ${result.length} found <span class="m">${esc(cut(JSON.stringify(result), 300))}</span>`
+        : `<span class="e">→ error: ${esc(result?.error)}</span>`
+    }
+    return `<li><span class="line"><span class="ref">agent.${kind}</span>(${esc(JSON.stringify(arg))})</span><span class="line">${out}</span></li>`
+  }).join("")
+  list.lastElementChild?.scrollIntoView({ block: "nearest" })
+}
+
+function setDev(open) {
+  devPanel.hidden = !open
+  devBtn.setAttribute("aria-expanded", String(open))
+  document.documentElement.classList.toggle("dev-open", open)
+  if (open) {
+    renderSnapshot()
+    renderCalls()
+    $("dev-close").focus()
+  } else {
+    devBtn.focus()
+  }
+}
+devBtn.addEventListener("click", () => setDev(devPanel.hidden))
+$("dev-close").addEventListener("click", () => setDev(false))
+devPanel.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") { event.preventDefault(); setDev(false) }
+})
+$("dev-refresh").addEventListener("click", renderSnapshot)
+$("dev-act").addEventListener("click", () => agent.act({ steps: [{ ref: "Search deals or companies", action: "setValue", args: ["north"] }] }))
+$("dev-query").addEventListener("click", () => agent.query({ text: "Northwind" }))
+$("dev-copy").addEventListener("click", async () => {
+  const snap = agent.snapshot()
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(snap, null, 2))
+    devStatus.textContent = `Copied ${snap.length} entries as JSON`
+  } catch {
+    devStatus.textContent = "Couldn’t copy: the browser blocked the clipboard"
+  }
+})
+
+function keepAbovePanel() {
+  if (devPanel.hidden) return
+  const el = document.activeElement
+  if (!el || el === document.body || devPanel.contains(el) || el === devBtn) return
+  const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--space-4"))
+  const top = devPanel.getBoundingClientRect().top - gap
+  const bottom = el.getBoundingClientRect().bottom
+  if (bottom > top) window.scrollBy(0, bottom - top)
+}
+document.addEventListener("focusin", keepAbovePanel)
+
+/* ---------- start ---------- */
+
+await customElements.whenDefined("deals-grid")
+$("grid").api
+render()
+</script>
+</body>
+</html>

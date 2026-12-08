@@ -1,0 +1,34 @@
+# deals · dev · web · light · 1440×900 · 2026-12-08T07:56:34Z
+how: reset + reload, no action. Dev: aria-expanded=false aria-controls=dev-panel; agent.snapshot() entries: 38, any Dev/panel entry: false
+
+## Structure (orca snapshot --selector 'body' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e2175]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e2177]
+  - generic
+    - searchbox "Search deals or companies" [ref=e2179]
+    - generic
+
+## Focus
+focus: body
+
+## Values (computed)
+Dev button: box 16,852 50.3×32 · color #1a1a1a · bg #ffffff · font 13px/19.5px w600 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · shadow #000000/0.14 0px 8px 24px 0px · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+panel: box 0,0 0×0 · display none · color #1a1a1a · bg #ffffff · font 13px/19.5px w400 · pad 12px 16px 16px · gap 8px 16px · radius 10px · border 1px #e3e3e3 · shadow #000000/0.2 0px 12px 40px 0px
+wrapper: box 0,794 1440×0 · color #1a1a1a · font 15px/22.5px w400
+
+## Faults (1440×900)
+faults: none
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":false,"calls":0,"status":""}
+after  {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":false,"calls":0,"status":""}
+unchanged ✓
+          - button "Next page" [ref=e2283]
+            - StaticText "Next"
+- generic
+  - button "Dev" [expanded=false, ref=e2174]

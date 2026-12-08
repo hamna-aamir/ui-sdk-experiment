@@ -10,6 +10,15 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 ## Answered
 
 <!-- - <YYYY-MM-DD> · <id> · <question> → <name>: "<their words>" -->
+- 2026-12-08 · T-012 · Is the fair test right (one design, built twice in parallel, same agent tasks, new HTML report, old files kept)? → Hamna Amir: "yes that it but dont wote prd"
+- 2026-12-08 · T-012 · Which CRM table screen? → Hamna Amir: "Deals table"
+- 2026-12-08 · T-012 · Which sizes? → Hamna Amir: "Desktop 1440 only"
+- 2026-12-08 · T-014 · ui-sdk ships no Table; how to build the Deals table? → Hamna Amir: "if ui sdk have behviirs to build a table then build from behaviors in ui sdk html file"
+- 2026-12-08 · T-015 · Which speed-ups? (one job per build / start the report early / drop save-error / fewer agent tasks) → Hamna Amir: "Start the report early" (only that one)
+- 2026-12-08 · T-012 · Design gate → Hamna Amir: "Approve"
+- 2026-12-08 · T-012 · Keep the save-error state? → Hamna Amir: "Keep it"
+- 2026-12-08 · T-012 · Message on a storage failure on delete or change of stage? → Hamna Amir: "No, dialog only"
+- 2026-12-08 · T-013, T-014 · Team review of deals.html and sdkdeals.html → Hamna Amir: "Approve, done" (both)
 
 ## Open
 - 2026-12-07 · R-001 · Who besides Hamna Amir can review R-001 at team review? (the team has one person, who is also the requester)

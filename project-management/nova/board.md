@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 13:32 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-08 08:32 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -11,10 +11,15 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-010 | Compare crm.html (no ui-sdk) and sdkcrm.html (ui-sdk) in practice | Hamna Amir | chore | - | 2026-12-07 | report ready: research/crm-vs-sdkcrm.html · paused |
+| T-012 | Deals table: one design for the fair test | Hamna Amir | feature | - | 2026-12-08 | design approved; being built twice, plain (T-013) and ui-sdk (T-014) |
+| T-015 | Fair test report: Deals table with and without ui-sdk | Hamna Amir | chore | - | 2026-12-08 | report layout being written while the pages are built |
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-013 | Deals table in plain HTML, CSS and JS (no ui-sdk) | Hamna Amir | feature | - | 2026-12-08 | approved; being saved in git |
+| T-014 | Deals table with ui-sdk and the agent bridge | Hamna Amir | feature | - | 2026-12-08 | approved; being saved in git |
 
 ## Client approval
 

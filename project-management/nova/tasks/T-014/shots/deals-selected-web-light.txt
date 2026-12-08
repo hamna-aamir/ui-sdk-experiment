@@ -1,0 +1,47 @@
+# deals · selected · web · light · 1440×900 · 2026-12-08T07:53:55Z
+how: reset + reload; click search, Tab, Tab → grid header box; ArrowDown Space, ArrowDown Space, ArrowDown ArrowDown Space → selected ids 1,2,4 (Northwind, Bluepeak, Sandline); header box aria-checked=mixed
+
+## Structure (orca snapshot --selector '#toolbar' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- generic
+  - searchbox "Search deals or companies" [ref=e1705]
+  - generic
+    - StaticText "Stage"
+    - combobox "Stage" [expanded=false, ref=e1704]: All stages
+      - StaticText "All stages"
+  - group "Selected deals"
+    - StaticText "3 selected"
+    - button "Change stage" [expanded=false, ref=e1844]
+    - button "Delete selected" [ref=e1845]
+      - StaticText "Delete"
+    - button "Clear selection" [ref=e1846]
+      - StaticText "Clear"
+
+## Focus
+focus: <ui-checkbox> "Select Sandline fleet tracking" role=checkbox focus-visible=true box 136,357 18×18
+
+## Values (computed)
+toolbar: box 120,96 1200×40 · color #1a1a1a · font 15px/22.5px w400 · gap 16px
+selection bar: box 935.1,96 384.9×40 · color #1a1a1a · bg #edf2fc · font 15px/22.5px w400 · pad 4px 4px 4px 16px · gap 8px · radius 8px
+count: box 951.1,104.8 74.8×22.5 · color #1a1a1a · font 15px/22.5px w600 · tabular-nums
+Change stage: box 1041.9,100 130.4×32 · color #1a1a1a · bg #ffffff · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+chevron: box 1150.9,109.1 9.9×9.9 · color #1a1a1a · font 14px/21px w400 · border 0px #1a1a1a | 1.5px #666666 | 1.5px #666666 | 0px #1a1a1a · cursor pointer
+Delete selected: box 1180.3,100 67.8×32 · color #c62828 · bg #ffffff · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+Clear: box 1256.1,100 59.9×32 · color #1a1a1a · bg #ffffff · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+header box (mixed): box 136,166.5 18×18 · color #ffffff · bg #2b59c3 · font 13px/19.5px w600 · radius 4px · border 1.5px #2b59c3 · cursor pointer · transition background-color, border-color 0.15s, 0.15s
+dash glyph: box 139,169.5 12×12 · color #ffffff · font 13px/19.5px w600 · cursor pointer
+row1 cells (selected): box 433,197 200×48 · color #1a1a1a · bg #edf2fc · font 15px/22.5px w400 · pad 0px 12px · border 0px #1a1a1a | 0px #1a1a1a | 1px #e3e3e3 | 0px #1a1a1a · transition background-color 0.15s
+row1 box (checked): box 136,213.3 18×18 · color #ffffff · bg #2b59c3 · font 15px/22.5px w400 · radius 4px · border 1.5px #2b59c3 · cursor pointer · transition background-color, border-color 0.15s, 0.15s
+check glyph: box 139,216.3 12×12 · color #ffffff · font 15px/22.5px w400 · cursor pointer
+row3 cells (not selected): box 433,293 200×48 · color #1a1a1a · font 15px/22.5px w400 · pad 0px 12px · border 0px #1a1a1a | 0px #1a1a1a | 1px #e3e3e3 | 0px #1a1a1a · transition background-color 0.15s
+row4 box (focused): box 136,357.3 18×18 · color #ffffff · bg #2b59c3 · font 15px/22.5px w400 · radius 4px · border 1.5px #2b59c3 · outline 2px solid #2b59c3 off 1px · cursor pointer · transition background-color, border-color 0.15s, 0.15s
+table: box 120,152 1200×526 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · radius 8px · border 1px #e3e3e3
+
+## Faults (1440×900)
+faults: none
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":3,"dev":false,"calls":0,"status":"3 selected"}
+after  {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":3,"dev":false,"calls":0,"status":"3 selected"}
+unchanged ✓

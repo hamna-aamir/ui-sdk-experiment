@@ -1,0 +1,32 @@
+# deals · dev-panel-focus · web · light · 1440×900 · 2026-12-08T07:57:15Z
+how: from dev-panel: click search (panel stays open), Tab, Tab → grid; ArrowDown×10, ArrowRight×2 → row 10 Company. scrollY=202; focused bottom=475 vs panel top − 16 = 528
+
+## Structure (orca snapshot --selector '#rows tr:nth-child(10)' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- row "Select Copperleaf upgrade Copperleaf upgrade Copperleaf Software Daniel Ortiz Proposal $64,500 Dec 31, 2026 Edit Copperleaf upgrade Delete Copperleaf upgrade"
+  - gridcell "Select Copperleaf upgrade" [ref=e2270] clickable [cursor:pointer]
+    - checkbox "Select Copperleaf upgrade" [checked=false, ref=e2315]
+  - gridcell "Copperleaf upgrade" [ref=e2271]
+  - gridcell "Copperleaf Software" [ref=e2272] focusable [tabindex]
+  - gridcell "Daniel Ortiz" [ref=e2273]
+  - gridcell "Proposal" [ref=e2274]
+  - gridcell "$64,500" [ref=e2275]
+  - gridcell "Dec 31, 2026" [ref=e2276]
+  - gridcell "Edit Copperleaf upgrade" [ref=e2277]
+
+## Focus
+focus: <td> "Copperleaf Software" role=gridcell focus-visible=true box 433,427 200×48
+
+## Values (computed)
+row10 Company (focused cell): box 433,427 200×48 · color #1a1a1a · font 15px/22.5px w400 · pad 0px 12px · outline 2px solid #2b59c3 off -2px · transition background-color 0.15s
+panel: box 16,544 1408×300 · color #1a1a1a · bg #ffffff · font 13px/19.5px w400 · pad 12px 16px 16px · gap 8px 16px · radius 10px · border 1px #e3e3e3 · shadow #000000/0.2 0px 12px 40px 0px
+pager: box 120,492 1200×36 · color #1a1a1a · font 15px/22.5px w400
+
+## Faults (1440×900)
+faults: none
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":true,"calls":1,"status":""}
+after  {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":true,"calls":1,"status":""}
+unchanged ✓

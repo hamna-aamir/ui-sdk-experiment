@@ -1,0 +1,67 @@
+# deals · save-error · web · light · 1440×900 · 2026-12-08T07:55:38Z
+how: from add-errors: typed Company 'Cedar Bay Hotels', Tab×3 → Value, typed 18000, Tab, typed 02122027 (date 2027-02-12); Storage.prototype.setItem made to throw SecurityError (spec 5); Enter
+
+## Structure (orca snapshot --selector '#deal-dialog' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- dialog "Add deal"
+  - heading "Add deal" [level=2, ref=e2157]
+  - alert
+    - StaticText "The deal wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select Add deal again."
+  - generic
+    - generic
+      - generic
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e2160]: Cedar Bay pilot
+        - StaticText "Cedar Bay pilot"
+    - generic
+      - generic
+        - StaticText "Company (required)"
+      - textbox "Company (required)" [ref=e2161]: Cedar Bay Hotels
+        - StaticText "Cedar Bay Hotels"
+    - generic
+      - StaticText "Owner"
+      - combobox "Owner" [expanded=false, ref=e2162]: Ayesha Khan
+        - StaticText "Ayesha Khan"
+    - generic
+      - StaticText "Stage"
+      - combobox "Stage" [expanded=false, ref=e2163]: Lead
+        - StaticText "Lead"
+    - generic
+      - generic
+        - StaticText "Value in US dollars (required)"
+      - textbox "Value in US dollars (required)" [ref=e2164]: 18000
+        - StaticText "18000"
+    - generic
+      - generic
+        - StaticText "Close date (required)"
+      - group "Close date (required)"
+        - spinbutton "month" [ref=e2165]: 2
+          - StaticText "02"
+        - spinbutton "day" [ref=e2166]: 12
+          - StaticText "12"
+        - spinbutton "year" [ref=e2167]: 2027
+          - StaticText "2027"
+  - button "Cancel" [ref=e2158]
+  - button "Add deal" [ref=e2159]
+
+## Focus
+focus: <button> "Add deal" role=- focus-visible=true box 862,655 94×40
+
+## Values (computed)
+dialog: box 460,181 520×538 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 24px · radius 10px · shadow #000000/0.2 0px 12px 40px 0px
+title: box 484,205 472×26 · color #1a1a1a · font 20px/26px w700
+alert: box 484,247 472×60 · color #c62828 · font 14px/21px w400 · pad 8px 12px · radius 6px · border 1px #c62828
+Deal name: box 484,348 472×40 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 0px 12px · radius 6px · border 1px #8a8a8a · cursor text · transition border-color 0.15s
+Company: box 484,429 472×40 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 0px 12px · radius 6px · border 1px #8a8a8a · cursor text · transition border-color 0.15s
+Value: box 484,591 228×40 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 0px 12px · radius 6px · border 1px #8a8a8a · cursor text · tabular-nums · transition border-color 0.15s
+Close date: box 728,591 228×40 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 0px 12px · radius 6px · border 1px #8a8a8a · cursor text · tabular-nums · transition border-color 0.15s
+Add deal (focused): box 861.7,655 94.3×40 · color #ffffff · bg #2b59c3 · font 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px #2b59c3 · outline 2px solid #2b59c3 off 1px · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+
+## Faults (1440×900)
+faults: none (modal open: only its contents checked; the page behind is under the scrim)
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":false,"calls":0,"status":""}
+after  {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":false,"calls":0,"status":""}
+unchanged ✓

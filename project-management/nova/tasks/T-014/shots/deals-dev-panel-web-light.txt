@@ -1,0 +1,111 @@
+# deals · dev-panel · web · light · 1440×900 · 2026-12-08T07:56:53Z
+how: reset + reload; click search, Tab×8 → Dev, Enter. html scroll-padding-bottom=372px; main padding-bottom=372px; panel role=dialog aria-modal=false
+
+## Structure (orca snapshot --selector '[data-agent-hidden]' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- generic
+  - button "Dev" [expanded=true, ref=e2174]
+  - dialog "Agent bridge"
+    - heading "Agent bridge" [level=2, ref=e2318]
+    - status
+      - StaticText "38 entries · read 12:56:50"
+    - button "Sample act" [ref=e2319]
+    - button "Sample query" [ref=e2320]
+    - button "Refresh" [ref=e2321]
+    - button "Copy JSON" [ref=e2322]
+    - button "Close" [ref=e2323]
+    - heading "What an agent sees · agent.snapshot()" [level=3, ref=e2324]
+      - StaticText "What an agent sees · "
+      - code
+        - StaticText "agent.snapshot()"
+    - heading "Calls · agent.act and agent.query" [level=3, ref=e2325]
+      - StaticText "Calls · "
+      - code
+        - StaticText "agent.act"
+      - StaticText " and "
+      - code
+        - StaticText "agent.query"
+    - list
+      - listitem [level=1]
+        - StaticText "c1"
+        - StaticText " button · \"Add deal\""
+        - StaticText "actions: press"
+      - listitem [level=1]
+
+## Focus
+focus: <button> "Close" role=- focus-visible=true box 1347,557 60×28
+
+## Values (computed)
+Dev button (open): box 16,852 50.3×32 · color #ffffff · bg #1a1a1a · font 13px/19.5px w600 · pad 0px 12px · gap 8px · radius 6px · border 1px #1a1a1a · shadow #000000/0.14 0px 8px 24px 0px · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+panel: box 16,544 1408×300 · color #1a1a1a · bg #ffffff · font 13px/19.5px w400 · pad 12px 16px 16px · gap 8px 16px · radius 10px · border 1px #e3e3e3 · shadow #000000/0.2 0px 12px 40px 0px
+head: box 33,557 1374×28 · color #1a1a1a · font 13px/19.5px w400 · gap 8px
+title Agent bridge: box 33,560 105.6×22.1 · color #1a1a1a · font 17px/22.1px w700
+status: box 154.6,561.3 781.2×19.5 · color #666666 · font 13px/19.5px w400
+Sample act: box 943.9,557 93.6×28 · color #1a1a1a · bg #ffffff · font 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+Close (focused): box 1346.9,557 60.1×28 · color #1a1a1a · bg #ffffff · font 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px #e3e3e3 · outline 2px solid #2b59c3 off 1px · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+heading left: box 33,593 814.8×19.5 · color #666666 · font 13px/19.5px w600
+heading code: box 168.3,596.5 115.6×14 · color #666666 · font 12px/18px w600
+snapshot list: box 33,620.5 814.8×206.5 · color #1a1a1a · font 12px/17.4px w400 · radius 6px · border 1px #e3e3e3
+snapshot item 1: box 34,621.5 812.8×43.8 · color #1a1a1a · font 12px/17.4px w400 · pad 4px 8px · border 0px #1a1a1a | 0px #1a1a1a | 1px #e3e3e3 | 0px #1a1a1a
+ref: box 42,627 14.5×14 · color #2b59c3 · font 12px/17.4px w700
+muted: box 42,642.9 796.8×17.4 · color #666666 · font 12px/17.4px w400
+calls list: box 863.8,620.5 543.2×206.5 · color #1a1a1a · font 12px/17.4px w400 · radius 6px · border 1px #e3e3e3
+calls item: box 864.8,621.5 541.2×42.8 · color #666666 · font 12px/17.4px w400 · pad 4px 8px
+main (more room): box 88,0 1264×1102 · color #1a1a1a · font 15px/22.5px w400 · pad 32px 32px 372px
+html: box 0,0 1440×1102 · color #000000 · font 16px/normal w400
+
+## Faults (1440×900)
+faults:
+covered: TD "" by <div.dev-head>
+covered: UI-CHECKBOX "Select Atelier Nord storefront" by <div.dev-head>
+covered: TD "Atelier Nord storefront" by <div.dev-head>
+covered: TD "Atelier Nord" by <div.dev-head>
+covered: TD "Sofia Rossi" by <div.dev-head>
+covered: TD "Lead" by <div.dev-head>
+covered: SPAN "Lead" by <div.dev-head>
+covered: TD "$7,500" by <button.btn>
+covered: TD "Mar 5, 2027" by <button.btn>
+covered: TD "Edit" by <button.btn>
+covered: BUTTON "Edit Atelier Nord storefront" by <div.dev-panel>
+covered: TD "Delete" by <button.btn>
+covered: BUTTON "Delete Atelier Nord storefront" by <div.dev-panel>
+covered: TD "" by <h3.dev-h>
+covered: UI-CHECKBOX "Select Kumo Systems support" by <h3.dev-h>
+covered: TD "Kumo Systems support" by <h3.dev-h>
+covered: TD "Kumo Systems" by <h3.dev-h>
+covered: TD "Ayesha Khan" by <h3.dev-h>
+covered: TD "Won" by <h3.dev-h>
+covered: SPAN "Won" by <h3.dev-h>
+covered: TD "$19,900" by <h3.dev-h>
+covered: TD "Oct 30, 2026" by <h3.dev-h>
+covered: TD "Edit" by <h3.dev-h>
+covered: BUTTON "Edit Kumo Systems support" by <h3.dev-h>
+covered: TD "Delete" by <h3.dev-h>
+covered: BUTTON "Delete Kumo Systems support" by <h3.dev-h>
+covered: TD "" by <span.line>
+covered: UI-CHECKBOX "Select Copperleaf upgrade" by <span.line>
+covered: TD "Copperleaf upgrade" by <span.line>
+covered: TD "Copperleaf Software" by <span.line>
+covered: TD "Daniel Ortiz" by <span.line>
+covered: TD "Proposal" by <li>
+covered: SPAN "Proposal" by <span.line>
+covered: TD "$64,500" by <li.m>
+covered: TD "Dec 31, 2026" by <li.m>
+covered: TD "Edit" by <li.m>
+covered: BUTTON "Edit Copperleaf upgrade" by <li.m>
+covered: TD "Delete" by <li.m>
+covered: BUTTON "Delete Copperleaf upgrade" by <li.m>
+covered: P "Showing 1–10 of 24 deals" by <span.line>
+covered: BUTTON "Previous page" by <ol.dev-list>
+covered: BUTTON "Page 1" by <ol.dev-list>
+covered: BUTTON "Page 2" by <ol.dev-list>
+covered: BUTTON "Page 3" by <ol.dev-list>
+covered: BUTTON "Next page" by <ol.dev-list>
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":true,"calls":1,"status":""}
+after  {"search":"","filter":"All stages","sort":"","page":"1","rows":10,"r1":"Northwind renewal","sel":0,"dev":true,"calls":1,"status":""}
+unchanged ✓
+
+note: "covered" lines are page rows under the docked, non-modal panel (spec 8: the page scrolls above it via main padding-bottom 372px; the focused control here is Close, inside the panel). Expected, not a fault.

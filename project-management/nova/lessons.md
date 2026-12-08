@@ -16,5 +16,8 @@ work to them.
 ## Standing rules
 
 ## Lessons
+- 2026-12-08 · T-015 · the agent under test read a task list that also held the expected answers, so its run was not blind → give an agent under test only the instructions; keep the answers in a separate file it is told not to open
+- 2026-12-08 · T-012 · raw colours left in a mock (#fff on filled controls, SVG glyph strokes, a shadow) → every colour, white-on-fill and icon strokes included, is a token before design QA
+- 2026-12-08 · T-012 · hand-off notes leaned on a file the builders may not open (crm.html) and on values only the mock's code held → when builders work blind, spec.md restates every value, copy string and the sample data
 - 2026-12-07 · T-003 · "hidden" proved by reading the attribute while author CSS (display:flex/block) kept it on screen → prove hidden things by computed display or box size, never the attribute alone
 - 2026-12-07 · T-003 · focus returned to a button the add had just hidden (empty state) → after any action that changes the list, check document.activeElement is a visible control

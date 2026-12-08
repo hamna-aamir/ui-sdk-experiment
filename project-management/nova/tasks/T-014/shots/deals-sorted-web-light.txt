@@ -1,0 +1,72 @@
+# deals · sorted · web · light · 1440×900 · 2026-12-08T07:50:49Z
+how: reset data + reload; click search, Tab, Tab → grid (header box), ArrowRight×5 → Sort by Value, Enter, Enter. Value th aria-sort descending, ::before ↓, status 'Sorted by Value, descending'
+
+## Structure (orca snapshot --selector '#table' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- grid "Deals"
+  - rowgroup
+    - row "Select all deals on this page Sort by Deal Company Owner Stage Sort by Value Sort by Close date Edit Delete"
+      - columnheader "Select all deals on this page" [ref=e823] clickable [cursor:pointer]
+        - checkbox "Select all deals on this page" [checked=false, ref=e927]
+      - columnheader "Sort by Deal" [ref=e824]
+        - button "Sort by Deal" [ref=e928]
+          - StaticText "Deal"
+      - columnheader "Company" [ref=e825]
+      - columnheader "Owner" [ref=e826]
+      - columnheader "Stage" [ref=e827]
+      - columnheader "Sort by Value" [ref=e828]
+        - button "Sort by Value" [ref=e929]
+          - StaticText "Value"
+      - columnheader "Sort by Close date" [ref=e829]
+        - button "Sort by Close date" [ref=e930]
+          - StaticText "Close date"
+      - columnheader "Edit" [ref=e830]
+        - StaticText "Edit"
+      - columnheader "Delete" [ref=e831]
+        - StaticText "Delete"
+  - rowgroup
+    - row "Select Meridian Bank rollout Meridian Bank rollout Meridian Bank Daniel Ortiz Proposal $215,000 Mar 31, 2027 Edit Meridian Bank rollout Delete Meridian Bank rollout"
+      - gridcell "Select Meridian Bank rollout" [ref=e1081] clickable [cursor:pointer]
+        - checkbox "Select Meridian Bank rollout" [checked=false, ref=e1171]
+      - gridcell "Meridian Bank rollout" [ref=e1082]
+      - gridcell "Meridian Bank" [ref=e1083]
+      - gridcell "Daniel Ortiz" [ref=e1084]
+      - gridcell "Proposal" [ref=e1085]
+      - gridcell "$215,000" [ref=e1086]
+      - gridcell "Mar 31, 2027" [ref=e1087]
+      - gridcell "Edit Meridian Bank rollout" [ref=e1088]
+        - button "Edit Meridian Bank rollout" [ref=e1172]
+          - StaticText "Edit"
+      - gridcell "Delete Meridian Bank rollout" [ref=e1089]
+        - button "Delete Meridian Bank rollout" [ref=e1173]
+          - StaticText "Delete"
+    - row "Select Granite & Oak fit-out Granite & Oak fit-out Granite & Oak Sofia Rossi Qualified $128,000 Apr 2, 2027 Edit Granite & Oak fit-out Delete Granite & Oak fit-out"
+      - gridcell "Select Granite & Oak fit-out" [ref=e1090] clickable [cursor:pointer]
+        - checkbox "Select Granite & Oak fit-out" [checked=false, ref=e1174]
+      - gridcell "Granite & Oak fit-out" [ref=e1091]
+      - gridcell "Granite & Oak" [ref=e1092]
+      - gridcell "Sofia Rossi" [ref=e1093]
+      - gridcell "Qualified" [ref=e1094]
+      - gridcell "$128,000" [ref=e1095]
+      - gridcell "Apr 2, 2027" [ref=e1096]
+
+## Focus
+focus: <button> "Sort by Value" role=- focus-visible=true box 970,161 57×28
+
+## Values (computed)
+th Value: box 907,153 128×44 · color #666666 · font 13px/19.5px w600 · pad 0px 12px · border 0px #666666 | 0px #666666 | 1px #e3e3e3 | 0px #666666 · transition background-color 0.15s
+sort Value (sorted): box 970.1,160.5 56.9×28 · color #1a1a1a · font 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 4px · outline 2px solid #2b59c3 off 1px · cursor pointer · transition color 0.15s
+arrow: box 1013,164.8 10×19.5 · color #1a1a1a · font 13px/19.5px w600 · cursor pointer
+sort Deal (unsorted): box 177,160.5 50.2×28 · color #666666 · font 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 4px · cursor pointer · transition color 0.15s
+r1 Deal: box 169,197 264×48 · color #1a1a1a · font 15px/22.5px w600 · pad 0px 12px · border 0px #1a1a1a | 0px #1a1a1a | 1px #e3e3e3 | 0px #1a1a1a · transition background-color 0.15s
+r1 Value: box 907,197 128×48 · color #1a1a1a · font 15px/22.5px w400 · pad 0px 12px · border 0px #1a1a1a | 0px #1a1a1a | 1px #e3e3e3 | 0px #1a1a1a · tabular-nums · transition background-color 0.15s
+range: box 120,701.5 169.1×21 · color #666666 · font 14px/21px w400 · tabular-nums
+
+## Faults (1440×900)
+faults: none
+
+## State check (before / after the reads; must be equal)
+before {"search":"","filter":"All stages","sort":"5:descending","page":"1","rows":10,"r1":"Meridian Bank rollout","sel":0,"dev":false,"calls":0,"status":"Sorted by Value, descending"}
+after  {"search":"","filter":"All stages","sort":"5:descending","page":"1","rows":10,"r1":"Meridian Bank rollout","sel":0,"dev":false,"calls":0,"status":"Sorted by Value, descending"}
+unchanged ✓

@@ -3,3 +3,8 @@
 - `orca viewport` resets on goto, and setting it again fires resize, which closes open menus → set the viewport before and after goto, then open menus by eval (T-007)
 - Hover shot by forced class on an element with a colour transition → wait past the transition (sleep 0.4) before the screenshot, and read the computed colour (T-007)
 - Changing demo text in a fixed-layout table → check row heights at 1440 after; long unbroken emails wrap mid-word (overflow-wrap:anywhere) (T-007)
+- A <dialog>'s close event fires after the Save handler already moved focus → let the close listener refocus only when a trigger is set; clear it before closing on Save (T-012)
+- `orca eval --expression "…$(…)…"` runs the $( ) in the shell → put the page script in spikes/<id>/x.js and pass "$(cat x.js)" (T-012)
+- Native `<input type=date>` writes its parts in the OS region's order (dd/mm/yyyy on this Mac), not the page's lang → never put an order in date copy; list it as a known difference against a kit field with a set locale (T-012)
+- A state class on a field (`.empty`) collided with a component class and made the field 98px high → prefix state classes `is-`, and prove a field's size by computed height (T-012)
+- Code-moved focus in a background Orca tab fires no focusin → a grid's or roving tab stop must be set where code moves focus, not from focus events; say so in the spec (T-012)

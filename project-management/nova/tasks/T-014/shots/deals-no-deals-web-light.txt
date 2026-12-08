@@ -1,0 +1,34 @@
+# deals · no-deals · web · light · 1440×900 · 2026-12-08T07:49:23Z
+how: deals.v1 set to {deals:[],nextId:25} (every deal deleted), reload
+
+## Structure (orca snapshot --selector 'main' --compact)
+page: 29052a04-468d-409b-9d36-de6669b8fbfc
+Deals · CRM — http://127.0.0.1:8102/sdkdeals.html
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e294]
+    - StaticText "0 deals"
+    - button "Add deal" [ref=e296]
+  - region "No deals yet" [ref=e292]
+    - heading "No deals yet" [level=2, ref=e295]
+    - paragraph
+      - StaticText "Deals you add show here, with their stage, value and close date."
+    - button "Add your first deal" [ref=e297]
+
+## Focus
+focus: body
+
+## Values (computed)
+head: box 120,32 1200×40 · color #1a1a1a · font 15px/22.5px w400
+count: box 194.8,44 49.7×22.5 · color #666666 · font 15px/22.5px w400 · tabular-nums
+Add deal: box 1225.7,32 94.3×40 · color #ffffff · bg #2b59c3 · font 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px #2b59c3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+toolbar: box 0,0 0×0 · display none · color #1a1a1a · font 15px/22.5px w400 · gap 16px
+grid: box 0,0 0×0 · display none · color #1a1a1a · font 15px/22.5px w400
+pager: box 0,0 0×0 · display none · color #1a1a1a · font 15px/22.5px w400
+empty box: box 120,96 1200×202.6 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 48px 16px · radius 8px · border 1px #e3e3e3
+empty h2: box 137,145 1166×22.1 · color #1a1a1a · font 17px/22.1px w700
+empty text: box 137,171.1 1166×22.5 · color #666666 · font 15px/22.5px w400
+Add your first deal: box 640.4,209.6 159.3×40 · color #1a1a1a · bg #ffffff · font 15px/22.5px w400 · pad 0px 16px · gap 8px · radius 6px · border 1px #e3e3e3 · cursor pointer · transition background-color, border-color, color 0.15s, 0.15s, 0.15s
+
+## Faults (1440×900)
+faults: none
