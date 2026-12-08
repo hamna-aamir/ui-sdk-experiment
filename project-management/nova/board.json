@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-08T08:32:38.419Z",
+  "generatedAt": "2026-12-08T10:17:28.572Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -816,14 +816,14 @@
       "title": "Deals table: one design for the fair test",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-08",
       "updated": "2026-12-08",
-      "note": "design approved; being built twice, plain (T-013) and ui-sdk (T-014)",
+      "note": "done: the Deals design both versions were built from",
       "summary": "Hamna's words (2026-12-08): \"sdk one had advantage cause it build later from crm one. now I need you to create the another html report this time give same task to both one with sdk one withut ui sdk you can build any crm table screen i am okay with in but in ui sdk i wat to see agent bridge. make sure the repirt ui is good and easy to undrstand as well. run both tasks sperataely but in parallel and ui of both should be same. donot remove old fileS\". Screen: Deals table. Size: desktop 1440 only.",
       "brief": "Hamna's words (2026-12-08): \"sdk one had advantage cause it build later from crm one. now I need you to create the another html report this time give same task to both one with sdk one withut ui sdk you can build any crm table screen i am okay with in but in ui sdk i wat to see agent bridge. make sure the repirt ui is good and easy to undrstand as well. run both tasks sperataely but in parallel and ui of both should be same. donot remove old fileS\". Screen: Deals table. Size: desktop 1440 only.\n\nOne design that two pages will be built from, side by side and blind to each other: T-013 in plain HTML/CSS/JS, T-014 with ui-sdk web components. So the design may only use controls both can make: table, button, text field, number and date fields, select menu, checkbox, dialog, confirm dialog, pagination, badge. Nothing only ui-sdk ships.\n\nWho and when: a salesperson checking and updating their deals during the working day, at a desktop.\n\nContent: about 24 sample deals, so there are 3 pages at 10 a page. Columns: select box, Deal, Company, Owner, Stage (a coloured pill: Lead, Qualified, Proposal, Won, Lost), Value (right-aligned, US dollars), Close date, Actions (Edit, Delete). Header: \"Deals\", the count shown, and an \"Add deal\" button. Toolbar: search (deal or company) and a Stage filter menu (All stages plus the 5). Sorting on Deal, Value and Close date (up and down, with an arrow). Pages of 10 with page buttons.\n\nSelecting: a box per row, plus a header box for the page. With rows selected, a bar shows \"N selected\", Change stage (a menu), Delete and Clear.\n\nAdd and edit dialog: Deal name (required), Company (required), Owner (a select of 4 people), Stage (a select), Value (required, 0 or more), Close date (required). Errors show on save and clear as each field is fixed. Delete asks first, for one deal and for several. Data is saved in the browser (localStorage) and stays after a reload.\n\nVersion-only part: T-014 also has a small \"Dev\" button and panel that shows the agent bridge (what an agent sees, and its calls). Design it here too, marked \"ui-sdk version only\", so both versions are otherwise the same. Table in the ui-sdk version (Hamna Amir, 2026-12-08: \"if ui sdk have behviirs to build a table then build from behaviors in ui sdk html file\"): where ui-sdk ships no component, T-014 builds it from @ui-sdk/core behaviours (the table as an APG grid: one tab stop, arrow keys between cells, Space selects a row, its actions open to the agent bridge); it looks the same as the plain table. T-013 keeps a normal HTML table. The stage pill has no behaviour, so it is styled text on both.\n\nFair-test rules (Hamna Amir, 2026-12-08): the two builds (T-013 plain, T-014 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-012/handoff/). Each reads only its own task file, tasks/T-012/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, tasks/done/, tasks/T-010*, research/, spikes/, tasks/T-012/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-013: 8101, T-014: 8102) so saved data never mixes; nobody touches port 8000. Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
       "acceptance": [
@@ -854,7 +854,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-012.md",
+      "file": "project-management/nova/tasks/done/T-012.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -865,23 +865,27 @@
         {
           "date": "2026-12-08",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     },
     {
       "id": "T-013",
       "title": "Deals table in plain HTML, CSS and JS (no ui-sdk)",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-08",
       "updated": "2026-12-08",
-      "note": "approved; being saved in git",
+      "note": "done: deals.html, the plain Deals table",
       "summary": "Build the Deals table at the project root as one file, deals.html, exactly as T-012's approved hand-off says (tasks/T-012/handoff/: spec.md and images), desktop 1440 only. Plain HTML, CSS and JavaScript only, no libraries and no agent bridge.",
       "brief": "Build the Deals table at the project root as one file, deals.html, exactly as T-012's approved hand-off says (tasks/T-012/handoff/: spec.md and images), desktop 1440 only. Plain HTML, CSS and JavaScript only, no libraries and no agent bridge.\n\nThis is one half of a fair test against T-014 (the same screen with ui-sdk); the two are built at the same time and compared afterwards for build cost, time, problems and how an agent uses them.\n\nFair-test rules (Hamna Amir, 2026-12-08): the two builds (T-013 plain, T-014 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-012/handoff/). Each reads only its own task file, tasks/T-012/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, tasks/done/, tasks/T-010*, research/, spikes/, tasks/T-012/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-013: 8101, T-014: 8102) so saved data never mixes; nobody touches port 8000. Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
       "acceptance": [
@@ -918,7 +922,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-013.md",
+      "file": "project-management/nova/tasks/done/T-013.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -933,23 +937,27 @@
         {
           "date": "2026-12-08",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     },
     {
       "id": "T-014",
       "title": "Deals table with ui-sdk and the agent bridge",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-08",
       "updated": "2026-12-08",
-      "note": "approved; being saved in git",
+      "note": "done: sdkdeals.html, the Deals table on ui-sdk with the agent bridge",
       "summary": "Build the Deals table at the project root as one file, sdkdeals.html, exactly as T-012's approved hand-off says (tasks/T-012/handoff/: spec.md and images), desktop 1440 only. Use ui-sdk web components for every control, plus ui-sdk's agent bridge (window.agent: snapshot, act, query) covering every control, an \"Allow the assistant?\" confirm before any delete an agent asks for, and the Dev button and panel from the hand-off showing what the agent sees and its calls. Table in the ui-sdk version (Hamna Amir, 2026-12-08: \"if ui sdk have behviirs to build a table then build from behaviors in ui sdk html file\"): where ui-sdk ships no component, T-014 builds it from @ui-sdk/core behaviours (the table as an APG grid: one tab stop, arrow keys between cells, Space selects a row, its actions open to the agent bridge); it looks the same as the plain table. T-013 keeps a normal HTML table. The stage pill has no behaviour, so it is styled text on both.",
       "brief": "Build the Deals table at the project root as one file, sdkdeals.html, exactly as T-012's approved hand-off says (tasks/T-012/handoff/: spec.md and images), desktop 1440 only. Use ui-sdk web components for every control, plus ui-sdk's agent bridge (window.agent: snapshot, act, query) covering every control, an \"Allow the assistant?\" confirm before any delete an agent asks for, and the Dev button and panel from the hand-off showing what the agent sees and its calls. Table in the ui-sdk version (Hamna Amir, 2026-12-08: \"if ui sdk have behviirs to build a table then build from behaviors in ui sdk html file\"): where ui-sdk ships no component, T-014 builds it from @ui-sdk/core behaviours (the table as an APG grid: one tab stop, arrow keys between cells, Space selects a row, its actions open to the agent bridge); it looks the same as the plain table. T-013 keeps a normal HTML table. The stage pill has no behaviour, so it is styled text on both.\n\nThis is one half of a fair test against T-013 (the same screen in plain HTML); the two are built at the same time and compared afterwards for build cost, time, problems and how an agent uses them.\n\nFair-test rules (Hamna Amir, 2026-12-08): the two builds (T-013 plain, T-014 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-012/handoff/). Each reads only its own task file, tasks/T-012/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, tasks/done/, tasks/T-010*, research/, spikes/, tasks/T-012/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-013: 8101, T-014: 8102) so saved data never mixes; nobody touches port 8000. Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
       "acceptance": [
@@ -994,7 +1002,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-014.md",
+      "file": "project-management/nova/tasks/done/T-014.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -1009,23 +1017,27 @@
         {
           "date": "2026-12-08",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     },
     {
       "id": "T-015",
       "title": "Fair test report: Deals table with and without ui-sdk",
       "type": "chore",
       "lane": "QUICK",
-      "status": "RESEARCH",
-      "column": "in-progress",
+      "status": "COMMIT",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-08",
       "updated": "2026-12-08",
-      "note": "report layout being written while the pages are built",
+      "note": "report approved; being saved in git",
       "summary": "Once T-013 (deals.html, plain) and T-014 (sdkdeals.html, ui-sdk) both pass build QA and look the same side by side at 1440: give the same task list to two fresh agents at the same time, one per page (plain: by clicking and typing; ui-sdk: through the agent bridge), and record every step. Then one new HTML report, research/deals-fair-test.html, easy to read with a good layout. It answers: what problems came up building and testing each; what ui-sdk avoided or sped up; what it gave; whether its agent claims held. It also covers tokens, time and clicks; the bridge calls with plain-English explanations; a trace per task on both pages; component behaviour, page by page, with which was better; cost in tokens. Desktop only. The old report and old files stay as they are. Component behaviour (Hamna Amir, 2026-12-08): compared only after both pass build QA; per component, what the plain page missed that ui-sdk gave, and the reverse. It counts what each build missed at its first build QA (from T-013 and T-014's first Check pass) as well as what was still missing at the end, with the rework and tokens each gap cost.",
       "brief": "Once T-013 (deals.html, plain) and T-014 (sdkdeals.html, ui-sdk) both pass build QA and look the same side by side at 1440: give the same task list to two fresh agents at the same time, one per page (plain: by clicking and typing; ui-sdk: through the agent bridge), and record every step. Then one new HTML report, research/deals-fair-test.html, easy to read with a good layout. It answers: what problems came up building and testing each; what ui-sdk avoided or sped up; what it gave; whether its agent claims held. It also covers tokens, time and clicks; the bridge calls with plain-English explanations; a trace per task on both pages; component behaviour, page by page, with which was better; cost in tokens. Desktop only. The old report and old files stay as they are. Component behaviour (Hamna Amir, 2026-12-08): compared only after both pass build QA; per component, what the plain page missed that ui-sdk gave, and the reverse. It counts what each build missed at its first build QA (from T-013 and T-014's first Check pass) as well as what was still missing at the end, with the rework and tokens each gap cost.",
       "acceptance": [
@@ -1047,9 +1059,77 @@
         }
       ],
       "whereToSee": [],
-      "approvals": [],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-08",
+          "name": "Hamna Amir",
+          "notes": "Approve",
+          "route": "done"
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-015.md",
+      "shots": [
+        "project-management/nova/tasks/T-015/shots/plain-list.jpg",
+        "project-management/nova/tasks/T-015/shots/sdk-dev-panel.jpg",
+        "project-management/nova/tasks/T-015/shots/sdk-grid-focus.jpg",
+        "project-management/nova/tasks/T-015/shots/sdk-list.jpg"
+      ],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-08",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "in-review"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-016",
+      "title": "sdkdeals.html: impossible date and odd values saved wrong",
+      "type": "bug",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-08",
+      "updated": "2026-12-08",
+      "note": "done: sdkdeals.html refuses impossible dates and saves odd values right",
+      "summary": "Hamna Amir (2026-12-08): \"well the check can fix ui sdk one issues i have no issues with that\" (about the three defects the T-015 component test found in sdkdeals.html). Follow tasks/done/T-012/handoff/spec.md for what each field must do; the fair-test report keeps the as-tested numbers and gets a note that these were fixed afterwards.",
+      "brief": "Hamna Amir (2026-12-08): \"well the check can fix ui sdk one issues i have no issues with that\" (about the three defects the T-015 component test found in sdkdeals.html). Follow tasks/done/T-012/handoff/spec.md for what each field must do; the fair-test report keeps the as-tested numbers and gets a note that these were fixed afterwards.",
+      "acceptance": [
+        {
+          "text": "A Close date of 31 Feb 2026 is not saved: the field shows its date error, as spec.md says, and nothing is saved",
+          "done": false
+        },
+        {
+          "text": "A Value of -5 is saved as 0 (spec: below 0 becomes 0), not 5",
+          "done": false
+        },
+        {
+          "text": "A Value of 1e3 is saved as spec.md says (1000, or refused), never 13",
+          "done": false
+        },
+        {
+          "text": "Nothing else changes: the look, the grid, the bridge and the other fields work as before",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-016.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -1060,9 +1140,13 @@
         {
           "date": "2026-12-08",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     }
   ],
   "prds": [

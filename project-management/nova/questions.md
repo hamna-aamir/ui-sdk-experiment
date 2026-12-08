@@ -19,6 +19,8 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 - 2026-12-08 · T-012 · Keep the save-error state? → Hamna Amir: "Keep it"
 - 2026-12-08 · T-012 · Message on a storage failure on delete or change of stage? → Hamna Amir: "No, dialog only"
 - 2026-12-08 · T-013, T-014 · Team review of deals.html and sdkdeals.html → Hamna Amir: "Approve, done" (both)
+- 2026-12-08 · T-015 · Fix the three ui-sdk page defects? → Hamna Amir: "Leave as found", then "well the check can fix ui sdk one issues i have no issues with that" → fixed as T-016
+- 2026-12-08 · T-015 · Is the fair-test report right? → Hamna Amir: "Approve"
 
 ## Open
 - 2026-12-07 · R-001 · Who besides Hamna Amir can review R-001 at team review? (the team has one person, who is also the requester)

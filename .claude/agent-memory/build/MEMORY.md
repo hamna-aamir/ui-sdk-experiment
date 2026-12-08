@@ -14,3 +14,6 @@
 - Comparing two Orca tabs: background tabs skip CSS transitions and orca mouse/hover can stop reaching the page → inject `*{transition:none}` and copy each page's :hover/:focus-visible rules onto a test class to judge those states (T-011)
 - ui-dialog initial-focus selects the text of a filled field → initial-focus="none" and focus it yourself when the reference keeps the caret (T-011)
 - ui-sdk title/description parts are custom elements, not h2/p → style the ui-*-title / -description tags, never `.dialog h2` (T-011)
+- Shell helpers in zsh: `key $seq` passes the whole string as one key and orca says "could not be routed" → use `${=seq}`, and clear a field with eval `input.select()` + Backspace (Control/Meta+a via orca keypress selects nothing on macOS) (T-016)
+- ui-sdk Date Input writes a clamped day to its segment after the event's microtasks → check a task later (setTimeout) when the page reacts to what the kit changed (T-016)
+- ui-sdk kit listeners skip only defaultPrevented events → to let a key past the kit's own filter, stopPropagation in a capture listener on the component root (T-016)

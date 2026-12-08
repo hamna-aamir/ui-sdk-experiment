@@ -3,3 +3,5 @@
 - writing a report from run records → generate the traces and call appendices with a script from the raw files, never retype them (T-010)
 - zsh does not split `$VAR` into two args → use `${=VAR}` for "x y" mouse coordinates (T-010)
 - resize and scroll handlers fire late in the Orca browser → wait ~0.8s after `orca viewport` or `mouse wheel` before reading state (T-010)
+- testing a ui-sdk page in Orca → Meta+v/Meta+a do nothing there; reload for a clean field and do not claim paste was tested (T-015)
+- a long orca test script (two pages, many reloads) passes 10 min → split it or run it in the background (T-015)

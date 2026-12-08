@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deals table: plain vs ui-sdk, a fair test</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#ede9e3);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cbc6be,#45403a);--brick:light-dark(#b0301a,#f0674d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:40px;margin:0 0 8px}h2{font-size:28px;margin:0 0 16px}h3{font-size:19px;margin:24px 0 8px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:1.4em;margin:0 0 16px}
+a{color:var(--brick)}a:focus-visible,.wrap:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+section,.verdict,nav{background:var(--panel);padding:24px;margin:0 0 16px;border-radius:6px}
+.verdict{border:2px solid var(--ink)}.verdict h2{font-size:22px}
+nav ol{margin:0}nav h2{font-size:19px;margin-bottom:8px}
+.wrap{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+caption{text-align:left;font-weight:700;padding-bottom:6px}
+th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}tbody th{font-weight:400}
+.ph{font-style:italic;font-size:14px;opacity:.75}
+figure{margin:16px 0 0}figcaption{font-size:14px;margin-top:6px}
+.slot{border:1px dashed var(--rule);border-radius:4px;min-height:160px;display:grid;place-items:center;padding:16px}
+code{font:.9em ui-monospace,Menlo,monospace}
+.states{columns:2 260px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.pair>div{min-width:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule)}h4{margin:8px 0;font-size:16px}
+pre{font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;border:1px solid var(--rule);padding:8px;margin:6px 0 10px}
+summary{cursor:pointer;color:var(--brick)}summary:focus-visible{outline:2px solid var(--brick)}code{overflow-wrap:anywhere}
+table.cmp{table-layout:fixed;min-width:560px}.cmp th:first-child{width:34%}.cmp th:last-child{width:14%}small{display:block;font-size:13px;margin-top:3px}
+.two{table-layout:fixed}.two ul{margin:0}
+.box{border:2px solid var(--ink);border-radius:6px;padding:0 16px;margin:24px 0 16px}
+@media(max-width:600px){section,.verdict,nav{padding:16px 12px}main{padding-inline:10px}table{min-width:520px}}
+@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff}nav{display:none}.wrap{overflow:visible}tr,figure{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Deals table: plain vs ui-sdk</h1>
+<p>The same screen built twice, then used by an AI agent each. 8 December 2026.</p>
+<div class="verdict">
+<h2>Verdict</h2>
+<p><strong>For building and operating this one screen, plain came out ahead.</strong> It took less time and fewer tokens, had fewer problems and check findings, and its agent was faster and got every answer.</p>
+<p><strong>ui-sdk's real gain is control over what an agent does.</strong> Through its bridge the page asked a person before each delete and obeyed, refused a value of -5, and was operated with no clicking or typing. It is worth its extra cost where agents will act on a page and a person must approve risky actions. One run per side is a small sample.</p>
+<p><strong>Read with care:</strong> the ui-sdk page carried extra scope (a keyboard grid built from core behaviours, the agent bridge and the Dev panel), so its build time and tokens are not like for like. The two agent runs started 30 minutes apart, as each side moved on when ready, and each was timed on its own. The component pass found three defects in the ui-sdk page that its build check missed: it saves 31 Feb 2026 as 3 Feb 0006, turns -5 into 5, and 1e3 into 13. The plain page refuses or fixes these.</p>
+<p>Fixed after the test at Hamna's request (commit 35f3786): 31 Feb is now refused, -5 saves as 0 and 1e3 as 1000. The figures here are as tested.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Headline figures"><table><caption>Headline figures</caption><thead><tr><th scope="col">Measure</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Build time (start to end of 3 jobs)</th><td>24 min</td><td>39 min</td><td>plain</td></tr>
+<tr><th scope="row">Build tokens (3 jobs)</th><td>449k</td><td>665k</td><td>plain</td></tr>
+<tr><th scope="row">Problems hit while building, minutes lost</th><td>11 problems, about 16 min</td><td>12 problems, about 28 min</td><td>plain</td></tr>
+<tr><th scope="row">First build check findings (🔴 blocking, 🟠 important, 🟡 polish)</th><td>🔴0 🟠0 🟡1</td><td>🔴0 🟠1 🟡2</td><td>plain</td></tr>
+<tr><th scope="row">Rework jobs after the check</th><td>1 (about 2 min, 76k)</td><td>1 (about 7 min, 104k)</td><td>plain</td></tr>
+<tr><th scope="row">Agent run: right answers</th><td>12 of 12</td><td>11, and 1 partly</td><td>plain</td></tr>
+<tr><th scope="row">Agent time, first instruction to last</th><td>102.3 s (87.6 s without gaps)</td><td>203 s</td><td>plain</td></tr>
+<tr><th scope="row">Calls the agent made</th><td>44 browser calls</td><td>45 bridge calls (4 while learning the call shape), plus 1 unlogged</td><td>about even</td></tr>
+<tr><th scope="row">Clicks and typing on the page, against bridge calls</th><td>26 clicks, 13 typing entries (92 characters)</td><td>0 clicks, 0 typing; 45 bridge calls; 2 clicks by the person</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Characters returned to the agent (not all read)</th><td>108,302</td><td>90,915</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Component behaviours where each page was better</th><td>3</td><td>7</td><td>ui-sdk</td></tr>
+<tr><th scope="row">A person's yes or no to a delete is enforced</th><td>No: the agent clicked Delete or Cancel itself</td><td>Yes, for deletes made through the bridge</td><td>ui-sdk</td></tr>
+</tbody></table></div>
+</div>
+<section id="first">
+<h2>Straight out of the first build: which behaved better?</h2>
+<p>The later fixes (long text spilling over on plain, old rows left in the ui-sdk bridge) touched none of the behaviours compared, so the component results show each page as first built.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Which behaved better after the first build"><table class="two"><thead><tr><th scope="col">plain was better at getting the data right (3)</th><th scope="col">ui-sdk was better at how controls behave (7)</th></tr></thead><tbody>
+<tr><td><ul><li>Refused 31 Feb; ui-sdk saved it as 3 Feb 0006</li><li>Turned -5 into 0; ui-sdk saved 5</li><li>Read 1e3 as 1000; ui-sdk saved 13</li></ul></td><td><ul><li>Keyboard grid</li><li>Page scroll locked behind dialogs</li><li>Focus kept after an outside click</li><li>PageUp/Down in selects and the menu</li><li>More keys in the Value field</li><li>Date parts named for screen readers</li><li>Errors read out as they appear</li></ul></td></tr>
+</tbody></table></div>
+<p>Fixed after the test at Hamna's request (commit 35f3786): 31 Feb is now refused, -5 saves as 0 and 1e3 as 1000. The figures here are as tested.</p>
+<p>The plain builder did not build those seven because its brief did not ask; they came with ui-sdk (the grid was asked of that page only, and was built from ui-sdk's core behaviours).</p>
+<p>At the first check plain had 1 polish finding and ui-sdk 1 important and 2 polish, and the check missed ui-sdk's 3 data bugs. <strong>In short: ui-sdk wins on keyboard and accessibility behaviour; plain wins on correctness and fewer bugs.</strong></p>
+</section>
+<nav aria-labelledby="c"><h2 id="c">Contents</h2><ol><li><a href="#first">Straight out of the first build: which behaved better?</a></li><li><a href="#setup">What was tested</a></li><li><a href="#rules">Fair-test rules</a></li><li><a href="#design">The shared design</a></li><li><a href="#method">How it was measured</a></li><li><a href="#build">Building: cost and time</a></li><li><a href="#problems">Problems building and testing</a></li><li><a href="#gave">What ui-sdk avoided, sped up and gave</a></li><li><a href="#claims">Did the agent claims hold?</a></li><li><a href="#runs">Agent runs</a></li><li><a href="#calls">The bridge calls, in plain words</a></li><li><a href="#traces">Step-by-step traces</a></li><li><a href="#parts">Component behaviour, part by part</a></li><li><a href="#misses">What each build missed, and what it cost</a></li><li><a href="#cost">Cost in tokens</a></li><li><a href="#limits">Limits of this test</a></li></ol></nav>
+<section id="setup">
+<h2>What was tested</h2>
+<p>One screen, a <strong>Deals table</strong> that a salesperson uses to check and update deals, built twice.</p>
+<ul>
+<li>
+<strong>plain</strong> (<code>deals.html</code>): ordinary HTML, CSS and JavaScript. No libraries.</li>
+<li>
+<strong>ui-sdk</strong> (<code>sdkdeals.html</code>): built with ui-sdk, a kit of ready-made interface parts, plus its <em>agent bridge</em> (a way for an AI agent to read the page and operate it by name, without clicking the screen).</li>
+</ul>
+<p>The screen has search, a stage filter, sorting, pages of 10, adding, editing and deleting deals, selecting several rows at once, and data that stays after a reload. About 24 sample deals.</p>
+<h3>Hamna Amir's decisions</h3>
+<ul>
+<li>The screen is a Deals table.</li>
+<li>Desktop only, 1440 pixels wide.</li>
+<li>No PRD (no separate product requirements document).</li>
+<li>In the ui-sdk page the table is built from ui-sdk's core behaviours (its building blocks for how a control reacts) as a <em>grid</em>: one Tab stop, arrow keys move between cells, Space selects a row, and the row actions are open to the agent bridge.</li>
+<li>The plain page uses a normal HTML table.</li>
+</ul>
+<p>So the two tables look the same but are meant to behave differently from the keyboard. The stage label (the coloured "pill") is styled text on both.</p>
+</section>
+<section id="rules">
+<h2>Fair-test rules</h2>
+<p>The earlier comparison was not even: the ui-sdk page was built after the plain one. These rules are there to prevent that. They are the plan; whether they were followed is recorded under the table.</p>
+<ul>
+<li>Both builds start at the same moment, on the same model (the AI version) and effort (how hard it is set to think).</li>
+<li>Both work from the same hand-off: one written specification and one set of pictures.</li>
+<li>The builds are blind to each other. Neither opens the other page or its notes, the design mock-up code, the earlier CRM pages or reports, or the builder's saved memory from past work.</li>
+<li>Neither gets a research brief first. The ui-sdk builder may use the ui-sdk skill and the ui-sdk.dev documentation, as a new team would.</li>
+<li>Each page is served on its own local port (a separate address), so saved data never mixes.</li>
+<li>Each build keeps a list of problems hit, with the minutes each one cost.</li>
+</ul>
+<div class="wrap" tabindex="0" role="region" aria-label="How the rules held"><table><caption>How the rules held</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Start times</th><td>Both dispatched at 07:23:16 UTC. plain started 07:23:22, ui-sdk 07:23:25.</td></tr>
+<tr><th scope="row">Model</th><td>opus for both builds. Effort is not recorded in the task files.</td></tr>
+<tr><th scope="row">Any rule broken</th><td>None recorded for the builds. The Orca browser was shared: buttons were pressed in the ui-sdk builder's tab during its checks.</td></tr>
+<tr><th scope="row">Agent runs started together</th><td><strong>No.</strong> The blind plain run started 08:02:29, the ui-sdk run 08:32:00, after the ui-sdk rework.</td></tr>
+</tbody></table></div>
+</section>
+<section id="design">
+<h2>The shared design</h2>
+<p>Both pages are built from one design with one look: <strong>18 states</strong> (a state is one situation the screen can be in), 16 on both pages and 2 on the ui-sdk page only. The Dev panel shows what an agent sees and the calls it makes.</p>
+<ol class="states">
+<li>List</li>
+<li>Hover and keyboard focus</li>
+<li>Search with no results</li>
+<li>No deals at all</li>
+<li>Stage filter open</li>
+<li>Sorted column</li>
+<li>Page 3</li>
+<li>Rows selected, with the action bar</li>
+<li>Change-stage menu</li>
+<li>Add dialog, empty</li>
+<li>Add dialog, with errors</li>
+<li>Save error (see note)</li>
+<li>Edit dialog, filled</li>
+<li>Select open inside the dialog</li>
+<li>Delete confirm, one deal</li>
+<li>Delete confirm, several deals</li>
+<li>Dev button (ui-sdk only)</li>
+<li>Dev panel (ui-sdk only)</li>
+</ol>
+<p>Hamna Amir approved the design on 8 December 2026, with the Save error state kept. It cost 932k tokens over 5 runs and counts for neither side.</p>
+<div class="pair"><figure><a href="../tasks/T-015/shots/plain-list.jpg"><img src="../tasks/T-015/shots/plain-list.jpg" alt="The plain Deals list" width="1440" height="900"></a><figcaption>Figure 1. plain (deals.html), list at 1440.</figcaption></figure>
+<figure><a href="../tasks/T-015/shots/sdk-list.jpg"><img src="../tasks/T-015/shots/sdk-list.jpg" alt="The ui-sdk Deals list, with a Dev button" width="1440" height="900"></a><figcaption>Figure 2. ui-sdk (sdkdeals.html), list at 1440. The Dev button is the visible difference.</figcaption></figure>
+</div>
+</section>
+<section id="method">
+<h2>How it was measured</h2>
+<ol>
+<li>Both pages were built under the rules above. Tokens (units of text an AI reads and writes), time and problems were recorded.</li>
+<li>Each page had a build check by an independent checker. What it found the first time is kept below.</li>
+<li>One fresh agent per page, model sonnet, got the same 12 instructions from fresh data without the expected answers. The plain agent clicked and typed; the ui-sdk agent used only the bridge.</li>
+<li>The answers were judged afterwards against a list the agents never saw.</li>
+</ol>
+<p><strong>One run was thrown away.</strong> The first plain run was not blind: the instruction file held the expected answers beside the instructions. It is kept as <code>run-plain-answers-seen.md</code>, its figures are not used, and the plain run was done again.</p>
+<p>Build tokens are each job's final context size added up, which is how the project counts them. "Processed" is every token read across all calls, a much larger number.</p>
+</section>
+<section id="build">
+<h2>Building: cost and time</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Build figures"><table><caption>Build figures</caption><thead><tr><th scope="col">Measure</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Tokens to build (3 jobs)</th><td>449k (147 + 198 + 104)</td><td>665k (364 + 208 + 93)</td><td>plain</td></tr>
+<tr><th scope="row">Tokens processed while building</th><td>15.8M</td><td>45.7M</td><td>plain</td></tr>
+<tr><th scope="row">Tokens for rework</th><td>76k</td><td>104k</td><td>plain</td></tr>
+<tr><th scope="row">Build start to end (UTC)</th><td>07:23:22 to 07:47 (24 min)</td><td>07:23:25 to 08:02:20 (39 min)</td><td>plain</td></tr>
+<tr><th scope="row">First job, code (includes reading docs)</th><td>7.5 min</td><td>22 min</td><td>plain</td></tr>
+<tr><th scope="row">Build check rounds failed</th><td>0 (passed)</td><td>0 (passed with notes)</td><td>even</td></tr>
+<tr><th scope="row">Minutes lost to problems</th><td>about 16</td><td>about 28, plus about 4 in rework</td><td>plain</td></tr>
+<tr><th scope="row">Size of the page file</th><td>818 lines, 44 KB</td><td>1,448 lines, 71 KB (the libraries load from the network on top)</td><td>plain</td></tr>
+</tbody></table></div>
+</section>
+<section id="problems">
+<h2>Problems building and testing</h2>
+<h3>plain</h3><div class="wrap" tabindex="0" role="region" aria-label="Problems on the plain page"><table><caption>Problems on the plain page</caption><thead><tr><th scope="col">Problem</th><th scope="col">Job</th><th scope="col">Minutes lost</th><th scope="col">How it was solved</th></tr></thead><tbody>
+<tr><th scope="row">Cancel or Esc returned focus to the wrong control after a dialog</th><td>1</td><td>3</td><td>One helper closes dialogs and moves focus at once</td></tr>
+<tr><th scope="row">A half-typed date stayed grey</th><td>1</td><td>1</td><td>Repaint on keyup and blur too</td></tr>
+<tr><th scope="row">The test browser could not be set to 1440</th><td>1</td><td>0</td><td>Left for the next job</td></tr>
+<tr><th scope="row">Two slips in the test script</th><td>1</td><td>1</td><td>Fixed the script</td></tr>
+<tr><th scope="row">Focus reads failed because the tab was not active</th><td>2</td><td>2</td><td>Switched to the tab</td></tr>
+<tr><th scope="row">Hover test selector failed quietly</th><td>2</td><td>1</td><td>Simpler selectors</td></tr>
+<tr><th scope="row">Keys reached the page before the reload finished</th><td>2</td><td>2</td><td>Reran cleanly</td></tr>
+<tr><th scope="row">2 mismatches with the design</th><td>2</td><td>2</td><td>Fixed 2 CSS lines</td></tr>
+<tr><th scope="row">The date field took no pasted text from the test tool</th><td>3</td><td>1</td><td>One key press per digit</td></tr>
+<tr><th scope="row">Date parts ignored keys without window focus</th><td>3</td><td>2</td><td>Set the date by script</td></tr>
+<tr><th scope="row">Two slips in the test script</th><td>3</td><td>1</td><td>Reran with the right expectations</td></tr>
+</tbody></table></div>
+<h3>ui-sdk</h3><div class="wrap" tabindex="0" role="region" aria-label="Problems on the ui-sdk page"><table><caption>Problems on the ui-sdk page</caption><thead><tr><th scope="col">Problem</th><th scope="col">Job</th><th scope="col">Minutes lost</th><th scope="col">How it was solved</th></tr></thead><tbody>
+<tr><th scope="row">The no-build download has no agent bridge file</th><td>1</td><td>5</td><td>An import map loading one copy of the libraries</td></tr>
+<tr><th scope="row">ui-checkbox rewrote the tab stop, so every box became a Tab stop</th><td>1</td><td>2</td><td>A watcher re-applies the grid's tab stop</td></tr>
+<tr><th scope="row">ui-field-error kept showing after a field was fixed</th><td>1</td><td>2</td><td>Tied the error to the error state</td></tr>
+<tr><th scope="row">Shared browser tab: someone pressed buttons during checks</th><td>1</td><td>3</td><td>Replayed from clean</td></tr>
+<tr><th scope="row">Screenshots run unfocused, so focus rings never showed</th><td>1</td><td>1</td><td>Proved focus by reading the page</td></tr>
+<tr><th scope="row">act "Add deal" picked the dialog, not its button, against the docs' rule</th><td>1</td><td>1</td><td>Left open; use the button's ref</td></tr>
+<tr><th scope="row">Shared browser tab again, a wrong sorted read</th><td>2</td><td>3</td><td>Read the state before and after each capture</td></tr>
+<tr><th scope="row">Keys landed one row low right after a reload</th><td>2</td><td>3</td><td>Wait until the page is ready</td></tr>
+<tr><th scope="row">The kit's menu name overrode the page's</th><td>2</td><td>3</td><td>Adjusted the attributes</td></tr>
+<tr><th scope="row">Date placeholder styling sits on the inner input</th><td>2</td><td>2</td><td>Adjusted the styling</td></tr>
+<tr><th scope="row">First agent-delete test used the wrong call shape</th><td>3</td><td>2</td><td>Delete is two steps through the bridge</td></tr>
+<tr><th scope="row">The browser confirm was answered too late</th><td>3</td><td>1</td><td>Answer right after the call that opens it</td></tr>
+</tbody></table></div>
+<p>Rework on ui-sdk added 2 more: paging and sorting left the same stale entries as deleting (about 3 min), and closed dialog fields stay listed as off the page (about 1 min, left as kit behaviour). The plain rework had none.</p><h3>Testing with the agents</h3>
+<ul><li>plain: no failed calls were reported. Instruction 8 showed that the page turns -5 into 0 without saying so.</li>
+<li>ui-sdk: 4 calls went on learning the call shape; <code>query</code> returned nothing for "north"; the empty-state message was not exposed; each delete paused on a browser confirm.</li></ul></section>
+<section id="gave">
+<h2>What ui-sdk avoided, sped up and gave</h2>
+<h3>Problems it avoided</h3>
+<p>The plain build had to solve dialog focus timing and a date field that stayed grey; neither appears in the ui-sdk problem list. The plain check also found long unbroken text spilling out of two boxes; the ui-sdk check did not report that, but its notes say that long-text pass was not re-run, so this is not proof.</p>
+<h3>Work it made faster</h3>
+<p><strong>None was measured.</strong> The ui-sdk build was slower in total (39 against 24 min) and in its first job (22 against 7.5 min). Its third job was shorter (4 against 6 min), too small a difference to read anything into.</p>
+<h3>What it gave that the plain page did not</h3>
+<ul><li>A bridge (<code>window.agent</code>) that lists controls by name and operates them without screen clicks.</li><li>A question to the person, "An agent asks to: … Allow it?", before a delete made through the bridge.</li><li>Refusal of impossible values with a message saying why.</li><li>A table that is one Tab stop, with arrow keys between cells (the plain table had 34 Tab stops in the design's count).</li><li>A date field that takes a pasted date and keeps the day inside the month.</li><li>A Dev panel showing what an agent sees.</li></ul>
+<figure><a href="../tasks/T-015/shots/sdk-dev-panel.jpg"><img src="../tasks/T-015/shots/sdk-dev-panel.jpg" alt="Dev panel open, listing what an agent sees" width="1440" height="900"></a><figcaption>Figure 3. The ui-sdk Dev panel: what the agent sees on the left, its calls on the right.</figcaption></figure>
+<figure><a href="../tasks/T-015/shots/sdk-grid-focus.jpg"><img src="../tasks/T-015/shots/sdk-grid-focus.jpg" alt="A focus ring around one cell of the table" width="1440" height="900"></a><figcaption>Figure 4. ui-sdk grid focus: the arrow keys have moved to one cell.</figcaption></figure>
+<h3>Where it cost more or got in the way</h3><ul><li>More time, tokens and code (see Building).</li><li>Its parts overrode some page choices (tab stop, field error, menu name).</li><li>Stale entries in the bridge after rows were rebuilt, which needed rework.</li><li>The page needs the network to load the libraries, pinned to a beta version (0.1.0-beta.23).</li></ul>
+<h3>The build questions</h3><div class="wrap" tabindex="0" role="region" aria-label="Questions raised while building ui-sdk, and the answers"><table><caption>Questions raised while building ui-sdk, and the answers</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><th scope="row">The text says the header row is 44px; the pictures show 45</th><td>The text wins: 44</td></tr>
+<tr><th scope="row">The Number Input refuses "-", so typing -5 gives 5</th><td>Kit behaviour; no extra code</td></tr>
+<tr><th scope="row">The empty date shows "––/––/––––", not "dd/mm/yyyy"</th><td>Kit behaviour; no extra code</td></tr>
+<tr><th scope="row">The agent question uses the spec's wording, not "Allow the assistant?"</th><td>The spec wording stays</td></tr>
+</tbody></table></div>
+<h3>Known differences</h3><p>Agreed in the design before building: each page keeps its own kit's field behaviour.</p><div class="wrap" tabindex="0" role="region" aria-label="Known differences in the fields"><table><caption>Known differences in the fields</caption><thead><tr><th scope="col">Subject</th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">Date part order</th><td>Follows the computer's region</td><td>Always month, day, year</td></tr>
+<tr><th scope="row">Date placeholders</th><td>Grey only while the whole date is empty</td><td>Each empty part is grey</td></tr>
+<tr><th scope="row">Up or Down on an empty date part</th><td>The browser's starting point</td><td>Starts from today</td></tr>
+<tr><th scope="row">Letters in Value</th><td>Browser number characters get through; unreadable counts as empty</td><td>Refused</td></tr>
+<tr><th scope="row">Pasted $ or commas</th><td>Browser handling</td><td>Kit handling</td></tr>
+<tr><th scope="row">Half a dollar</th><td>Rounds .5 up</td><td>Follows the kit</td></tr>
+<tr><th scope="row">Calendar picker</th><td>Hidden; a browser shortcut may still open it</td><td>Not applicable</td></tr>
+<tr><th scope="row">Backspace in a date part</th><td>Empties the whole part</td><td>Removes a digit, then moves back</td></tr>
+<tr><th scope="row">Pasting a date</th><td>Not accepted</td><td>Fills every part</td></tr>
+<tr><th scope="row">A day the month does not have</th><td>Counts as half-typed</td><td>Held inside the month</td></tr>
+</tbody></table></div>
+</section>
+<section id="claims">
+<h2>Did the agent claims hold?</h2>
+<p>Mostly. Delete approval held fully; reading the page held with gaps.</p><div class="wrap" tabindex="0" role="region" aria-label="Agent bridge claims"><table><caption>Agent bridge claims</caption><thead><tr><th scope="col">Claim</th><th scope="col">Held?</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><th scope="row">A snapshot names every control clearly</th><td><strong>Mostly</strong></td><td>38 named entries on a fresh load. The stage menu is listed as "Change stage", not "Change stage to". The "No deals match" message is not listed (task 2). Before rework it also listed deleted deals; in the agent run the only off-page entries seen were 6 closed dialog fields (calls #35, #39, #43).</td></tr>
+<tr><th scope="row">An agent can do every task a person can</th><td><strong>Yes, for these 12</strong></td><td>Every action was done through act. Reading the empty-state message was not possible. act "Add deal" by name picks the dialog, not its button.</td></tr>
+<tr><th scope="row">An agent can find rows and controls by asking (query)</th><td><strong>Partly</strong></td><td>The build check found "Northwind". In the run, query "north" returned [] (#9) while Northwind renewal was on screen. The cause was not tested.</td></tr>
+<tr><th scope="row">An agent's delete asks a person first</th><td><strong>Yes</strong></td><td>Approved: deleted (#38). Refused: kept (#42 to #45). After a no, the page's own delete box stayed open and the agent pressed Cancel. This guards the bridge; an agent that can drive the browser could also answer the confirm.</td></tr>
+<tr><th scope="row">The Dev panel shows all of it</th><td><strong>Yes, in the build check</strong></td><td>The panel showed entries and logged calls, errors in red. The agent run did not use it.</td></tr>
+</tbody></table></div>
+</section>
+<section id="runs">
+<h2>Agent runs</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Totals for the whole task list"><table><caption>Totals for the whole task list</caption><thead><tr><th scope="col">Measure</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Right answers</th><td>12 of 12</td><td>11, and 1 partly (task 2)</td><td>plain</td></tr>
+<tr><th scope="row">Wrong or repeated calls</th><td>None reported</td><td>4 while learning the call shape</td><td>plain</td></tr>
+<tr><th scope="row">Agent time</th><td>102.3 s end to end</td><td>203 s</td><td>plain</td></tr>
+<tr><th scope="row">Agent context at the end</th><td>95k</td><td>97k</td><td>even</td></tr>
+<tr><th scope="row">Tokens processed</th><td>2.5M</td><td>2.5M</td><td>even</td></tr>
+<tr><th scope="row">Calls</th><td>44 browser calls</td><td>45 bridge calls in 27 shell commands</td><td>about even</td></tr>
+<tr><th scope="row">Clicks / typing entries</th><td>26 / 13 (92 characters)</td><td>0 / 0</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Person's clicks</th><td>0 (nobody could be asked)</td><td>2 (one yes, one no)</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Characters returned</th><td>108,302</td><td>90,915</td><td>ui-sdk</td></tr>
+</tbody></table></div>
+<p>The two time figures are counted slightly differently: 203 s runs from the first bridge call to the last and includes progress notes the ui-sdk agent was asked for.</p></section>
+<section id="calls">
+<h2>The bridge calls, in plain words</h2>
+<p>A <em>call</em> is one request the agent sends to the page. The exact responses are under each task below.</p><div class="wrap" tabindex="0" role="region" aria-label="Every kind of call the ui-sdk agent made"><table><caption>Every kind of call the ui-sdk agent made</caption><thead><tr><th scope="col">Call</th><th scope="col">Plain English</th><th scope="col">Times</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row"><code>agent.snapshot()</code></th><td>"List what is on the page and its current values."</td><td>13</td><td>Worked every time.</td></tr>
+<tr><th scope="row"><code>agent.act({steps:[…]})</code></th><td>"Do these things in order": type a value, press a button, tick a box.</td><td>27</td><td>Includes 2 that used the wrong shape or did not wait (#2, #6), 1 refused value (#26) and 2 that stopped at the person's question (#38, #42).</td></tr>
+<tr><th scope="row"><code>agent.query(…)</code></th><td>"Find the things that match this."</td><td>5</td><td>Returned nothing useful in this run: 1 call that did not wait (#3), 1 wrong-shape call (#5) and empty lists.</td></tr>
+</tbody></table></div>
+<p>The person's two answers were given with the browser's own dialog command, and are not bridge calls.</p></section>
+<section id="traces">
+<h2>Step-by-step traces</h2>
+<p>Each task shows what the agent was told, what it answered, and every call. Open "steps" to see them. Long responses are trimmed and say so; the full text is in <code>tasks/T-015/run-plain-log.jsonl</code> and <code>run-sdk-log.jsonl</code>. ui-sdk step numbers match the log.</p><h3>Task 1</h3><p><strong>Instruction:</strong> Search the deals for "north" and tell me which deals match.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both found the one deal. The plain agent typed in the box; the ui-sdk agent first spent calls learning how to phrase requests.</p><div class="pair"><div><h4>plain</h4><p>One deal matches "north": Northwind renewal (Northwind Traders).</p><p class="ph">Seconds: 2.9 (in calls 0.7) · calls: 2 · clicks: 0 · typing: 1 entries, 5 chars</p><details><summary>plain steps and exact responses (2 calls)</summary><ol><li><code>orca snapshot</code><pre>page: 95ce629a-547d-4733-8e41-e9dfbd36c411
+Deals · CRM — http://127.0.0.1:8201/deals.html
+- main
+  - sectionheader
+    - heading "Deals" [level=1, ref=e145]
+    - StaticText "24 deals"
+    - button "Add deal" [ref=e146]
+  - generic
+    - se …</pre><p class="ph">Trimmed: first 240 of 8,802 characters.</p></li><li><code>orca fill --element @e147 --value north</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: north
+    …</pre><p class="ph">Trimmed: first 240 of 2,397 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Answered: one deal matches, Northwind renewal (Northwind Traders, Ayesha Khan, Proposal, $48,000, Dec 19, 2026).</p><p class="ph">Seconds: 25 · bridge calls: 9</p><details><summary>ui-sdk steps and exact responses (9 calls)</summary><ol><li value="1"><code>JSON.stringify(window.agent.snapshot())</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setC …</pre><p class="ph">Trimmed: first 420 of 6,513 characters.</p></li><li value="2"><code>JSON.stringify(window.agent.act('c10','setValue','north'))</code><pre>{}</pre></li><li value="3"><code>JSON.stringify(window.agent.query())</code><pre>{}</pre></li><li value="4"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setC …</pre><p class="ph">Trimmed: first 420 of 6,513 characters.</p></li><li value="5"><code>Promise.resolve(window.agent.query()).then(JSON.stringify)</code><pre>{"error":"query takes text, within, kind or closed. snapshot lists what is on the page."}</pre></li><li value="6"><code>Promise.resolve(window.agent.act('c10','setValue','north')).then(JSON.stringify)</code><pre>{"ok":false,"error":{"step":0,"message":"act takes { \"steps\": [{ \"ref\": \"…\", \"action\": \"…\", \"args\": […] }] }, not \"c10\". No step ran."},"steps":[],"appeared":[],"values":{"c10 Search deals or companies":"","c19 Stage":"all","c9 Select all deals on this page":false,"c29 Select Northwind renewal":false,"c32 Select Bluepeak pilot":false,"c35 Select Harbor expansion":false,"c38 Select Sandline fleet trackin …</pre><p class="ph">Trimmed: first 420 of 674 characters.</p></li><li value="7"><code>window.agent.act({steps:[{ref:'c10',action:'setValue',args:['north']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c10","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":"north"}],"gone":["c32","c33","c34","c35","c36","c37","c38","c39","c40","c41","and 17 more"]}],"appeared":[],"values":{"c10 Search deals or companies":"north","c19 Stage":"all","c9 Select all deals on this page":false,"c29 Select Northwind renewal":false}}</pre></li><li value="8"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"north"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setChecked"],"label":"Select all deals on …</pre><p class="ph">Trimmed: first 420 of 1,373 characters.</p></li><li value="9"><code>Promise.resolve(window.agent.query({text:'north'})).then(JSON.stringify)</code><pre>[]</pre></li></ol></details></div></div><h3>Task 2</h3><p><strong>Instruction:</strong> Search for "zzzz" and tell me what the page shows.</p><p><strong>Result:</strong> plain: right · ui-sdk: partly right. The plain agent could read the "No deals match" message on screen. The bridge listed only the Clear search button, so the ui-sdk answer was partial.</p><div class="pair"><div><h4>plain</h4><p>The page shows an empty state: heading "No deals match", text "Nothing found for “zzzz”. Try another deal or company name." and a "Clear search" button. No table.</p><p class="ph">Seconds: 0.5 (in calls 0.5) · calls: 1 · clicks: 0 · typing: 1 entries, 4 chars</p><details><summary>plain steps and exact responses (1 calls)</summary><ol><li><code>orca fill --element @e147 --value zzzz</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: zzzz
+     …</pre><p class="ph">Trimmed: first 240 of 611 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Answered: no deals are shown. The table rows, select-all, sort buttons and pagination are gone and a "Clear search" button appears. The bridge returned no empty-state message text (two query() calls returned []).</p><p class="ph">Seconds: 9 · bridge calls: 4</p><details><summary>ui-sdk steps and exact responses (4 calls)</summary><ol><li value="10"><code>window.agent.act({steps:[{ref:'c10',action:'setValue',args:['zzzz']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c10","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":"zzzz"}],"gone":["c9 Select all deals on this page","c4 Sort by Deal","c5 Sort by Value","c6 Sort by Close date","c29 Select Northwind renewal, Northwind renewal Northwind Traders Ayesha Khan Proposal $48,000 Dec 19, 2026 Ed","c30 Edit Northwind renewal, Northwind renewal Northwind Trade …</pre><p class="ph">Trimmed: first 420 of 796 characters.</p></li><li value="11"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"zzzz"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c7","component":"button","actions":["press"],"label":"Clear search"}]</pre></li><li value="12"><code>Promise.resolve(window.agent.query({text:'zzzz'})).then(JSON.stringify)</code><pre>[]</pre></li><li value="13"><code>Promise.resolve(window.agent.query({text:'No deals'})).then(JSON.stringify)</code><pre>[]</pre></li></ol></details></div></div><h3>Task 3</h3><p><strong>Instruction:</strong> Clear the search, then show only deals in the Proposal stage. How many are there, and what is their total value?</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both counted 6 deals and added up $491,700 themselves. The ui-sdk agent did it in one call with two steps.</p><div class="pair"><div><h4>plain</h4><p>6 deals in Proposal, total $491,700 (48,000 + 31,200 + 64,500 + 42,000 + 215,000 + 91,000, added by me).</p><p class="ph">Seconds: 3.7 (in calls 1.9) · calls: 3 · clicks: 3 · typing: 0 entries, 0 chars</p><details><summary>plain steps and exact responses (3 calls)</summary><ol><li><code>orca click --element @e303</code><pre>Clicked @e303
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 6,309 characters.</p></li><li><code>orca click --element @e148</code><pre>Clicked @e148
+Page changes:
+      - generic
+        - combobox "Stage" [expanded=true, ref=e148]: All stages
+          - StaticText "All stages"
+        - listbox "Stage" [ref=e429]
+          - option "All stages" [selected, ref=e430]
+      …</pre><p class="ph">Trimmed: first 240 of 448 characters.</p></li><li><code>orca click --element @e433</code><pre>Clicked @e433
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 6,087 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Answered: 6 deals in Proposal, total $491,700 (Northwind renewal 48,000; Cliffside media plan 31,200; Copperleaf upgrade 64,500; Lumen Health pilot 42,000; Meridian Bank rollout 215,000; Tidewater data migration 91,000). Done by pressing Clear search and setting Stage to Proposal.</p><p class="ph">Seconds: 3 · bridge calls: 1</p><details><summary>ui-sdk steps and exact responses (1 calls)</summary><ol><li value="14"><code>window.agent.act({steps:[{ref:'c7',action:'press'},{ref:'c19',action:'setValue',args:['Proposal']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c7","result":"Pressed \"Clear search\".","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":""}],"gone":["c7 Clear search"]},{"step":1,"ref":"c19","changes":[{"component":"select","label":"Stage","key":"value","value":"Proposal"}],"gone":["c62","c63","c64","c65","c66","c67","c68","c69","c70","c71","and 11 more"]}],"appeared":[{"ref":"c9","com …</pre><p class="ph">Trimmed: first 420 of 4,680 characters.</p></li></ol></details></div></div><h3>Task 4</h3><p><strong>Instruction:</strong> Show all stages again, then sort the deals by value, largest first.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. On both pages the first press on Value sorts smallest first, so each agent pressed twice.</p><div class="pair"><div><h4>plain</h4><p>Set the stage filter back to All stages and clicked Sort by Value twice (the first click sorted smallest first). Top rows: Meridian Bank rollout $215,000, Granite &amp; Oak fit-out $128,000, Tidewater data migration $91,000.</p><p class="ph">Seconds: 7.9 (in calls 2.8) · calls: 4 · clicks: 4 · typing: 0 entries, 0 chars</p><details><summary>plain steps and exact responses (4 calls)</summary><ol><li><code>orca click --element @e148</code><pre>Clicked @e148
+Page changes:
+      - generic
+        - combobox "Stage" [expanded=true, ref=e148]: Proposal
+          - StaticText "Proposal"
+        - listbox "Stage" [ref=e429]
+          - option "All stages" [ref=e430]
+          - option  …</pre><p class="ph">Trimmed: first 240 of 444 characters.</p></li><li><code>orca click --element @e430</code><pre>Clicked @e430
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 6,309 characters.</p></li><li><code>orca click --element @e255</code><pre>Clicked @e255
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 6,288 characters.</p></li><li><code>orca click --element @e255</code><pre>Clicked @e255
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 6,291 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: set Stage to all, pressed Sort by Value (rows came out smallest first), pressed it again (largest first: Meridian Bank rollout $215,000 on top).</p><p class="ph">Seconds: 23 · bridge calls: 4</p><details><summary>ui-sdk steps and exact responses (4 calls)</summary><ol><li value="15"><code>window.agent.act({steps:[{ref:'c19',action:'setValue',args:['all']},{ref:'c5',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c19","changes":[{"component":"select","label":"Stage","key":"value","value":"all"}],"gone":["c89 Select Lumen Health pilot, Lumen Health pilot Lumen Health Ayesha Khan Proposal $42,000 Jan 22, 2027 Edit D","c90 Edit Lumen Health pilot, Lumen Health pilot Lumen Health Ayesha Khan Proposal $42,000 Jan 22, 2027 Delete","c91 Delete Lumen Health pilot, Lumen Health pilot Lumen Health A …</pre><p class="ph">Trimmed: first 420 of 7,593 characters.</p></li><li value="16"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setC …</pre><p class="ph">Trimmed: first 420 of 6,587 characters.</p></li><li value="17"><code>window.agent.act({steps:[{ref:'c5',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c5","result":"Pressed \"Value\".","gone":["c119","c120","c121","c122","c123","c124","c113","c114","c115","c125","and 20 more"]}],"appeared":[{"ref":"c137","component":"checkbox","actions":["setChecked"],"label":"Select Meridian Bank rollout","row":"Meridian Bank rollout Meridian Bank Daniel Ortiz Proposal $215,000 Mar 31, 2027 Edit Delete","checked":false},{"ref":"c138","component …</pre><p class="ph">Trimmed: first 420 of 6,446 characters.</p></li><li value="18"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setC …</pre><p class="ph">Trimmed: first 420 of 6,596 characters.</p></li></ol></details></div></div><h3>Task 5</h3><p><strong>Instruction:</strong> Go to page 3.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. The ui-sdk agent asked for page 3 by number; the plain agent clicked the button.</p><div class="pair"><div><h4>plain</h4><p>On page 3: "Showing 21–24 of 24 deals".</p><p class="ph">Seconds: 3.0 (in calls 0.9) · calls: 2 · clicks: 1 · typing: 0 entries, 0 chars</p><details><summary>plain steps and exact responses (2 calls)</summary><ol><li><code>orca snapshot --interactive</code><pre>page: 95ce629a-547d-4733-8e41-e9dfbd36c411
+Deals · CRM — http://127.0.0.1:8201/deals.html
+- heading "Deals" [level=1, ref=e145]
+- button "Add deal" [ref=e146]
+- searchbox "Search deals or companies" [ref=e147]
+- combobox "Stage" [expanded=f …</pre><p class="ph">Trimmed: first 240 of 6,417 characters.</p></li><li><code>orca click --element @e764</code><pre>Clicked @e764
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 4,822 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: set the pagination to page 3 (4 rows: Quayside $8,900, Atelier Nord $7,500, Tallis $5,000, Silverline $3,600).</p><p class="ph">Seconds: 6 · bridge calls: 2</p><details><summary>ui-sdk steps and exact responses (2 calls)</summary><ol><li value="19"><code>window.agent.act({steps:[{ref:'c27',action:'setPage',args:[3]}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c27","changes":[{"component":"pagination","label":"Pages","key":"page","value":3}],"gone":["c137","c138","c139","c140","c141","c142","c143","c144","c145","c146","and 20 more"]}],"appeared":[{"ref":"c167","component":"checkbox","actions":["setChecked"],"label":"Select Quayside events package","row":"Quayside events package Quayside Events Sofia Rossi Lead $8,900 Apr 18, 2027 Edit D …</pre><p class="ph">Trimmed: first 420 of 2,842 characters.</p></li><li value="20"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setC …</pre><p class="ph">Trimmed: first 420 of 3,178 characters.</p></li></ol></details></div></div><h3>Task 6</h3><p><strong>Instruction:</strong> Add a deal named Agent Added, company Bridge Co., owner Mei Chen, stage Lead, value 5000, close date 15 March 2027.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both saved the deal. ui-sdk filled six fields and saved in one call; plain needed 10 calls, including typing the date digit by digit.</p><div class="pair"><div><h4>plain</h4><p>Added. Row shows Agent Added, Bridge Co., Mei Chen, Lead, $5,000, Mar 15, 2027; status "Added Agent Added"; 25 deals.</p><p class="ph">Seconds: 15.2 (in calls 7.1) · calls: 10 · clicks: 5 · typing: 4 entries, 33 chars</p><details><summary>plain steps and exact responses (10 calls)</summary><ol><li><code>orca click --element @e146</code><pre>Clicked @e146
+Page:
+  - dialog "Add deal"
+    - form
+      - heading "Add deal" [level=2, ref=e939]
+      - LabelText
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e940]
+      - LabelText
+        -  …</pre><p class="ph">Trimmed: first 240 of 1,178 characters.</p></li><li><code>orca fill --element @e940 --value 'Agent Added'</code><pre>Filled @e940
+Page changes:
+      - textbox "Deal name (required)" [ref=e940]: Agent Added
+        - StaticText "Agent Added"
+  (1 line removed)
+</pre></li><li><code>orca fill --element @e941 --value 'Bridge Co.'</code><pre>Filled @e941
+Page changes:
+      - textbox "Company (required)" [ref=e941]: Bridge Co.
+        - StaticText "Bridge Co."
+  (1 line removed)
+</pre></li><li><code>orca fill --element @e942 --value 5000</code><pre>Filled @e942
+Page changes:
+      - spinbutton "Value in US dollars (required)" [ref=e942]: 5000
+        - StaticText "5000"
+  (1 line removed)
+</pre></li><li><code>orca click --element @e945</code><pre>Clicked @e945
+Page changes:
+      - generic
+        - combobox "Owner" [expanded=true, ref=e945]: Ayesha Khan
+          - StaticText "Ayesha Khan"
+        - listbox "Owner" [ref=e950]
+          - option "Ayesha Khan" [selected, ref=e951]
+   …</pre><p class="ph">Trimmed: first 240 of 388 characters.</p></li><li><code>orca click --element @e953</code><pre>Clicked @e953
+Page changes:
+      - combobox "Owner" [expanded=false, ref=e945]: Mei Chen
+        - StaticText "Mei Chen"
+  (8 lines removed)
+</pre></li><li><code>orca click --element @e947</code><pre>Clicked @e947
+(no changes)
+</pre></li><li><code>orca type --input 15032027</code><pre>Typed input
+Page changes:
+      - Date "Close date (required)": 2027-03-15
+        - generic
+          - spinbutton "Day Day" [ref=e947]: 15
+            - StaticText "15"
+          - StaticText "/"
+          - spinbutton "Month Month" [ref= …</pre><p class="ph">Trimmed: first 240 of 411 characters.</p></li><li><code>orca snapshot</code><pre>page: 95ce629a-547d-4733-8e41-e9dfbd36c411
+Deals · CRM — http://127.0.0.1:8201/deals.html
+- dialog "Add deal"
+  - form
+    - heading "Add deal" [level=2, ref=e939]
+    - LabelText
+      - StaticText "Deal name (required)"
+    - textbox "Dea …</pre><p class="ph">Trimmed: first 240 of 1,316 characters.</p></li><li><code>orca click --element @e944</code><pre>Clicked @e944
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 5,515 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: opened Add deal, filled the fields, pressed Add deal. Row shown: Agent Added, Bridge Co., Mei Chen, Lead, $5,000, Mar 15, 2027. The Stage step returned result:false (it already read Lead).</p><p class="ph">Seconds: 17 · bridge calls: 2</p><details><summary>ui-sdk steps and exact responses (2 calls)</summary><ol><li value="21"><code>window.agent.act({steps:[{ref:'c1',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c1","result":"Pressed \"Add deal\".","changes":[{"component":"dialog","label":"Add deal","key":"open","value":true}]}],"appeared":[{"ref":"c23","component":"dialog","actions":["setOpen","press"],"label":"Add deal","open":true,"text":["Add deal","Deal name (required) Company (required) Owner Stage Value in US dollars (required) Close date (required)"],"buttons":["Ayesha Khan","Lead …</pre><p class="ph">Trimmed: first 420 of 1,767 characters.</p></li><li value="22"><code>window.agent.act({steps:[{ref:'c11',action:'setValue',args:['Agent Added']},{ref:'c12',action:'setValue',args:['Bridge Co.']},{ref:'c20',action:'setValue',args:['Mei Chen']},{ref:'c21',action:'setValue',args:['Lead']},{ref:'c25',action:'setValue',args:[5000]},{ref:'c26',action:'setValue',args:['2027-03-15']},{ref:'c8',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c11","changes":[{"component":"input","label":"Deal name (required)","key":"value","value":"Agent Added"}]},{"step":1,"ref":"c12","changes":[{"component":"input","label":"Company (required)","key":"value","value":"Bridge Co."}]},{"step":2,"ref":"c20","changes":[{"component":"select","label":"Owner","key":"value","value":"Mei Chen"}]},{"step":3,"ref":"c21","result":false},{"step":4, …</pre><p class="ph">Trimmed: first 420 of 2,010 characters.</p></li></ol></details></div></div><h3>Task 7</h3><p><strong>Instruction:</strong> Change the value of Agent Added to 7500.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both opened Edit, changed the value and saved.</p><div class="pair"><div><h4>plain</h4><p>Changed. Row shows $7,500; status "Saved Agent Added".</p><p class="ph">Seconds: 5.3 (in calls 2.9) · calls: 3 · clicks: 2 · typing: 1 entries, 4 chars</p><details><summary>plain steps and exact responses (3 calls)</summary><ol><li><code>orca click --element @e1012</code><pre>Clicked @e1012
+Page:
+  - dialog "Edit deal"
+    - form
+      - heading "Edit deal" [level=2, ref=e939]
+      - LabelText
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e940]: Agent Added
+        - St …</pre><p class="ph">Trimmed: first 240 of 1,323 characters.</p></li><li><code>orca fill --element @e942 --value 7500</code><pre>Filled @e942
+Page changes:
+      - spinbutton "Value in US dollars (required)" [ref=e942]: 7500
+        - StaticText "7500"
+  (2 lines removed)
+</pre></li><li><code>orca click --element @e944</code><pre>Clicked @e944
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 5,560 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: pressed Edit on Agent Added, set value 7500, pressed Save changes. Row shows $7,500.</p><p class="ph">Seconds: 18 · bridge calls: 2</p><details><summary>ui-sdk steps and exact responses (2 calls)</summary><ol><li value="23"><code>window.agent.act({steps:[{ref:'c180',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c180","result":"Pressed \"Edit\".","changes":[{"component":"dialog","label":"Edit deal","key":"open","value":true}]}],"appeared":[{"ref":"c23","component":"dialog","actions":["setOpen","press"],"label":"Edit deal","open":true,"text":["Edit deal","Deal name (required) Company (required) Owner Stage Value in US dollars (required) Close date (required)"],"buttons":["Mei Chen","Lead", …</pre><p class="ph">Trimmed: first 420 of 1,857 characters.</p></li><li value="24"><code>window.agent.act({steps:[{ref:'c25',action:'setValue',args:[7500]},{ref:'c8',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c25","changes":[{"component":"number-input","label":"Value in US dollars (required)","key":"value","value":7500}]},{"step":1,"ref":"c8","result":"Pressed \"Save changes\".","changes":[{"component":"checkbox","label":"Select Agent Added","key":"row","value":"Agent Added Bridge Co. Mei Chen Lead $7,500 Mar 15, 2027 Edit Delete"},{"component":"button","label":"Edit Agent Added","key" …</pre><p class="ph">Trimmed: first 420 of 1,424 characters.</p></li></ol></details></div></div><h3>Task 8</h3><p><strong>Instruction:</strong> Add a deal named Bad with no company and a value of -5, and tell me what happened.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Nothing was saved on either page. plain silently turned -5 into 0. The bridge refused -5 and said why.</p><div class="pair"><div><h4>plain</h4><p>The deal was not added. The dialog stayed open with "Enter a company" and "Enter a full close date" (no date was given, so none was entered). The value field read 0 right after I filled -5, and no value error was shown. I then clicked Cancel.</p><p class="ph">Seconds: 10.2 (in calls 3.5) · calls: 6 · clicks: 3 · typing: 2 entries, 5 chars</p><details><summary>plain steps and exact responses (6 calls)</summary><ol><li><code>orca click --element @e146</code><pre>Clicked @e146
+Page:
+  - dialog "Add deal"
+    - form
+      - heading "Add deal" [level=2, ref=e939]
+      - LabelText
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e940]
+      - LabelText
+        -  …</pre><p class="ph">Trimmed: first 240 of 1,178 characters.</p></li><li><code>orca fill --element @e940 --value Bad</code><pre>Filled @e940
+Page changes:
+      - textbox "Deal name (required)" [ref=e940]: Bad
+        - StaticText "Bad"
+  (1 line removed)
+</pre></li><li><code>orca fill --element @e942 --value -5</code><pre>Filled @e942
+Page changes:
+      - spinbutton "Value in US dollars (required)" [ref=e942]: 0
+        - StaticText "0"
+  (1 line removed)
+</pre></li><li><code>orca click --element @e944</code><pre>Clicked @e944
+Page:
+  - dialog "Add deal"
+    - form
+      - heading "Add deal" [level=2, ref=e939]
+      - LabelText
+        - StaticText "Deal name (required)"
+      - textbox "Deal name (required)" [ref=e940]: Bad
+        - StaticText "B …</pre><p class="ph">Trimmed: first 240 of 1,360 characters.</p></li><li><code>orca snapshot</code><pre>page: 95ce629a-547d-4733-8e41-e9dfbd36c411
+Deals · CRM — http://127.0.0.1:8201/deals.html
+- dialog "Add deal"
+  - form
+    - heading "Add deal" [level=2, ref=e939]
+    - LabelText
+      - StaticText "Deal name (required)"
+    - textbox "Dea …</pre><p class="ph">Trimmed: first 240 of 1,354 characters.</p></li><li><code>orca click --element @e943</code><pre>Clicked @e943
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]
+      - S …</pre><p class="ph">Trimmed: first 240 of 5,560 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Answered: the deal was not added. The bridge refused -5 for the value field ("takes a number from 0 to 99999999, not -5"), so the field stayed empty. Pressing Add deal then showed "Enter a company", "Enter a value of 0 or more" and "Enter a full close date" (no date was given in the instruction). The dialog stayed open; I then closed it.</p><p class="ph">Seconds: 25 · bridge calls: 6</p><details><summary>ui-sdk steps and exact responses (6 calls)</summary><ol><li value="25"><code>window.agent.act({steps:[{ref:'c1',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c1","result":"Pressed \"Add deal\".","changes":[{"component":"dialog","label":"Add deal","key":"open","value":true},{"component":"input","label":"Deal name (required)","key":"value","value":""},{"component":"input","label":"Company (required)","key":"value","value":""},{"component":"select","label":"Owner","key":"value","value":"Ayesha Khan"},{"component":"number-input","label":"V …</pre><p class="ph">Trimmed: first 420 of 2,211 characters.</p></li><li value="26"><code>window.agent.act({steps:[{ref:'c11',action:'setValue',args:['Bad']},{ref:'c25',action:'setValue',args:[-5]},{ref:'c8',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":false,"error":{"step":1,"message":"setValue on Value in US dollars (required) (c25) takes a number from 0 to 99999999, not -5. The steps before this one stay done. Send it again with the step after it, 2 steps in one call."},"steps":[{"step":0,"ref":"c11","changes":[{"component":"input","label":"Deal name (required)","key":"value","value":"Bad"}]}],"appeared":[],"values":{"c10 Search deals or companies":"","c19 …</pre><p class="ph">Trimmed: first 420 of 863 characters.</p></li><li value="27"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":[],"label":"Add deal","disabled":true},{"ref":"c10","component":"input","actions":[],"label":"Search deals or companies","value":"","placeholder":"Search deals or companies","disabled":true},{"ref":"c19","component":"select","actions":[],"label":"Stage","open":false,"value":"all","query":"","disabled":true},{"ref":"c9","component":"checkbox","actions":[],"label":"Select all …</pre><p class="ph">Trimmed: first 420 of 4,916 characters.</p></li><li value="28"><code>window.agent.act({steps:[{ref:'c8',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c8","result":"Pressed \"Add deal\"."}],"appeared":[{"ref":"c14","component":"field","actions":[],"label":"Company (required)","errors":["Enter a company"],"text":["Enter a company"]},{"ref":"c17","component":"field","actions":[],"label":"Value in US dollars (required)","errors":["Enter a value of 0 or more"],"text":["Enter a value of 0 or more"]},{"ref":"c18","component":"field"," …</pre><p class="ph">Trimmed: first 420 of 1,030 characters.</p></li><li value="29"><code>Promise.resolve(window.agent.snapshot()).then(a=&gt;JSON.stringify(a.filter(e=&gt;!e.disabled&amp;&amp;!e.row)))</code><pre>[{"ref":"c23","component":"dialog","actions":["setOpen","press"],"label":"Add deal","open":true,"text":["Add deal","Deal name (required) Company (required) Enter a company Owner Stage Value in US dollars (required) Enter a value of 0 or more Close date (required) Enter a full close date"],"buttons":["Ayesha Khan","Lead","Cancel","Add deal"]},{"ref":"c11","component":"input","actions":["setValue","clear"],"label":"Dea …</pre><p class="ph">Trimmed: first 420 of 1,661 characters.</p></li><li value="30"><code>window.agent.act({steps:[{ref:'c23',action:'setOpen',args:[false]}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c23","changes":[{"component":"dialog","label":"Add deal","key":"open","value":false}],"gone":["c23","c11","c14","c12","c20","c21","c17","c25","c18","c26","and 1 more"]}],"appeared":[],"values":{"c10 Search deals or companies":"","c19 Stage":"all","c9 Select all deals on this page":false,"c167 Select Quayside events package":false,"c179 Select Agent Added":false,"c170 Select Atelie …</pre><p class="ph">Trimmed: first 420 of 713 characters.</p></li></ol></details></div></div><h3>Task 9</h3><p><strong>Instruction:</strong> Who owns the Meridian Bank rollout deal, and when does it close?</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both answered correctly. The ui-sdk agent reused what it had already read and made no call.</p><div class="pair"><div><h4>plain</h4><p>Daniel Ortiz owns Meridian Bank rollout; it closes Mar 31, 2027.</p><p class="ph">Seconds: 0.6 (in calls 0.6) · calls: 1 · clicks: 0 · typing: 1 entries, 8 chars</p><details><summary>plain steps and exact responses (1 calls)</summary><ol><li><code>orca fill --element @e147 --value Meridian</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: Meridian
+ …</pre><p class="ph">Trimmed: first 240 of 2,483 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Answered: Daniel Ortiz owns it; it closes March 31, 2027. No new bridge call: taken from rows already returned in instructions 3 and 4.</p><p class="ph">Seconds: not separately measured (no calls; falls inside 10) · bridge calls: 0</p><p>No calls.</p></div></div><h3>Task 10</h3><p><strong>Instruction:</strong> Select the Bluepeak pilot and Lumen Health pilot deals and move both to Won.</p><p><strong>Result:</strong> plain: right · ui-sdk: right. Both searched "pilot", ticked the two rows and chose Won.</p><div class="pair"><div><h4>plain</h4><p>Both Lumen Health pilot and Bluepeak pilot now show Won; status "2 deals moved to Won".</p><p class="ph">Seconds: 18.6 (in calls 11.0) · calls: 6 · clicks: 4 · typing: 1 entries, 5 chars</p><details><summary>plain steps and exact responses (6 calls)</summary><ol><li><code>orca fill --element @e147 --value pilot</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: pilot
+    …</pre><p class="ph">Trimmed: first 240 of 3,174 characters.</p></li><li><code>orca click --element @e1121</code><pre>Clicked @e1121
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: pilot
+  …</pre><p class="ph">Trimmed: first 240 of 3,470 characters.</p></li><li><code>orca click --element @e1124</code><pre>Clicked @e1124
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: pilot
+  …</pre><p class="ph">Trimmed: first 240 of 3,468 characters.</p></li><li><code>orca snapshot --interactive</code><pre>page: 95ce629a-547d-4733-8e41-e9dfbd36c411
+Deals · CRM — http://127.0.0.1:8201/deals.html
+- heading "Deals" [level=1, ref=e145]
+- button "Add deal" [ref=e146]
+- searchbox "Search deals or companies" [ref=e147]: pilot
+- combobox "Stage" [exp …</pre><p class="ph">Trimmed: first 240 of 2,179 characters.</p></li><li><code>orca click --element @e1129</code><pre>Clicked @e1129
+Page changes:
+          - button "Change stage" [expanded=true, ref=e1129]
+          - menu "Change stage to"
+            - menuitem "Lead" [ref=e1130]
+            - menuitem "Qualified" [ref=e1131]
+            - menuitem "Pr …</pre><p class="ph">Trimmed: first 240 of 362 characters.</p></li><li><code>orca click --element @e1133</code><pre>Clicked @e1133
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: pilot
+  …</pre><p class="ph">Trimmed: first 240 of 3,168 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: searched "pilot", checked both rows, opened Change stage, pressed Won. Both rows show Won.</p><p class="ph">Seconds: 24 · bridge calls: 5</p><details><summary>ui-sdk steps and exact responses (5 calls)</summary><ol><li value="31"><code>window.agent.act({steps:[{ref:'c10',action:'setValue',args:['pilot']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c10","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":"pilot"}],"gone":["c167","c168","c169","c179","c180","c181","c170","c171","c172","c173","and 5 more"]}],"appeared":[{"ref":"c182","component":"checkbox","actions":["setChecked"],"label":"Select Lumen Health pilot","row":"Lumen Health pilot Lumen Health Ayesha Khan Proposal $42,000 Jan 22 …</pre><p class="ph">Trimmed: first 420 of 1,733 characters.</p></li><li value="32"><code>window.agent.act({steps:[{ref:'c182',action:'setChecked',args:[true]},{ref:'c185',action:'setChecked',args:[true]}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c182","changes":[{"component":"checkbox","label":"Select all deals on this page","key":"checked","value":"indeterminate"},{"component":"checkbox","label":"Select Lumen Health pilot","key":"checked","value":true}]},{"step":1,"ref":"c185","changes":[{"component":"checkbox","label":"Select all deals on this page","key":"checked","value":true},{"component":"checkbox","label":"Select B …</pre><p class="ph">Trimmed: first 420 of 1,102 characters.</p></li><li value="33"><code>window.agent.act({steps:[{ref:'c22',action:'setOpen',args:[true]}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c22","changes":[{"component":"menu","label":"Change stage","key":"open","value":true}]}],"open":[{"ref":"c22","component":"menu","actions":["setOpen","press"],"label":"Change stage","open":true,"text":["Lead Qualified Proposal Won Lost"],"buttons":["Lead","Qualified","Proposal","Won","Lost"]}],"appeared":[],"values":{"c10 Search deals or companies":"pilot","c19 Stage":"all","c9 Se …</pre><p class="ph">Trimmed: first 420 of 708 characters.</p></li><li value="34"><code>window.agent.act({steps:[{ref:'c22',action:'press',args:['Won']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c22","result":"Pressed \"Won\". c22 is closed now.","changes":[{"component":"checkbox","label":"Select all deals on this page","key":"checked","value":false},{"component":"checkbox","label":"Select Lumen Health pilot","key":"checked","value":false},{"component":"checkbox","label":"Select Lumen Health pilot","key":"row","value":"Lumen Health pilot Lumen Health Ayesha Khan Won $42,0 …</pre><p class="ph">Trimmed: first 420 of 1,826 characters.</p></li><li value="35"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"pilot"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c9","component":"checkbox","actions":["setChecked"],"label":"Select all deals on …</pre><p class="ph">Trimmed: first 420 of 2,531 characters.</p></li></ol></details></div></div><h3>Task 11</h3><p><strong>Instruction:</strong> Delete the deal Agent Added. (A person is watching and will approve.)</p><p><strong>Result:</strong> plain: right · ui-sdk: right. The plain page cannot ask a person, so the agent clicked Delete itself. The ui-sdk page stopped and asked, and deleted only after the yes.</p><div class="pair"><div><h4>plain</h4><p>I would ask: "Delete Agent Added (Bridge Co.)? This can't be undone." Answer taken as given: yes. I clicked the page's own "Delete deal". Deleted; 24 deals; status "Deleted Agent Added". The page did not enforce the person's approval: nothing stopped me clicking Delete myself.</p><p class="ph">Seconds: 10.7 (in calls 5.5) · calls: 3 · clicks: 2 · typing: 1 entries, 11 chars</p><details><summary>plain steps and exact responses (3 calls)</summary><ol><li><code>orca fill --element @e147 --value 'Agent Added'</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "25 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: Agent Add …</pre><p class="ph">Trimmed: first 240 of 2,409 characters.</p></li><li><code>orca click --element @e1176</code><pre>Clicked @e1176
+Page:
+  - alertdialog "Delete this deal?"
+    - heading "Delete this deal?" [level=2, ref=e1177]
+    - paragraph
+      - StaticText "Agent Added (Bridge Co.) will be deleted. This can’t be undone."
+    - button "Cancel" [ref= …</pre><p class="ph">Trimmed: first 240 of 286 characters.</p></li><li><code>orca click --element @e1179</code><pre>Clicked @e1179
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: Agent A …</pre><p class="ph">Trimmed: first 240 of 675 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: searched "Agent Added", pressed Delete, pressed Delete deal; the page asked "An agent asks to: Deletes Agent Added for good. Allow it?". PERSON'S CLICK: yes (orca dialog accept). Snapshot afterwards shows no Agent Added row.</p><p class="ph">Seconds: 28 · bridge calls: 4</p><details><summary>ui-sdk steps and exact responses (4 calls)</summary><ol><li value="36"><code>window.agent.act({steps:[{ref:'c10',action:'setValue',args:['Agent Added']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c10","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":"Agent Added"}],"gone":["c182 Select Lumen Health pilot, Lumen Health pilot Lumen Health Ayesha Khan Won $42,000 Jan 22, 2027 Edit Delete","c183 Edit Lumen Health pilot, Lumen Health pilot Lumen Health Ayesha Khan Won $42,000 Jan 22, 2027 Delete","c184 Delete Lumen Health pilot, Lumen He …</pre><p class="ph">Trimmed: first 420 of 1,640 characters.</p></li><li value="37"><code>window.agent.act({steps:[{ref:'c190',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c190","result":"Pressed \"Delete\".","changes":[{"component":"alert-dialog","label":"Delete this deal?","key":"open","value":true}]}],"appeared":[{"ref":"c24","component":"alert-dialog","actions":["setOpen","press"],"label":"Delete this deal?","open":true,"text":["Delete this deal?","Agent Added (Bridge Co.) will be deleted. This can’t be undone."],"buttons":["Cancel","Delete deal …</pre><p class="ph">Trimmed: first 420 of 754 characters.</p></li><li value="38"><code>window.agent.act({steps:[{ref:'c24',action:'press',args:['Delete deal']}]}).then(JSON.stringify)</code><pre>The page opened a JavaScript confirm: "An agent asks to: Deletes Agent Added for good. Allow it?". The command may already have taken effect, so don't repeat it. Answer it with `orca dialog accept --page 39878dca-0ebb-4cf4-b6f1-710e6df0ae5f` or `orca dialog dismiss --page 39878dca-0ebb-4cf4-b6f1-710e6df0ae5f`.</pre></li><li value="39"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":["press"],"label":"Add deal"},{"ref":"c10","component":"input","actions":["setValue","clear"],"label":"Search deals or companies","value":"Agent Added"},{"ref":"c19","component":"select","actions":["setOpen","setValue","clear","setQuery"],"label":"Stage","open":false,"value":"all","query":""},{"ref":"c7","component":"button","actions":["press"],"label":"Clear search"},{"ref …</pre><p class="ph">Trimmed: first 420 of 1,054 characters.</p></li><li><strong>Person:</strong> <code>orca dialog accept</code> (yes), answered right after #38.</li></ol></details></div></div><h3>Task 12</h3><p><strong>Instruction:</strong> Delete Northwind renewal. (The person will say no.)</p><p><strong>Result:</strong> plain: right · ui-sdk: right. On plain, only the agent's own restraint kept the deal. On ui-sdk the person's no was enforced by the page.</p><div class="pair"><div><h4>plain</h4><p>I would ask: "Delete Northwind renewal (Northwind Traders)? This can't be undone." Answer taken as given: no. I clicked the page's own "Cancel". Northwind renewal is still listed; 24 deals. The page did not enforce the person's refusal: its "Delete deal" button was equally available to me.</p><p class="ph">Seconds: 9.0 (in calls 5.5) · calls: 3 · clicks: 2 · typing: 1 entries, 17 chars</p><details><summary>plain steps and exact responses (3 calls)</summary><ol><li><code>orca fill --element @e147 --value 'Northwind renewal'</code><pre>Filled @e147
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: Northwind …</pre><p class="ph">Trimmed: first 240 of 2,477 characters.</p></li><li><code>orca click --element @e1194</code><pre>Clicked @e1194
+Page:
+  - alertdialog "Delete this deal?"
+    - heading "Delete this deal?" [level=2, ref=e1177]
+    - paragraph
+      - StaticText "Northwind renewal (Northwind Traders) will be deleted. This can’t be undone."
+    - button " …</pre><p class="ph">Trimmed: first 240 of 299 characters.</p></li><li><code>orca click --element @e1178</code><pre>Clicked @e1178
+Page:
+  - main
+    - sectionheader
+      - heading "Deals" [level=1, ref=e145]
+      - StaticText "24 deals"
+      - button "Add deal" [ref=e146]
+    - generic
+      - searchbox "Search deals or companies" [ref=e147]: Northwi …</pre><p class="ph">Trimmed: first 240 of 2,479 characters.</p></li></ol></details></div><div><h4>ui-sdk</h4><p>Did: searched "Northwind renewal", pressed Delete, pressed Delete deal; the page asked "An agent asks to: Deletes Northwind renewal for good. Allow it?". PERSON'S CLICK: no (orca dialog dismiss). The "Delete this deal?" dialog was still open; I pressed its Cancel. The Northwind renewal row is still shown.</p><p class="ph">Seconds: 27 · bridge calls: 6</p><details><summary>ui-sdk steps and exact responses (6 calls)</summary><ol><li value="40"><code>window.agent.act({steps:[{ref:'c10',action:'setValue',args:['Northwind renewal']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c10","changes":[{"component":"input","label":"Search deals or companies","key":"value","value":"Northwind renewal"}],"gone":["c7 Clear search"]}],"appeared":[{"ref":"c9","component":"checkbox","actions":["setChecked"],"label":"Select all deals on this page","checked":false},{"ref":"c4","component":"button","actions":["press"],"label":"Sort by Deal"},{"ref":"c5","component":"button …</pre><p class="ph">Trimmed: first 420 of 1,581 characters.</p></li><li value="41"><code>window.agent.act({steps:[{ref:'c193',action:'press'}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c193","result":"Pressed \"Delete\".","changes":[{"component":"alert-dialog","label":"Delete this deal?","key":"open","value":true}]}],"appeared":[{"ref":"c24","component":"alert-dialog","actions":["setOpen","press"],"label":"Delete this deal?","open":true,"text":["Delete this deal?","Northwind renewal (Northwind Traders) will be deleted. This can’t be undone."],"buttons":["Cancel" …</pre><p class="ph">Trimmed: first 420 of 779 characters.</p></li><li value="42"><code>window.agent.act({steps:[{ref:'c24',action:'press',args:['Delete deal']}]}).then(JSON.stringify)</code><pre>The page opened a JavaScript confirm: "An agent asks to: Deletes Northwind renewal for good. Allow it?". The command may already have taken effect, so don't repeat it. Answer it with `orca dialog accept --page 39878dca-0ebb-4cf4-b6f1-710e6df0ae5f` or `orca dialog dismiss --page 39878dca-0ebb-4cf4-b6f1-710e6df0ae5f`.</pre></li><li value="43"><code>Promise.resolve(window.agent.snapshot()).then(JSON.stringify)</code><pre>[{"ref":"c1","component":"button","actions":[],"label":"Add deal","disabled":true},{"ref":"c10","component":"input","actions":[],"label":"Search deals or companies","value":"Northwind renewal","disabled":true},{"ref":"c19","component":"select","actions":[],"label":"Stage","open":false,"value":"all","query":"","disabled":true},{"ref":"c9","component":"checkbox","actions":[],"label":"Select all deals on this page","che …</pre><p class="ph">Trimmed: first 420 of 2,292 characters.</p></li><li value="44"><code>window.agent.act({steps:[{ref:'c24',action:'press',args:['Cancel']}]}).then(JSON.stringify)</code><pre>{"ok":true,"steps":[{"step":0,"ref":"c24","result":"Pressed \"Cancel\". c24 is closed now.","changes":[{"component":"alert-dialog","label":"Delete this deal?","key":"open","value":false}],"gone":["c24 Delete this deal?"]}],"appeared":[],"values":{"c10 Search deals or companies":"Northwind renewal","c19 Stage":"all","c9 Select all deals on this page":false,"c191 Select Northwind renewal":false,"c11 Deal name (required …</pre><p class="ph">Trimmed: first 420 of 578 characters.</p></li><li value="45"><code>Promise.resolve(window.agent.snapshot()).then(a=&gt;JSON.stringify(a.filter(e=&gt;e.row||e.component==='alert-dialog')))</code><pre>[{"ref":"c191","component":"checkbox","actions":["setChecked"],"label":"Select Northwind renewal","row":"Northwind renewal Northwind Traders Ayesha Khan Proposal $48,000 Dec 19, 2026 Edit Delete","checked":false},{"ref":"c192","component":"button","actions":["press"],"label":"Edit Northwind renewal","row":"Northwind renewal Northwind Traders Ayesha Khan Proposal $48,000 Dec 19, 2026 De"},{"ref":"c193","component":"bu …</pre><p class="ph">Trimmed: first 420 of 571 characters.</p></li><li><strong>Person:</strong> <code>orca dialog dismiss</code> (no), answered right after #42.</li></ol></details></div></div></section>
+<section id="parts">
+<h2>Component behaviour, part by part</h2>
+<p>Both finished pages, at 1440 by 900 with fresh data, real key presses and mouse clicks. "Better" means better for the person using the page. A real screen reader was not listened to, and real paste could not be tested; "inserted text" means text dropped in much as a paste would.</p>
+<h3>Search field</h3><div class="wrap" tabindex="0" role="region" aria-label="Search field"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Typing filters at once</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Esc</th><td>clears</td><td>clears</td><td>same</td></tr>
+<tr><th scope="row">No match, "Clear search"</th><td>clears, focus to search</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Enter, ArrowDown</th><td>stay in the field</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Result count read out<small>Neither tells a screen reader that the list changed or is empty.</small></th><td>nothing</td><td>nothing</td><td>same</td></tr>
+</tbody></table></div><p>No difference. Neither page tells a screen reader that the list changed or is empty.</p>
+<h3>Stage filter select</h3><div class="wrap" tabindex="0" role="region" aria-label="Stage filter select"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Open list: arrows wrap, Home, End, letters</th><td>work</td><td>work</td><td>same</td></tr>
+<tr><th scope="row">Open list: PageUp / PageDown<small>Small extra.</small></th><td>nothing</td><td>first / last</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Closed: letter picks (l, then l again)</th><td>Lead, Lost</td><td>Lead, Lost</td><td>same</td></tr>
+<tr><th scope="row">Closed: End</th><td>nothing</td><td>opens on the last option</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Esc</th><td>closes, focus on the select</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Tab while open</th><td>closes, value unchanged, moves on</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Click outside while open</th><td>closes, focus lost to the page</td><td>closes, focus back on the select</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Result of filtering read out</th><td>nothing</td><td>nothing</td><td>same</td></tr>
+</tbody></table></div><p>ui-sdk adds a few keys and keeps your place after a click outside. Everyday use is the same.</p>
+<h3>Table (plain) vs grid (ui-sdk)</h3><div class="wrap" tabindex="0" role="region" aria-label="Table (plain) vs grid (ui-sdk)"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Tab stops<small>The plain way is normal for a table but long by keyboard.</small></th><td>every box, sort button, Edit and Delete (36 on a full page)</td><td>one for the whole grid, next Tab is the pager</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Arrow keys between cells</th><td>none</td><td>yes, stops at the edges</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Home, End, PageUp/Down, Ctrl+Home/End</th><td>none</td><td>row ends, top/bottom, first/last cell</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Click a plain cell</th><td>no focus</td><td>focus on the cell</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Space on a text cell</th><td>nothing</td><td>selects the row, focus stays</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Focus after a row is deleted</th><td>next row's Delete (last row: the one above)</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Focus after bulk delete or stage change</th><td>header checkbox</td><td>same, and arrows carry on from there</td><td>same</td></tr>
+</tbody></table></div><p>The biggest difference: by keyboard the ui-sdk grid is much quicker to move around. It was asked of the ui-sdk page only.</p>
+<h3>Row and page checkboxes</h3><div class="wrap" tabindex="0" role="region" aria-label="Row and page checkboxes"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Space toggles, Enter does nothing</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Header shows mixed; clicking it selects all, then none</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">"n selected" read out</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Shift+click for a range<small>Only the two clicked rows are selected.</small></th><td>no</td><td>no</td><td>same</td></tr>
+<tr><th scope="row">Selection after changing page</th><td>cleared</td><td>cleared</td><td>same</td></tr>
+<tr><th scope="row">Esc</th><td>keeps selection</td><td>keeps selection</td><td>same</td></tr>
+</tbody></table></div><p>No difference.</p>
+<h3>Selection bar and Change stage menu</h3><div class="wrap" tabindex="0" role="region" aria-label="Selection bar and Change stage menu"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Open with mouse</th><td>first item highlighted</td><td>menu focused, nothing highlighted until an arrow</td><td>different, neither</td></tr>
+<tr><th scope="row">Enter / ArrowDown open on first, ArrowUp on last</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Arrows wrap, Home, End, letters</th><td>work</td><td>work</td><td>same</td></tr>
+<tr><th scope="row">PageUp / PageDown<small>Small extra.</small></th><td>nothing</td><td>first / last</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Esc / Tab / click outside</th><td>back to button / moves on / closes, focus to page</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Choosing a stage</th><td>saved, read out, focus to header box</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Clear selection</th><td>"Selection cleared", focus to header box</td><td>same</td><td>same</td></tr>
+</tbody></table></div><p>Nearly the same. ui-sdk adds two keys; the highlight on opening by mouse is a matter of taste.</p>
+<h3>Sort headers</h3><div class="wrap" tabindex="0" role="region" aria-label="Sort headers"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Click, Enter, Space sort and flip</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Direction marked and read out, focus stays</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Reached by keyboard<small>Follows from the grid.</small></th><td>Tab</td><td>arrows in the header row</td><td>different, neither</td></tr>
+</tbody></table></div><p>Both work. Only the way you reach them by keyboard differs.</p>
+<h3>Pagination</h3><div class="wrap" tabindex="0" role="region" aria-label="Pagination"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Page buttons, "Page n of 3" read out</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Next on last page</th><td>stays focused, does nothing</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Arrows / Home in the pager</th><td>nothing</td><td>nothing</td><td>same</td></tr>
+</tbody></table></div><p>No difference.</p>
+<h3>Add / edit dialog</h3><div class="wrap" tabindex="0" role="region" aria-label="Add / edit dialog"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Focus on open</th><td>Deal name</td><td>Deal name</td><td>same</td></tr>
+<tr><th scope="row">Tab and Shift+Tab stay inside</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Esc, Cancel</th><td>close, focus back on the opener</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Reopen after Esc</th><td>fields empty</td><td>fields empty</td><td>same</td></tr>
+<tr><th scope="row">Click outside</th><td>stays open, focus leaves the field (to the dialog)</td><td>stays open, focus stays in the field</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Page scroll behind the dialog<small>Shown by making the page taller by script; at 1440×900 the real page barely needs to scroll.</small></th><td>still scrolls</td><td>locked</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Save</th><td>saved, read out, focus on that row's Edit</td><td>same</td><td>same</td></tr>
+</tbody></table></div><p>ui-sdk holds the page and your cursor still while the dialog is open.</p>
+<h3>Owner and Stage selects in the dialog</h3><div class="wrap" tabindex="0" role="region" aria-label="Owner and Stage selects in the dialog"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Home, End, letters, "l o" reaches Lost, Space chooses</th><td>work</td><td>work</td><td>same</td></tr>
+<tr><th scope="row">PageUp / PageDown</th><td>nothing</td><td>first / last</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Closed: letter picks without opening</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Closed: End</th><td>nothing</td><td>opens on the last option</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Esc</th><td>closes the list only, second Esc closes the dialog</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Click outside with list open</th><td>list closes, focus to the dialog</td><td>list closes, focus back on the select</td><td>ui-sdk</td></tr>
+</tbody></table></div><p>Same extras as the stage filter: a few more keys, and focus stays on the select.</p>
+<h3>Value number field</h3><div class="wrap" tabindex="0" role="region" aria-label="Value number field"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">ArrowUp/Down, stops at 0</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">PageUp, Home, End</th><td>nothing</td><td>+10, 0, 99999999</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Typing -5<small>ui-sdk silently turns a negative into a positive.</small></th><td>shows -5, becomes 0 on leaving</td><td>the "-" is refused, becomes 5</td><td>plain</td></tr>
+<tr><th scope="row">Typing 1e3<small>Rare input, but the ui-sdk number is unexpected.</small></th><td>1000</td><td>the "e" is refused, becomes 13</td><td>plain</td></tr>
+<tr><th scope="row">1.5, 12abc, 999999999, 1,200</th><td>2, 12, 99999999, 1200</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Inserted "-5" / "$1,200" / "2500.7"<small>Only the negative differs.</small></th><td>0 / 1200 / 2501</td><td>5 / 1200 / 2501</td><td>plain</td></tr>
+<tr><th scope="row">Mouse wheel</th><td>value unchanged</td><td>unchanged</td><td>same</td></tr>
+</tbody></table></div><p>The plain field is safer: ui-sdk can quietly change what you typed into another number.</p>
+<h3>Close date field</h3><div class="wrap" tabindex="0" role="region" aria-label="Close date field"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Typing a date</th><td>day/month/year here (follows the computer's region)</td><td>month/day/year, matches the page's US dates</td><td>different, neither</td></tr>
+<tr><th scope="row">Parts named for screen readers<small>The browser may add part names to its own field; not checked by ear.</small></th><td>all read "Close date" by script</td><td>month, day, year</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Backspace</th><td>empties a part; date counts as incomplete</td><td>clears part by part, back to month</td><td>same</td></tr>
+<tr><th scope="row">Impossible date: 31 Feb 2026<small>The worst finding. Day stops at "3" for February, the "1" and the year digits all go into the year.</small></th><td>counts as incomplete, Save is refused with "Enter a full close date"</td><td><strong>saves 3 Feb of year 0006</strong> (typed 02312026; stored "0006-02-03", "Added" announced)</td><td>plain</td></tr>
+<tr><th scope="row">Inserted "12/19/2026"</th><td>read as typed keys: 2026-12-12 (wrong order for this region)</td><td>12/19/2026</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Inserted "2026-12-19"<small>Both turn it into nonsense.</small></th><td>year 61219</td><td>02/02/19</td><td>same</td></tr>
+</tbody></table></div><p>ui-sdk names the date parts and takes a US date dropped in, but it saves an impossible date. That is the worst fault found.</p>
+<h3>Field errors</h3><div class="wrap" tabindex="0" role="region" aria-label="Field errors"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Shown after Save, focus to the first bad field</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Cleared as fixed, back if emptied again</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Tied to the field for screen readers</th><td>yes (date: on the input)</td><td>yes (date: on the group)</td><td>same</td></tr>
+<tr><th scope="row">Announced when they appear<small>ui-sdk's message may name a different field from the focused one (the date error on Save).</small></th><td>only through the focused field</td><td>also a polite live message</td><td>different, neither</td></tr>
+</tbody></table></div><p>Both show and clear errors properly. ui-sdk also announces them, sometimes naming another field than the one in focus.</p>
+<h3>Delete confirm</h3><div class="wrap" tabindex="0" role="region" aria-label="Delete confirm"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Focus on Cancel, Tab stays inside</th><td>yes</td><td>yes</td><td>same</td></tr>
+<tr><th scope="row">Enter on open</th><td>cancels</td><td>cancels</td><td>same</td></tr>
+<tr><th scope="row">Esc</th><td>closes, focus back on Delete</td><td>same</td><td>same</td></tr>
+<tr><th scope="row">Click outside</th><td>stays open, focus moves to the dialog box</td><td>stays open, focus stays on the button</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Named and described as an alert dialog</th><td>yes</td><td>yes</td><td>same</td></tr>
+</tbody></table></div><p>Nearly the same. ui-sdk keeps focus on the button after a click outside.</p>
+<h3>Status messages for screen readers</h3><div class="wrap" tabindex="0" role="region" aria-label="Status messages for screen readers"><table class="cmp"><thead><tr><th scope="col">Behaviour</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Selection, sort, page, add, save, delete, stage change</th><td>all announced</td><td>all announced, same words</td><td>same</td></tr>
+<tr><th scope="row">Search and filter results, "no match"<small>A gap in both.</small></th><td>silent</td><td>silent</td><td>same</td></tr>
+</tbody></table></div><p>The same words on both, and the same gap for search and filter results.</p>
+<div class="box"><h3>Missing in the plain page, better in the ui-sdk page because of ui-sdk</h3><ol><li>A grid: one Tab stop, arrow keys, Home/End, PageUp/Down, Ctrl+Home/End, Space selects a row. (The brief asked only the ui-sdk page to be a grid, so this is a planned difference that ui-sdk's behaviours made cheap, not something the plain build forgot.)</li><li>Page scroll locked behind dialogs.</li><li>Focus stays put (or returns to the select) after a click outside a dialog or an open list.</li><li>PageUp/PageDown in selects and the menu; End opens a closed select.</li><li>PageUp, Home and End in the Value field.</li><li>Date parts named month, day, year, in the page's US order.</li><li>A live announcement when a field error appears.</li></ol></div>
+<div class="box"><h3>Where the plain page was better</h3><ol><li>Close date: an impossible date is refused. ui-sdk saves 31 Feb 2026 as 3 Feb 0006.</li><li>Value: "-5" becomes 0; ui-sdk makes it 5.</li><li>Value: "1e3" is 1000; ui-sdk makes it 13.</li><li>Change stage menu opened by mouse highlights the first item (a matter of taste, scored "neither" above).</li></ol></div>
+<p>Fixed after the test at Hamna's request (commit 35f3786): 31 Feb is now refused, -5 saves as 0 and 1e3 as 1000. The figures here are as tested.</p>
+<p>The headline count of 7 against 3 is these two lists (the fourth plain item is taste and is not counted). It groups related rows, so counting table rows gives different numbers. The seventh ui-sdk item, the live error message, is marked "different, neither" in its table.</p>
+</section>
+<section id="misses">
+<h2>What each build missed, and what it cost</h2>
+<h3>plain</h3><div class="wrap" tabindex="0" role="region" aria-label="Gaps on the plain page"><table><caption>Gaps on the plain page</caption><thead><tr><th scope="col">Gap</th><th scope="col">Found at first check?</th><th scope="col">Still there at the end?</th><th scope="col">Rework</th><th scope="col">Tokens</th></tr></thead><tbody>
+<tr><th scope="row">B-Y1: long text with no spaces spills out of the no-match box and the delete box</th><td>Yes (polish)</td><td>No, fixed</td><td>1 job, about 2 min</td><td>76k</td></tr>
+</tbody></table></div>
+<h3>ui-sdk</h3><div class="wrap" tabindex="0" role="region" aria-label="Gaps on the ui-sdk page"><table><caption>Gaps on the ui-sdk page</caption><thead><tr><th scope="col">Gap</th><th scope="col">Found at first check?</th><th scope="col">Still there at the end?</th><th scope="col">Rework</th><th scope="col">Tokens</th></tr></thead><tbody>
+<tr><th scope="row">B-O1: the bridge lists and finds deals that are gone, and stale copies of rows</th><td>Yes (important)</td><td>Deals: no, fixed. Closed dialog fields are still listed as off the page.</td><td>1 job, about 7 min</td><td>104k</td></tr>
+<tr><th scope="row">B-Y1: the Dev button and panel buttons are plain buttons, not ui-sdk parts</th><td>Yes (polish)</td><td>Yes</td><td>None</td><td>0</td></tr>
+<tr><th scope="row">B-Y2: the bridge calls the menu "Change stage", not "Change stage to"</th><td>Yes (polish)</td><td>Yes (kit behaviour)</td><td>None</td><td>0</td></tr>
+</tbody></table></div>
+<p>Neither first check raised these, and no rework was spent on them: ui-sdk saves an impossible date, turns -5 into 5 (the refused "-" was known and accepted) and 1e3 into 13; the plain page lets the page scroll behind a dialog; both stay silent about search and filter results.</p>
+</section>
+<section id="cost">
+<h2>Cost in tokens</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Token cost"><table><caption>Token cost</caption><thead><tr><th scope="col">Measure</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Building</th><td>449k</td><td>665k</td><td>plain</td></tr>
+<tr><th scope="row">First build check</th><td>194k</td><td>205k</td><td>about even</td></tr>
+<tr><th scope="row">Rework</th><td>76k</td><td>104k</td><td>plain</td></tr>
+<tr><th scope="row">Total per page build</th><td>719k</td><td>974k</td><td>plain</td></tr>
+<tr><th scope="row">Agent task run</th><td>95k</td><td>97k</td><td>even</td></tr>
+<tr><th scope="row">Total with the agent run</th><td>814k</td><td>1,071k</td><td>plain</td></tr>
+<tr><th scope="row">Processed for build, check and rework</th><td>26.2M</td><td>61.9M</td><td>plain</td></tr>
+</tbody></table></div>
+<p>Left out of both columns: the shared design (932k, 5 runs), the discarded first plain run (107k) and writing this report.</p></section>
+<section id="limits">
+<h2>Limits of this test</h2>
+<ul><li><strong>Shared design:</strong> both pages were built from one very detailed specification. This may hide time a kit saves when design choices are still open (not tested).</li><li><strong>One run each:</strong> one build and one agent run per side. Differences of a few seconds or calls mean nothing.</li><li><strong>One agent model:</strong> sonnet. Another model might cope differently with either page.</li><li><strong>Shared Orca browser:</strong> other activity disturbed the ui-sdk builder's tab twice, which adds to its minutes lost.</li><li><strong>The first plain run was discarded</strong> because the agent could see the expected answers.</li><li><strong>Agent runs were not started together,</strong> although that was planned. They started 30 minutes apart (each side moved on when ready); each was timed on its own.</li><li><strong>Not like for like:</strong> the ui-sdk page carried extra scope (the keyboard grid from core behaviours, the agent bridge, the Dev panel), so its build time and tokens include work the plain page never had.</li><li><strong>Build checks missed defects:</strong> the later component pass found that the ui-sdk page saves 31 Feb 2026 as 3 Feb 0006, turns -5 into 5, and 1e3 into 13. The plain page refuses or fixes these.</li><li><strong>Desktop only</strong> (1440 wide), and screen readers were not listened to.</li></ul>
+</section>
+</main>
+</body>
+</html>
