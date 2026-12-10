@@ -1,0 +1,156 @@
+# contacts · calendar-open · web · light · 1440x900
+Taken: 2026-12-10 14:34 PKT · http://localhost:8103/contacts.html · Orca browser tab faad61d8-28ea-46f4-8d4d-967ec76b9be9 · rework 1
+
+## How it was reached
+Reload on the 28 samples. Click Add contact (focus in Name). Typed Nadia Rahman, Tab, Cedar Bay Hotels, Tab, nadia.rahman@cedarbay.com, then Tab x7 (Owner, Status, Phone, month, day, year, calendar button) and Enter on the calendar button. Last contacted empty.
+
+## Structure (orca snapshot --selector "#dlg")
+page: faad61d8-28ea-46f4-8d4d-967ec76b9be9
+Contacts · CRM — http://localhost:8103/contacts.html
+- dialog "Add contact"
+  - form
+    - heading "Add contact" [level=2, ref=e4288]
+    - LabelText
+      - StaticText "Name (required)"
+    - textbox "Name (required)" [ref=e4289]: Nadia Rahman
+      - StaticText "Nadia Rahman"
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e4290]: Cedar Bay Hotels
+      - StaticText "Cedar Bay Hotels"
+    - LabelText
+      - StaticText "Email (required)"
+    - textbox "Email (required)" [ref=e4291]: nadia.rahman@cedarbay.com
+      - StaticText "nadia.rahman@cedarbay.com"
+    - StaticText "Owner"
+    - combobox "Owner Ayesha Khan" [expanded=false, ref=e4295]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Status"
+    - combobox "Status Lead" [expanded=false, ref=e4296]: Lead
+      - StaticText "Lead"
+    - LabelText
+      - StaticText "Phone"
+    - textbox "Phone" [ref=e4292]
+    - StaticText "Last contacted"
+    - group "Last contacted"
+      - spinbutton "month" [ref=e4297]: 0
+        - StaticText "mm"
+      - spinbutton "day" [ref=e4298]: 0
+        - StaticText "dd"
+      - spinbutton "year" [ref=e4299]: 0
+        - StaticText "yyyy"
+      - button "Choose date" [expanded=true, ref=e4300]
+    - dialog "Choose date"
+      - button "Previous month" [ref=e4301]
+      - heading "December 2026" [level=2, ref=e4302]
+      - button "Next month" [disabled, ref=e4303]
+      - grid "December 2026"
+        - row "Sunday Monday Tuesday Wednesday Thursday Friday Saturday"
+          - columnheader "Sunday" [ref=e4304]
+            - StaticText "Su"
+          - columnheader "Monday" [ref=e4305]
+            - StaticText "Mo"
+          - columnheader "Tuesday" [ref=e4306]
+            - StaticText "Tu"
+          - columnheader "Wednesday" [ref=e4307]
+            - StaticText "We"
+          - columnheader "Thursday" [ref=e4308]
+            - StaticText "Th"
+          - columnheader "Friday" [ref=e4309]
+            - StaticText "Fr"
+          - columnheader "Saturday" [ref=e4310]
+            - StaticText "Sa"
+        - rowgroup
+          - row "Tuesday, December 1, 2026 Wednesday, December 2, 2026 Thursday, December 3, 2026 Friday, December 4, 2026 Saturday, December 5, 2026"
+            - gridcell [ref=e4311]
+            - gridcell [ref=e4312]
+            - gridcell "Tuesday, December 1, 2026" [ref=e4313] clickable [cursor:pointer]
+              - StaticText "1"
+            - gridcell "Wednesday, December 2, 2026" [ref=e4314] clickable [cursor:pointer]
+              - StaticText "2"
+            - gridcell "Thursday, December 3, 2026" [ref=e4315] clickable [cursor:pointer]
+              - StaticText "3"
+            - gridcell "Friday, December 4, 2026" [ref=e4316] clickable [cursor:pointer]
+              - StaticText "4"
+            - gridcell "Saturday, December 5, 2026" [ref=e4317] clickable [cursor:pointer]
+              - StaticText "5"
+          - row "Sunday, December 6, 2026 Monday, December 7, 2026 Tuesday, December 8, 2026 Wednesday, December 9, 2026 Thursday, December 10, 2026 Friday, December 11, 2026 Saturday, December 12, 2026"
+            - gridcell "Sunday, December 6, 2026" [ref=e4318] clickable [cursor:pointer]
+              - StaticText "6"
+            - gridcell "Monday, December 7, 2026" [ref=e4319] clickable [cursor:pointer]
+              - StaticText "7"
+            - gridcell "Tuesday, December 8, 2026" [ref=e4320] clickable [cursor:pointer]
+              - StaticText "8"
+            - gridcell "Wednesday, December 9, 2026" [ref=e4321] clickable [cursor:pointer]
+              - StaticText "9"
+            - gridcell "Thursday, December 10, 2026" [ref=e4322] clickable [cursor:pointer, tabindex]
+              - StaticText "10"
+            - gridcell "Friday, December 11, 2026" [disabled, ref=e4323]
+              - StaticText "11"
+            - gridcell "Saturday, December 12, 2026" [disabled, ref=e4324]
+              - StaticText "12"
+          - row "Sunday, December 13, 2026 Monday, December 14, 2026 Tuesday, December 15, 2026 Wednesday, December 16, 2026 Thursday, December 17, 2026 Friday, December 18, 2026 Saturday, December 19, 2026"
+            - gridcell "Sunday, December 13, 2026" [disabled, ref=e4325]
+              - StaticText "13"
+            - gridcell "Monday, December 14, 2026" [disabled, ref=e4326]
+              - StaticText "14"
+            - gridcell "Tuesday, December 15, 2026" [disabled, ref=e4327]
+              - StaticText "15"
+            - gridcell "Wednesday, December 16, 2026" [disabled, ref=e4328]
+              - StaticText "16"
+            - gridcell "Thursday, December 17, 2026" [disabled, ref=e4329]
+              - StaticText "17"
+            - gridcell "Friday, December 18, 2026" [disabled, ref=e4330]
+              - StaticText "18"
+            - gridcell "Saturday, December 19, 2026" [disabled, ref=e4331]
+              - StaticText "19"
+          - row "Sunday, December 20, 2026 Monday, December 21, 2026 Tuesday, December 22, 2026 Wednesday, December 23, 2026 Thursday, December 24, 2026 Friday, December 25, 2026 Saturday, December 26, 2026"
+            - gridcell "Sunday, December 20, 2026" [disabled, ref=e4332]
+              - StaticText "20"
+            - gridcell "Monday, December 21, 2026" [disabled, ref=e4333]
+              - StaticText "21"
+            - gridcell "Tuesday, December 22, 2026" [disabled, ref=e4334]
+              - StaticText "22"
+            - gridcell "Wednesday, December 23, 2026" [disabled, ref=e4335]
+              - StaticText "23"
+            - gridcell "Thursday, December 24, 2026" [disabled, ref=e4336]
+              - StaticText "24"
+            - gridcell "Friday, December 25, 2026" [disabled, ref=e4337]
+              - StaticText "25"
+            - gridcell "Saturday, December 26, 2026" [disabled, ref=e4338]
+              - StaticText "26"
+          - row "Sunday, December 27, 2026 Monday, December 28, 2026 Tuesday, December 29, 2026 Wednesday, December 30, 2026 Thursday, December 31, 2026"
+            - gridcell "Sunday, December 27, 2026" [disabled, ref=e4339]
+              - StaticText "27"
+            - gridcell "Monday, December 28, 2026" [disabled, ref=e4340]
+              - StaticText "28"
+            - gridcell "Tuesday, December 29, 2026" [disabled, ref=e4341]
+              - StaticText "29"
+            - gridcell "Wednesday, December 30, 2026" [disabled, ref=e4342]
+              - StaticText "30"
+            - gridcell "Thursday, December 31, 2026" [disabled, ref=e4343]
+              - StaticText "31"
+            - gridcell [ref=e4344]
+            - gridcell [ref=e4345]
+    - button "Cancel" [ref=e4293]
+    - button "Add contact" [ref=e4294]
+
+## Values and faults (computed)
+date box: "mm / dd / yyyy" · box 728,553 248x40 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 8px · radius 6px · border 1px solid rgb(138, 138, 138) · cursor text
+part month: "mm" · box 737,559 34x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext Empty · invalid null
+part day: "dd" · box 779.3,559 34x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext Empty · invalid null
+part year: "yyyy" · box 821.7,559 48x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext Empty · invalid null
+calendar button: box 941,559 28x28 · color rgb(102, 102, 102) · bg rgb(236, 238, 242) · font 15px/22.5px w400 · pad 0px · radius 4px · border none · cursor pointer · name "Choose date" · expanded true · glyph 947,565 16x16 stroke rgb(102, 102, 102)
+date error: box 0,0 0x0 · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · radius 0px · border none · display none · cursor auto
+calendar: "December 2026 Su Mo Tu We Th Fr Sa 1 2 3 4 5 6 7 8 9 10 11 1" · box 698,597 278x270 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 12px · radius 8px · border 1px solid rgb(227, 227, 227) · cursor auto · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px · maxHeight 295px · scroll 0px · role dialog "Choose date"
+heading: "December 2026" · box 779.1,612.8 115.7x22.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px · radius 0px · border none · cursor auto · H2 live polite
+Previous month: box 711,610 28x28 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 4px · border none · cursor pointer · disabled false · chevron rgb(102, 102, 102) matrix(-0.707107, 0.707107, -0.707107, -0.707107, 1, 0)
+Next month: box 935,610 28x28 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 4px · border none · cursor default · disabled true · chevron rgb(163, 163, 163) matrix(0.707107, -0.707107, 0.707107, 0.707107, -1, 0)
+weekday Su: "Su" · box 711,646 36x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w500 · pad 0px · radius 0px · border none · cursor auto · name "Sunday" · 7 weekdays
+grid: "December 2026" · weeks 5 · blanks 4 · disabled 21 · tab stop "Thursday, December 10, 2026"
+plain day: "1" · box 783,674 36x36 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 14px/21px w400 · pad 0px · radius 6px · border none · cursor pointer · "Tuesday, December 1, 2026"
+today: "10" · box 855,710 36x36 · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 14px/21px w700 · pad 0px · radius 6px · border none · outline 2px solid rgb(43, 89, 195) off 1px · cursor pointer · dot 4pxx4px rgb(43, 89, 195) bottom 4px
+selected: (none)
+first disabled: "11" · box 891,710 36x36 · color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14px/21px w400 · pad 0px · radius 6px · border none · cursor default
+focus: Thursday, December 10, 2026 · box 855,710 36x36 · :focus-visible true · hasFocus true · outline 2px solid rgb(43, 89, 195) off 1px · bg rgba(0, 0, 0, 0)
+faults: none

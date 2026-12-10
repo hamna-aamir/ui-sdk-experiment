@@ -1,0 +1,41 @@
+# contacts · status-filter-open · web · light · 1440x900
+Taken: 2026-12-10 12:56 PKT · http://localhost:8103/contacts.html · Orca browser tab a52cfad1-c5f3-4215-9c44-5299c48fe94d
+
+## How it was reached
+Fresh load (storage cleared, reload, viewport 1440x900), pointer parked at x 700 y 850. Real key presses: Tab x3 (Add contact, search, Status filter), ArrowDown (opens it, All statuses highlighted), ArrowDown x3 (Lead, Prospect, Customer). Focus look: read live with OS focus (hasFocus true): focus stays on the trigger (ring 2px --accent, offset 1px), aria-activedescendant points at Customer, which has the --accent fill.
+
+## Structure (orca snapshot --selector "#toolbar")
+page: a52cfad1-c5f3-4215-9c44-5299c48fe94d
+Contacts · CRM — http://localhost:8103/contacts.html
+- generic
+  - searchbox "Search name, company or email" [ref=e1543]
+  - StaticText "Status"
+  - generic
+    - combobox "Status All statuses" [expanded=true, ref=e1544]: All statuses
+      - StaticText "All statuses"
+    - listbox "Status" [ref=e1684]
+      - option "All statuses" [selected, ref=e1685]
+      - option "Lead" [ref=e1686]
+      - option "Prospect" [ref=e1687]
+      - option "Customer" [ref=e1688]
+      - option "Inactive" [ref=e1689]
+  - StaticText "Owner"
+  - combobox "Owner All owners" [expanded=false, ref=e1545]: All owners
+    - StaticText "All owners"
+
+## Values (computed, one line per element)
+Status trigger (open, focused): "All statuses" · box 505,96 152x40 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(138, 138, 138) · outline 2px solid rgb(43, 89, 195) off 1px · cursor pointer
+chevron (open): box 636,113 9.9x9.9 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 0px · border right 1.5px rgb(102, 102, 102), bottom 1.5px rgb(102, 102, 102) · cursor pointer · transform matrix(-0.707107, -0.707107, 0.707107, -0.707107, 0, 2)
+list: "All statuses Lead Prospect Customer Inactive" · box 505,140 152x162.5 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 4px · radius 8px · border 1px solid rgb(227, 227, 227) · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px
+All statuses (chosen): "All statuses" · box 510,145 142x30.5 · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 4px 12px · radius 4px · border none · cursor pointer
+Lead: "Lead" · box 510,176 142x30.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 4px 12px · radius 4px · border none · cursor pointer
+Prospect: "Prospect" · box 510,206 142x30.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 4px 12px · radius 4px · border none · cursor pointer
+Customer (highlighted): "Customer" · box 510,237 142x30.5 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 4px 12px · radius 4px · border none · cursor pointer
+Inactive: "Inactive" · box 510,267 142x30.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 4px 12px · radius 4px · border none · cursor pointer
+
+## Faults
+faults: none
+truncated: none
+focus: div "All statuses" · hasFocus true · :focus-visible true
+focus rules that paint the active element on :focus-visible (read from the stylesheet):
+  :focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }

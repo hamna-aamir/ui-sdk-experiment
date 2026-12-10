@@ -1,0 +1,201 @@
+# contacts · sorted · web · light · 1440x900
+Taken: 2026-12-10 13:00 PKT · http://localhost:8103/contacts.html · Orca browser tab a52cfad1-c5f3-4215-9c44-5299c48fe94d
+
+## How it was reached
+Fresh load (storage cleared, reload, viewport 1440x900). Two real clicks on the "Last contacted" sort button (first ascending, second descending), pointer then moved to x 300 y 850. Focus stays on the sort button (mouse focus: Chromium does not set :focus-visible, so no ring and no ↕, as for any mouse press).
+
+## Structure (orca snapshot --selector "#grid")
+page: a52cfad1-c5f3-4215-9c44-5299c48fe94d
+Contacts · CRM — http://localhost:8103/contacts.html
+- grid "Contacts"
+  - rowgroup
+    - row "Select all contacts on this page Sort by Name Sort by Company Email Owner Status Sort by Last contacted Edit Delete"
+      - columnheader "Select all contacts on this page" [ref=e2712] clickable [cursor:pointer]
+        - checkbox "Select all contacts on this page" [checked=false, ref=e2811]
+      - columnheader "Sort by Name" [ref=e2713]
+        - button "Sort by Name" [ref=e2812]
+          - StaticText "Name"
+      - columnheader "Sort by Company" [ref=e2714]
+        - button "Sort by Company" [ref=e2813]
+          - StaticText "Company"
+      - columnheader "Email" [ref=e2715]
+      - columnheader "Owner" [ref=e2716]
+      - columnheader "Status" [ref=e2717]
+      - columnheader "Sort by Last contacted" [ref=e2718]
+        - button "Sort by Last contacted" [ref=e2814]
+          - StaticText "Last contacted"
+      - columnheader "Edit" [ref=e2719]
+        - StaticText "Edit"
+      - columnheader "Delete" [ref=e2720]
+        - StaticText "Delete"
+  - rowgroup
+    - row "Select Daniel Brooks Daniel Brooks Lumen Health daniel.brooks@lumenhealth.org Ayesha Khan Lead Dec 9, 2026 Edit Daniel Brooks Delete Daniel Brooks"
+      - gridcell "Select Daniel Brooks" [ref=e2975] clickable [cursor:pointer]
+        - checkbox "Select Daniel Brooks" [checked=false, ref=e3065]
+      - gridcell "Daniel Brooks" [ref=e2976]
+      - gridcell "Lumen Health" [ref=e2977]
+      - gridcell "daniel.brooks@lumenhealth.org" [ref=e2978]
+      - gridcell "Ayesha Khan" [ref=e2979]
+      - gridcell "Lead" [ref=e2980]
+      - gridcell "Dec 9, 2026" [ref=e2981]
+      - gridcell "Edit Daniel Brooks" [ref=e2982]
+        - button "Edit Daniel Brooks" [ref=e3066]
+          - StaticText "Edit"
+      - gridcell "Delete Daniel Brooks" [ref=e2983]
+        - button "Delete Daniel Brooks" [ref=e3067]
+          - StaticText "Delete"
+    - row "Select Sara Ahmed Sara Ahmed Harbor & Co. sara.ahmed@harborco.com Mei Chen Lead Dec 8, 2026 Edit Sara Ahmed Delete Sara Ahmed"
+      - gridcell "Select Sara Ahmed" [ref=e2984] clickable [cursor:pointer]
+        - checkbox "Select Sara Ahmed" [checked=false, ref=e3068]
+      - gridcell "Sara Ahmed" [ref=e2985]
+      - gridcell "Harbor & Co." [ref=e2986]
+      - gridcell "sara.ahmed@harborco.com" [ref=e2987]
+      - gridcell "Mei Chen" [ref=e2988]
+      - gridcell "Lead" [ref=e2989]
+      - gridcell "Dec 8, 2026" [ref=e2990]
+      - gridcell "Edit Sara Ahmed" [ref=e2991]
+        - button "Edit Sara Ahmed" [ref=e3069]
+          - StaticText "Edit"
+      - gridcell "Delete Sara Ahmed" [ref=e2992]
+        - button "Delete Sara Ahmed" [ref=e3070]
+          - StaticText "Delete"
+    - row "Select Olivia Bennett Olivia Bennett Northwind Traders olivia.bennett@northwind.com Ayesha Khan Customer Dec 4, 2026 Edit Olivia Bennett Delete Olivia Bennett"
+      - gridcell "Select Olivia Bennett" [ref=e2993] clickable [cursor:pointer]
+        - checkbox "Select Olivia Bennett" [checked=false, ref=e3071]
+      - gridcell "Olivia Bennett" [ref=e2994]
+      - gridcell "Northwind Traders" [ref=e2995]
+      - gridcell "olivia.bennett@northwind.com" [ref=e2996]
+      - gridcell "Ayesha Khan" [ref=e2997]
+      - gridcell "Customer" [ref=e2998]
+      - gridcell "Dec 4, 2026" [ref=e2999]
+      - gridcell "Edit Olivia Bennett" [ref=e3000]
+        - button "Edit Olivia Bennett" [ref=e3072]
+          - StaticText "Edit"
+      - gridcell "Delete Olivia Bennett" [ref=e3001]
+        - button "Delete Olivia Bennett" [ref=e3073]
+          - StaticText "Delete"
+    - row "Select Emma Novak Emma Novak Kestrel Aviation emma.novak@kestrelair.com Mei Chen Lead Dec 2, 2026 Edit Emma Novak Delete Emma Novak"
+      - gridcell "Select Emma Novak" [ref=e3002] clickable [cursor:pointer]
+        - checkbox "Select Emma Novak" [checked=false, ref=e3074]
+      - gridcell "Emma Novak" [ref=e3003]
+      - gridcell "Kestrel Aviation" [ref=e3004]
+      - gridcell "emma.novak@kestrelair.com" [ref=e3005]
+      - gridcell "Mei Chen" [ref=e3006]
+      - gridcell "Lead" [ref=e3007]
+      - gridcell "Dec 2, 2026" [ref=e3008]
+      - gridcell "Edit Emma Novak" [ref=e3009]
+        - button "Edit Emma Novak" [ref=e3075]
+          - StaticText "Edit"
+      - gridcell "Delete Emma Novak" [ref=e3010]
+        - button "Delete Emma Novak" [ref=e3076]
+          - StaticText "Delete"
+    - row "Select Grace Okafor Grace Okafor Copperleaf Software grace.okafor@copperleaf.io Daniel Ortiz Prospect Dec 1, 2026 Edit Grace Okafor Delete Grace Okafor"
+      - gridcell "Select Grace Okafor" [ref=e3011] clickable [cursor:pointer]
+        - checkbox "Select Grace Okafor" [checked=false, ref=e3077]
+      - gridcell "Grace Okafor" [ref=e3012]
+      - gridcell "Copperleaf Software" [ref=e3013]
+      - gridcell "grace.okafor@copperleaf.io" [ref=e3014]
+      - gridcell "Daniel Ortiz" [ref=e3015]
+      - gridcell "Prospect" [ref=e3016]
+      - gridcell "Dec 1, 2026" [ref=e3017]
+      - gridcell "Edit Grace Okafor" [ref=e3018]
+        - button "Edit Grace Okafor" [ref=e3078]
+          - StaticText "Edit"
+      - gridcell "Delete Grace Okafor" [ref=e3019]
+        - button "Delete Grace Okafor" [ref=e3079]
+          - StaticText "Delete"
+    - row "Select Mia Thompson Mia Thompson Tallis Robotics mia@tallisrobotics.com Sofia Rossi Lead Nov 30, 2026 Edit Mia Thompson Delete Mia Thompson"
+      - gridcell "Select Mia Thompson" [ref=e3020] clickable [cursor:pointer]
+        - checkbox "Select Mia Thompson" [checked=false, ref=e3080]
+      - gridcell "Mia Thompson" [ref=e3021]
+      - gridcell "Tallis Robotics" [ref=e3022]
+      - gridcell "mia@tallisrobotics.com" [ref=e3023]
+      - gridcell "Sofia Rossi" [ref=e3024]
+      - gridcell "Lead" [ref=e3025]
+      - gridcell "Nov 30, 2026" [ref=e3026]
+      - gridcell "Edit Mia Thompson" [ref=e3027]
+        - button "Edit Mia Thompson" [ref=e3081]
+          - StaticText "Edit"
+      - gridcell "Delete Mia Thompson" [ref=e3028]
+        - button "Delete Mia Thompson" [ref=e3082]
+          - StaticText "Delete"
+    - row "Select Sarah Ahmad Sarah Ahmad Granite & Oak sarah.ahmad@graniteoak.com Sofia Rossi Prospect Nov 27, 2026 Edit Sarah Ahmad Delete Sarah Ahmad"
+      - gridcell "Select Sarah Ahmad" [ref=e3029] clickable [cursor:pointer]
+        - checkbox "Select Sarah Ahmad" [checked=false, ref=e3083]
+      - gridcell "Sarah Ahmad" [ref=e3030]
+      - gridcell "Granite & Oak" [ref=e3031]
+      - gridcell "sarah.ahmad@graniteoak.com" [ref=e3032]
+      - gridcell "Sofia Rossi" [ref=e3033]
+      - gridcell "Prospect" [ref=e3034]
+      - gridcell "Nov 27, 2026" [ref=e3035]
+      - gridcell "Edit Sarah Ahmad" [ref=e3036]
+        - button "Edit Sarah Ahmad" [ref=e3084]
+          - StaticText "Edit"
+      - gridcell "Delete Sarah Ahmad" [ref=e3037]
+        - button "Delete Sarah Ahmad" [ref=e3085]
+          - StaticText "Delete"
+    - row "Select Marcus Lee Marcus Lee Bluepeak Labs marcus@bluepeaklabs.io Daniel Ortiz Prospect Nov 21, 2026 Edit Marcus Lee Delete Marcus Lee"
+      - gridcell "Select Marcus Lee" [ref=e3038] clickable [cursor:pointer]
+        - checkbox "Select Marcus Lee" [checked=false, ref=e3086]
+      - gridcell "Marcus Lee" [ref=e3039]
+      - gridcell "Bluepeak Labs" [ref=e3040]
+      - gridcell "marcus@bluepeaklabs.io" [ref=e3041]
+      - gridcell "Daniel Ortiz" [ref=e3042]
+      - gridcell "Prospect" [ref=e3043]
+      - gridcell "Nov 21, 2026" [ref=e3044]
+      - gridcell "Edit Marcus Lee" [ref=e3045]
+        - button "Edit Marcus Lee" [ref=e3087]
+          - StaticText "Edit"
+      - gridcell "Delete Marcus Lee" [ref=e3046]
+        - button "Delete Marcus Lee" [ref=e3088]
+          - StaticText "Delete"
+    - row "Select Zoë Laurent Zoë Laurent Cliffside Media zoe.laurent@cliffside.media Ayesha Khan Lead Nov 18, 2026 Edit Zoë Laurent Delete Zoë Laurent"
+      - gridcell "Select Zoë Laurent" [ref=e3047] clickable [cursor:pointer]
+        - checkbox "Select Zoë Laurent" [checked=false, ref=e3089]
+      - gridcell "Zoë Laurent" [ref=e3048]
+      - gridcell "Cliffside Media" [ref=e3049]
+      - gridcell "zoe.laurent@cliffside.media" [ref=e3050]
+      - gridcell "Ayesha Khan" [ref=e3051]
+      - gridcell "Lead" [ref=e3052]
+      - gridcell "Nov 18, 2026" [ref=e3053]
+      - gridcell "Edit Zoë Laurent" [ref=e3054]
+        - button "Edit Zoë Laurent" [ref=e3090]
+          - StaticText "Edit"
+      - gridcell "Delete Zoë Laurent" [ref=e3055]
+        - button "Delete Zoë Laurent" [ref=e3091]
+          - StaticText "Delete"
+    - row "Select Yuki Tanaka Yuki Tanaka Silverline Telecom yuki.tanaka@silverline.net Daniel Ortiz Lead Nov 12, 2026 Edit Yuki Tanaka Delete Yuki Tanaka"
+      - gridcell "Select Yuki Tanaka" [ref=e3056] clickable [cursor:pointer]
+        - checkbox "Select Yuki Tanaka" [checked=false, ref=e3092]
+      - gridcell "Yuki Tanaka" [ref=e3057]
+      - gridcell "Silverline Telecom" [ref=e3058]
+      - gridcell "yuki.tanaka@silverline.net" [ref=e3059]
+      - gridcell "Daniel Ortiz" [ref=e3060]
+      - gridcell "Lead" [ref=e3061]
+      - gridcell "Nov 12, 2026" [ref=e3062]
+      - gridcell "Edit Yuki Tanaka" [ref=e3063]
+        - button "Edit Yuki Tanaka" [ref=e3093]
+          - StaticText "Edit"
+      - gridcell "Delete Yuki Tanaka" [ref=e3064]
+        - button "Delete Yuki Tanaka" [ref=e3094]
+          - StaticText "Delete"
+
+## Values (computed, one line per element)
+header Last contacted: "Last contacted ↓" · box 1023,153 144x45 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+sort Last contacted: "Last contacted ↓" · box 1031,161 116.5x28 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · cursor pointer
+arrow: "↓" · box 1134,165 10x19.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px · radius 0px · border none · cursor pointer
+sort Name (unsorted): "Name" · box 177,161 58.6x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px 4px · gap 4px · radius 0px · border none · cursor pointer
+arrow Name (empty): box 222,175 10x0 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px · radius 0px · border none · cursor pointer
+row 1 name: "Daniel Brooks" · box 169,198 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 1 date: "Dec 9, 2026" · box 1023,198 144x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227) · tabular-nums
+row 2 date: "Dec 8, 2026" · box 1023,246 144x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227) · tabular-nums
+row 10 date: "Nov 12, 2026" · box 1023,630 144x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border none · tabular-nums
+range: "Showing 1–10 of 28 contacts" · box 120,703 190.8x21 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 14px/21px w400 · pad 0px · radius 0px · border none · tabular-nums
+
+## Faults
+faults: none
+truncated: none
+focus: button "Sort by Last contacted" · hasFocus true · :focus-visible false
+focus rules that paint the active element on :focus-visible (read from the stylesheet):
+  :focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+Row order read after: Daniel Brooks Dec 9 | Sara Ahmed Dec 8 | Olivia Bennett Dec 4 | Emma Novak Dec 2 | Grace Okafor Dec 1 | Mia Thompson Nov 30 | Sarah Ahmad Nov 27 | Marcus Lee Nov 21 | Zoë Laurent Nov 18 | Yuki Tanaka Nov 12 · aria-sort="descending" on the Last contacted header · live region "Sorted by Last contacted, descending".

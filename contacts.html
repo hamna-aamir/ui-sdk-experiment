@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts · CRM</title>
+<style>
+:root {
+  --fg: #1a1a1a; --muted: #666666; --fg-disabled: #a3a3a3; --line: #e3e3e3; --bg: #fafafa; --surface: #ffffff;
+  --accent: #2b59c3; --accent-hover: #234bb0; --err: #c62828; --err-hover: #a51f1f; --on-fill: #ffffff;
+  --field-line: #8a8a8a; --field-line-hover: #5c5c5c; --hover: #eceef2; --row-hover: #f5f7fb;
+  --row-selected: #edf2fc; --bulk-bg: #edf2fc; --scrim: rgba(0,0,0,.35);
+  --status-lead-bg: #fff4d6; --status-lead-fg: #7a5200;
+  --status-prospect-bg: #e1ecfd; --status-prospect-fg: #1f4b99;
+  --status-customer-bg: #dcf3e2; --status-customer-fg: #1d6b35;
+  --status-inactive-bg: #eeeeee; --status-inactive-fg: #555555;
+  --shadow-pop: 0 8px 24px rgba(0,0,0,.14); --shadow-dialog: 0 12px 40px rgba(0,0,0,.2);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --space-12: 48px; --space-16: 64px;
+  --radius-sm: 4px; --radius-control: 6px; --radius-box: 8px; --radius-dialog: 10px; --radius-pill: 999px;
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-small: 13px; --text-label: 14px; --text-body: 15px; --text-heading: 17px; --text-title: 20px; --text-display: 24px;
+  --leading-body: 1.5; --leading-title: 1.3; --leading-display: 1.25;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --dur-fast: 150ms;
+  --content-max: 1200px; --control-h: 40px; --control-h-sm: 32px; --page-btn: 36px; --row-btn-h: 28px;
+  --row-h: 48px; --head-h: 44px; --check: 18px; --check-edge: 1.5px; --glyph: 12px; --icon: 16px; --pill-h: 24px;
+  --chev: 7px; --chev-edge: 1.5px; --arrow-w: 10px; --date-part-w: 34px; --date-year-w: 48px; --date-part-h: 28px;
+  --cal-day: 36px; --today-dot: 4px;
+  --focus-w: 2px; --dialog-w: 560px; --confirm-w: 440px; --search-w: 320px; --filter-w: 152px; --menu-min-w: 180px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font-family); font-size: var(--text-body); line-height: var(--leading-body); color: var(--fg); background: var(--bg); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+main { max-width: calc(var(--content-max) + 2 * var(--space-8)); margin: 0 auto; padding: var(--space-8) var(--space-8) var(--space-16); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); }
+.head .title { display: flex; align-items: baseline; gap: var(--space-3); }
+h1 { margin: 0; font-size: var(--text-display); font-weight: var(--weight-bold); line-height: var(--leading-display); }
+.count { color: var(--muted); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-h);
+  padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+  color: var(--fg); font-size: var(--text-body); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.danger { background: var(--err); border-color: var(--err); color: var(--on-fill); }
+.btn.rb { min-height: var(--row-btn-h); padding: 0 var(--space-3); font-size: var(--text-small); }
+.btn.bb { min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-label); }
+.btn.dt { color: var(--err); }
+.btn.pg { min-height: var(--page-btn); min-width: var(--page-btn); padding: 0 var(--space-3); }
+.btn.pg[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn.pg[aria-disabled="true"] { background: var(--bg); border-color: var(--line); color: var(--fg-disabled); cursor: default; }
+@media (hover: hover) {
+  .btn:hover { background: var(--hover); }
+  .btn.primary:hover, .btn.pg[aria-current="page"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.danger:hover { background: var(--err-hover); border-color: var(--err-hover); }
+  .btn.bb:hover { background: var(--surface); border-color: var(--field-line); }
+  .btn.pg[aria-disabled="true"]:hover { background: var(--bg); border-color: var(--line); }
+}
+
+/* toolbar */
+.toolbar { display: flex; align-items: center; gap: var(--space-4); min-height: var(--control-h); margin-bottom: var(--space-4); }
+.search { position: relative; width: var(--search-w); }
+.search svg { position: absolute; left: var(--space-3); top: 50%; transform: translateY(-50%); width: var(--icon); height: var(--icon); color: var(--muted); pointer-events: none; }
+.search .field { padding-left: calc(var(--space-3) + var(--icon) + var(--space-2)); }
+.search input::-webkit-search-cancel-button { cursor: pointer; }
+.filter { display: flex; align-items: center; gap: var(--space-2); }
+.flabel { font-size: var(--text-label); color: var(--muted); }
+.filter .sel { width: var(--filter-w); }
+.bulk { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); height: var(--control-h);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--bulk-bg); border-radius: var(--radius-box); }
+.bulk .n { font-weight: var(--weight-semibold); margin-right: var(--space-2); }
+
+/* fields */
+.field { display: block; width: 100%; height: var(--control-h); padding: 0 var(--space-3); border: 1px solid var(--field-line);
+  border-radius: var(--radius-control); background: var(--surface); color: var(--fg); font-size: var(--text-body);
+  transition: border-color var(--dur-fast) ease-out; }
+.field::placeholder { color: var(--muted); }
+.field[aria-invalid="true"] { border-color: var(--err); }
+@media (hover: hover) {
+  .field:hover { border-color: var(--field-line-hover); }
+  .field[aria-invalid="true"]:hover { border-color: var(--err); }
+}
+
+/* select */
+.sel { position: relative; }
+.sel-btn { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); height: var(--control-h);
+  padding: 0 var(--space-3); border: 1px solid var(--field-line); border-radius: var(--radius-control); background: var(--surface);
+  cursor: pointer; user-select: none; transition: border-color var(--dur-fast) ease-out; }
+.sel-btn .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .sel-btn:hover { border-color: var(--field-line-hover); } }
+.chev { flex: none; width: var(--chev); height: var(--chev); border-right: var(--chev-edge) solid var(--muted);
+  border-bottom: var(--chev-edge) solid var(--muted); transform: translateY(-2px) rotate(45deg); }
+[aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
+.pop { position: absolute; top: calc(100% + var(--space-1)); left: 0; min-width: 100%; z-index: 10; margin: 0; padding: var(--space-1);
+  list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  box-shadow: var(--shadow-pop); font-size: var(--text-body); font-weight: var(--weight-regular); color: var(--fg); }
+.pop li { padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); white-space: nowrap; cursor: pointer; }
+.pop li[aria-selected="true"] { font-weight: var(--weight-semibold); color: var(--accent); }
+.pop li.hl, .pop li:focus { background: var(--accent); color: var(--on-fill); outline: none; }
+.mwrap { position: relative; }
+.mwrap .pop { min-width: max(100%, var(--menu-min-w)); }
+
+/* table */
+table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-box); }
+th, td { padding: 0 var(--space-3); border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out; }
+th { box-sizing: content-box; height: var(--head-h); /* 44 plus its divider, as the hand-off rows sit */ font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--muted); }
+td { height: var(--row-h); }
+th:focus-visible, td:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius-box) - 1px); }
+tbody tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius-box) - 1px); }
+@media (hover: hover) { tbody tr:hover td { background: var(--row-hover); } }
+tbody tr[aria-selected="true"] td { background: var(--row-selected); }
+.c0 { position: relative; padding: 0; text-align: center; overflow: visible; cursor: pointer; }
+.c7 { padding-right: var(--space-1); overflow: visible; }
+.c8 { padding-left: var(--space-1); overflow: visible; }
+td.name { font-weight: var(--weight-semibold); }
+td.never { color: var(--muted); }
+.cb { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; appearance: none; }
+.box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; justify-content: center; width: var(--check); height: var(--check);
+  border: var(--check-edge) solid var(--field-line); border-radius: var(--radius-sm); background: var(--surface); color: var(--on-fill);
+  pointer-events: none; transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out; }
+.box svg { display: none; width: var(--glyph); height: var(--glyph); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .c0:hover .cb:not(:checked):not(:indeterminate) + .box { border-color: var(--field-line-hover); } }
+.cb:checked + .box, .cb:indeterminate + .box { background: var(--accent); border-color: var(--accent); }
+.cb:checked:not(:indeterminate) + .box .ck, .cb:indeterminate + .box .dash { display: block; }
+.cb:focus-visible { outline: none; }
+.cb:focus-visible + .box { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+.sort { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--row-btn-h); padding: 0 var(--space-1);
+  margin-left: calc(-1 * var(--space-1)); border: 0; background: none; color: inherit; font-weight: inherit; font-size: inherit;
+  cursor: pointer; transition: color var(--dur-fast) ease-out; }
+th[aria-sort] .sort { color: var(--fg); }
+.arrow { display: inline-block; width: var(--arrow-w); text-align: center; }
+.sort:focus-visible .arrow:empty::after { content: "↕"; color: var(--muted); }
+@media (hover: hover) {
+  .sort:hover { color: var(--fg); }
+  .sort:hover .arrow:empty::after { content: "↕"; color: var(--muted); }
+}
+.pill { display: inline-flex; align-items: center; justify-content: center; height: var(--pill-h); padding: 0 var(--space-2);
+  border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: var(--weight-medium); }
+.pill.Lead { background: var(--status-lead-bg); color: var(--status-lead-fg); }
+.pill.Prospect { background: var(--status-prospect-bg); color: var(--status-prospect-fg); }
+.pill.Customer { background: var(--status-customer-bg); color: var(--status-customer-fg); }
+.pill.Inactive { background: var(--status-inactive-bg); color: var(--status-inactive-fg); }
+
+/* pager */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+.range { margin: 0; font-size: var(--text-label); color: var(--muted); }
+.pages { display: flex; gap: var(--space-2); }
+
+/* empty */
+.empty { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box); padding: var(--space-12) var(--space-4); text-align: center; }
+.empty h2 { margin: 0 0 var(--space-1); font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-title); }
+.empty p { margin: 0 0 var(--space-4); color: var(--muted); }
+
+/* dialogs */
+dialog { width: var(--dialog-w); max-width: calc(100vw - 2 * var(--space-4)); padding: var(--space-6); border: 0;
+  border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); background: var(--surface); color: var(--fg); overflow: visible; }
+dialog.confirm { width: var(--confirm-w); }
+dialog::backdrop { background: var(--scrim); }
+dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-title); }
+.alert { margin-bottom: var(--space-4); padding: var(--space-2) var(--space-3); border: 1px solid var(--err); border-radius: var(--radius-control); color: var(--err); font-size: var(--text-label); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.full { grid-column: 1 / -1; }
+.lbl { display: block; margin-bottom: var(--space-1); font-size: var(--text-label); font-weight: var(--weight-medium); }
+.req { color: var(--muted); font-weight: var(--weight-regular); }
+.err { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--err); }
+.err:empty { display: none; }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+.confirm p { margin: 0 0 var(--space-6); }
+.confirm .actions { margin-top: 0; }
+
+/* date field */
+.datebox { display: flex; align-items: center; width: 100%; height: var(--control-h); padding: 0 var(--space-2);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control); background: var(--surface); cursor: text;
+  transition: border-color var(--dur-fast) ease-out; }
+.datebox:has(.part:focus-visible) { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+.datebox.invalid { border-color: var(--err); }
+@media (hover: hover) {
+  .datebox:hover { border-color: var(--field-line-hover); }
+  .datebox.invalid:hover { border-color: var(--err); }
+}
+.part { display: inline-flex; align-items: center; justify-content: center; width: var(--date-part-w); height: var(--date-part-h);
+  padding: 0 var(--space-1); border-radius: var(--radius-sm); font-variant-numeric: tabular-nums; caret-color: transparent;
+  user-select: none; outline: none; }
+.part.y { width: var(--date-year-w); }
+.part.ph { color: var(--muted); }
+.part:focus, .part:focus-visible { background: var(--accent); color: var(--on-fill); outline: none; }
+.sep { color: var(--muted); margin: 0 calc(var(--space-1) / 2); }
+.calbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--date-part-h); height: var(--date-part-h);
+  margin: 0 calc(var(--space-1) / -2) 0 auto; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted);
+  cursor: pointer; transition: background-color var(--dur-fast) ease-out; }
+.calbtn svg { width: var(--icon); height: var(--icon); }
+.calbtn[aria-expanded="true"] { background: var(--hover); }
+@media (hover: hover) { .calbtn:hover { background: var(--hover); } }
+
+/* calendar */
+.cal { position: fixed; z-index: 20; overflow-y: auto; padding: var(--space-3); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-box); box-shadow: var(--shadow-pop); color: var(--fg); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.cal h2 { margin: 0; font-size: var(--text-body); font-weight: var(--weight-semibold); line-height: var(--leading-body); }
+.cal-nav { display: inline-flex; align-items: center; justify-content: center; width: var(--row-btn-h); height: var(--row-btn-h); padding: 0;
+  border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; transition: background-color var(--dur-fast) ease-out; }
+.cal-nav.prev .chev { transform: translateX(1px) rotate(135deg); }
+.cal-nav.next .chev { transform: translateX(-1px) rotate(-45deg); }
+.cal-nav[aria-disabled="true"] { cursor: default; }
+.cal-nav[aria-disabled="true"] .chev { border-color: var(--fg-disabled); }
+.cal-row { display: flex; }
+.wd { display: flex; align-items: center; justify-content: center; width: var(--cal-day); height: var(--row-btn-h);
+  font-size: var(--text-small); font-weight: var(--weight-medium); color: var(--muted); }
+.day { position: relative; display: flex; align-items: center; justify-content: center; width: var(--cal-day); height: var(--cal-day);
+  border-radius: var(--radius-control); font-size: var(--text-label); font-variant-numeric: tabular-nums; color: var(--fg); cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out; }
+.day.blank { cursor: default; }
+.day[aria-current="date"] { color: var(--accent); font-weight: var(--weight-bold); }
+.day[aria-current="date"]::after { content: ""; position: absolute; bottom: var(--space-1); left: 50%; transform: translateX(-50%);
+  width: var(--today-dot); height: var(--today-dot); border-radius: var(--radius-pill); background: currentColor; }
+.day[aria-selected="true"] { background: var(--accent); color: var(--on-fill); font-weight: var(--weight-semibold); }
+.day[aria-disabled="true"] { color: var(--fg-disabled); cursor: default; }
+@media (hover: hover) {
+  .cal-nav:not([aria-disabled="true"]):hover { background: var(--hover); }
+  .day[data-d]:not([aria-disabled="true"]):not([aria-selected="true"]):hover { background: var(--hover); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div class="title"><h1>Contacts</h1><span class="count num" id="count"></span></div>
+    <button type="button" class="btn primary" id="addBtn">Add contact</button>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11 L14.5 14.5"/></svg>
+      <input type="search" class="field" id="search" placeholder="Search name, company or email" aria-label="Search name, company or email" autocomplete="off">
+    </div>
+    <div class="filter"><span class="flabel" id="lblStatus">Status</span><div id="fStatus"></div></div>
+    <div class="filter"><span class="flabel" id="lblOwner">Owner</span><div id="fOwner"></div></div>
+    <div class="bulk" id="bulk" role="group" aria-label="Selected contacts" hidden>
+      <span class="n num" id="selCount"></span>
+      <div class="mwrap" id="menuWrap">
+        <button type="button" class="btn bb" id="csBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="csMenu">Change status<span class="chev" aria-hidden="true"></span></button>
+        <ul class="pop" role="menu" id="csMenu" aria-label="Change status to" hidden>
+          <li role="menuitem" tabindex="-1">Lead</li><li role="menuitem" tabindex="-1">Prospect</li><li role="menuitem" tabindex="-1">Customer</li><li role="menuitem" tabindex="-1">Inactive</li>
+        </ul>
+      </div>
+      <button type="button" class="btn bb dt" id="bulkDel" aria-label="Delete selected">Delete</button>
+      <button type="button" class="btn bb" id="bulkClear" aria-label="Clear selection">Clear</button>
+    </div>
+  </div>
+
+  <table id="grid" role="grid" aria-label="Contacts" aria-multiselectable="true">
+    <colgroup><col style="width:48px"><col style="width:184px"><col style="width:184px"><col><col style="width:128px"><col style="width:112px"><col style="width:144px"><col style="width:68px"><col style="width:84px"></colgroup>
+    <thead>
+      <tr role="row">
+        <th role="columnheader" class="c0"><input type="checkbox" class="cb" id="allBox" tabindex="-1" aria-label="Select all contacts on this page"><span class="box" aria-hidden="true"><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="dash" viewBox="0 0 12 12"><path d="M3 6 L9 6"/></svg></span></th>
+        <th role="columnheader" data-sort="name"><button type="button" class="sort" tabindex="-1" aria-label="Sort by Name">Name<span class="arrow" aria-hidden="true"></span></button></th>
+        <th role="columnheader" data-sort="company"><button type="button" class="sort" tabindex="-1" aria-label="Sort by Company">Company<span class="arrow" aria-hidden="true"></span></button></th>
+        <th role="columnheader" tabindex="-1">Email</th>
+        <th role="columnheader" tabindex="-1">Owner</th>
+        <th role="columnheader" tabindex="-1">Status</th>
+        <th role="columnheader" data-sort="lastContacted"><button type="button" class="sort" tabindex="-1" aria-label="Sort by Last contacted">Last contacted<span class="arrow" aria-hidden="true"></span></button></th>
+        <th role="columnheader" class="c7" tabindex="-1"><span class="sr">Edit</span></th>
+        <th role="columnheader" class="c8" tabindex="-1"><span class="sr">Delete</span></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <nav class="pager" id="pager" aria-label="Pages">
+    <p class="range num" id="range"></p>
+    <div class="pages num" id="pages"></div>
+  </nav>
+
+  <section class="empty" id="empty" hidden>
+    <h2 id="emptyTitle"></h2>
+    <p id="emptyText"></p>
+    <button type="button" class="btn" id="emptyBtn"></button>
+  </section>
+</main>
+
+<div class="sr" role="status" id="live"></div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" novalidate>
+    <h2 id="dlgTitle">Add contact</h2>
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <div class="grid2">
+      <div><label class="lbl" for="fName">Name <span class="req">(required)</span></label>
+        <input class="field" id="fName" type="text" autocomplete="off" aria-describedby="eName"><p class="err" id="eName"></p></div>
+      <div><label class="lbl" for="fCompany">Company <span class="req">(required)</span></label>
+        <input class="field" id="fCompany" type="text" autocomplete="off" aria-describedby="eCompany"><p class="err" id="eCompany"></p></div>
+      <div class="full"><label class="lbl" for="fEmail">Email <span class="req">(required)</span></label>
+        <input class="field" id="fEmail" type="email" spellcheck="false" autocomplete="off" aria-describedby="eEmail"><p class="err" id="eEmail"></p></div>
+      <div><span class="lbl" id="lblDOwner">Owner</span><div id="dOwner"></div></div>
+      <div><span class="lbl" id="lblDStatus">Status</span><div id="dStatus"></div></div>
+      <div><label class="lbl" for="fPhone">Phone</label>
+        <input class="field" id="fPhone" type="tel" autocomplete="off"></div>
+      <div><span class="lbl" id="lblDate">Last contacted</span>
+        <div class="datebox" id="dateBox" role="group" aria-labelledby="lblDate">
+          <span class="part" role="spinbutton" tabindex="0" aria-label="month" aria-valuemin="1" aria-valuemax="12" aria-describedby="eDate"></span><span class="sep" aria-hidden="true">/</span><span class="part" role="spinbutton" tabindex="0" aria-label="day" aria-valuemin="1" aria-valuemax="31" aria-describedby="eDate"></span><span class="sep" aria-hidden="true">/</span><span class="part y" role="spinbutton" tabindex="0" aria-label="year" aria-valuemin="1" aria-valuemax="9999" aria-describedby="eDate"></span>
+          <button type="button" class="calbtn" id="calBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal" aria-label="Choose date"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5 H14 M5.5 1.5 V4.5 M10.5 1.5 V4.5"/></svg></button>
+        </div>
+        <div class="cal" id="cal" role="dialog" aria-label="Choose date" hidden>
+          <div class="cal-head">
+            <button type="button" class="cal-nav prev" id="calPrev" aria-label="Previous month"><span class="chev" aria-hidden="true"></span></button>
+            <h2 id="calTitle" aria-live="polite"></h2>
+            <button type="button" class="cal-nav next" id="calNext" aria-label="Next month"><span class="chev" aria-hidden="true"></span></button>
+          </div>
+          <div role="grid" id="calGrid" aria-labelledby="calTitle">
+            <div class="cal-row" role="row"><div class="wd" role="columnheader" aria-label="Sunday">Su</div><div class="wd" role="columnheader" aria-label="Monday">Mo</div><div class="wd" role="columnheader" aria-label="Tuesday">Tu</div><div class="wd" role="columnheader" aria-label="Wednesday">We</div><div class="wd" role="columnheader" aria-label="Thursday">Th</div><div class="wd" role="columnheader" aria-label="Friday">Fr</div><div class="wd" role="columnheader" aria-label="Saturday">Sa</div></div>
+            <div id="calDays" role="rowgroup"></div>
+          </div>
+        </div><p class="err" id="eDate"></p></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="dlgCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="dlgSave">Add contact</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cdlg" class="confirm" role="alertdialog" aria-labelledby="cTitle" aria-describedby="cText">
+  <h2 id="cTitle"></h2>
+  <p id="cText"></p>
+  <div class="actions">
+    <button type="button" class="btn" id="cCancel">Cancel</button>
+    <button type="button" class="btn danger" id="cOk"></button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const KEY = 'contacts.v1', PER = 10;
+const OWNERS = ['Ayesha Khan', 'Daniel Ortiz', 'Mei Chen', 'Sofia Rossi'];
+const STATUSES = ['Lead', 'Prospect', 'Customer', 'Inactive'];
+const COLS = { name: 'Name', company: 'Company', lastContacted: 'Last contacted' };
+const SAMPLES = [
+  ['Olivia Bennett','Northwind Traders','olivia.bennett@northwind.com','+1 415 555 0142','Ayesha Khan','Customer','2026-12-04'],
+  ['Marcus Lee','Bluepeak Labs','marcus@bluepeaklabs.io','+1 312 555 0178','Daniel Ortiz','Prospect','2026-11-21'],
+  ['Sara Ahmed','Harbor & Co.','sara.ahmed@harborco.com','+1 617 555 0103','Mei Chen','Lead','2026-12-08'],
+  ['Tomás Rivera','Sandline Logistics','tomas.rivera@sandline.com','','Sofia Rossi','Customer','2026-10-15'],
+  ['Hannah Schmidt','Verde Studio','hannah@verdestudio.de','+1 718 555 0129','Ayesha Khan','Inactive','2026-02-11'],
+  ['James Whitaker','Northwind Traders','james.whitaker@northwind.com','+1 415 555 0187','Daniel Ortiz','Customer','2026-09-30'],
+  ['Priya Nair','Monsoon Analytics','priya.nair@monsoon.ai','+1 408 555 0144','Mei Chen','Prospect','2026-11-02'],
+  ['Lucas Martin','Atelier Nord','lucas.martin@ateliernord.fr','','Sofia Rossi','Lead',null],
+  ['Kenji Watanabe','Kumo Systems','kenji@kumosystems.jp','+1 206 555 0121','Ayesha Khan','Customer','2026-07-18'],
+  ['Grace Okafor','Copperleaf Software','grace.okafor@copperleaf.io','+1 646 555 0119','Daniel Ortiz','Prospect','2026-12-01'],
+  ['Erik Lindqvist','Fjordline Shipping','erik@fjordline.no','+1 907 555 0166','Mei Chen','Inactive','2026-01-06'],
+  ['Sarah Ahmad','Granite & Oak','sarah.ahmad@graniteoak.com','+1 503 555 0164','Sofia Rossi','Prospect','2026-11-27'],
+  ['Daniel Brooks','Lumen Health','daniel.brooks@lumenhealth.org','+1 617 555 0135','Ayesha Khan','Lead','2026-12-09'],
+  ['Chloé Dubois','Saltmarsh Foods','chloe.dubois@saltmarsh.co','','Daniel Ortiz','Inactive','2025-12-19'],
+  ['Ahmed Hassan','Brightwater Energy','ahmed.hassan@brightwater.com','+1 713 555 0190','Mei Chen','Customer','2026-08-25'],
+  ['Mia Thompson','Tallis Robotics','mia@tallisrobotics.com','+1 206 555 0158','Sofia Rossi','Lead','2026-11-30'],
+  ['Noah Fischer','Orchard Lane','noah.fischer@orchardlane.com','+1 720 555 0127','Ayesha Khan','Prospect','2026-10-03'],
+  ['Isabella Costa','Meridian Bank','isabella.costa@meridianbank.com','+1 305 555 0147','Daniel Ortiz','Customer','2026-06-12'],
+  ['William Chen','Pinecrest Schools','will.chen@pinecrest.edu','+1 919 555 0181','Mei Chen','Lead',null],
+  ['Amara Diallo','Quayside Events','amara@quaysideevents.com','+1 202 555 0110','Sofia Rossi','Customer','2026-05-20'],
+  ["Liam O'Connor",'Redstone Mining','liam.oconnor@redstone.com','+1 775 555 0112','Ayesha Khan','Inactive','2026-03-14'],
+  ['Yuki Tanaka','Silverline Telecom','yuki.tanaka@silverline.net','','Daniel Ortiz','Lead','2026-11-12'],
+  ['Fatima Malik','Tidewater Ports','fatima.malik@tidewater.com','+1 757 555 0137','Mei Chen','Prospect','2026-09-08'],
+  ['Ben Carter','Union Square Retail','ben.carter@unionsquare.com','+1 212 555 0173','Sofia Rossi','Inactive','2026-04-22'],
+  ['Zoë Laurent','Cliffside Media','zoe.laurent@cliffside.media','+1 310 555 0188','Ayesha Khan','Lead','2026-11-18'],
+  ['Mateo García','Harlow Design','mateo@harlowdesign.com','+1 512 555 0136','Daniel Ortiz','Customer','2026-07-01'],
+  ['Emma Novak','Kestrel Aviation','emma.novak@kestrelair.com','+1 303 555 0192','Mei Chen','Lead','2026-12-02'],
+  ['Rohan Mehta','Vantage Retail Group','rohan.mehta@vantageretail.com','+1 408 555 0108','Sofia Rossi','Prospect','2026-08-07'],
+];
+
+/* ---------- data ---------- */
+const seed = () => ({ contacts: SAMPLES.map((r, i) => ({ id: i + 1, name: r[0], company: r[1], email: r[2], phone: r[3], owner: r[4], status: r[5], lastContacted: r[6] })), nextId: 29 });
+const isDb = o => o && Array.isArray(o.contacts) && Number.isInteger(o.nextId) && o.contacts.every(c => c && Number.isInteger(c.id)
+  && ['name', 'company', 'email', 'phone'].every(k => typeof c[k] === 'string') && OWNERS.includes(c.owner)
+  && STATUSES.includes(c.status) && (c.lastContacted === null || /^\d{4}-\d{2}-\d{2}$/.test(c.lastContacted)));
+function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch { return false; } }
+function load() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (!isDb(o)) { o = seed(); write(o); }
+  return o;
+}
+let db = load();
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const pad = (n, len = 2) => String(n).padStart(len, '0');
+const isLeap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+const lastDay = (m, y) => !m ? 31 : m === 2 ? (!y || isLeap(y) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31;
+const todayParts = () => { const d = new Date(); return [d.getMonth() + 1, d.getDate(), d.getFullYear()]; };
+const todayIso = () => { const [m, d, y] = todayParts(); return `${pad(y, 4)}-${pad(m)}-${pad(d)}`; };
+const showDate = iso => { const [y, m, d] = iso.split('-').map(Number); const dt = new Date(y, m - 1, d); dt.setFullYear(y); return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+const plural = n => n === 1 ? '1 contact' : `${n} contacts`;
+const live = $('#live');
+function announce(text) { live.textContent = ''; requestAnimationFrame(() => { live.textContent = text; }); }
+const visible = el => el && el.isConnected && el.getClientRects().length > 0;
+
+/* ---------- state ---------- */
+let q = '', fStatus = '', fOwner = '', sort = { col: null, dir: 1 }, page = 1;
+const sel = new Set();
+let active = { r: 0, c: 0 };
+let pageRows = [];
+
+const matches = c => {
+  const t = fold(q.trim());
+  return (!t || [c.name, c.company, c.email].some(v => fold(v).includes(t)))
+    && (!fStatus || c.status === fStatus) && (!fOwner || c.owner === fOwner);
+};
+function view() {
+  const v = db.contacts.filter(matches);
+  if (sort.col) {
+    const k = sort.col;
+    v.sort((a, b) => {
+      let r;
+      if (k === 'lastContacted') { const x = a[k], y = b[k]; r = x === y ? 0 : x === null ? -1 : y === null ? 1 : x < y ? -1 : 1; }
+      else r = a[k].localeCompare(b[k], 'en');
+      return r * sort.dir;
+    });
+  }
+  return v;
+}
+
+/* ---------- popups: select and menu ---------- */
+let openPop = null;
+document.addEventListener('pointerdown', e => { if (openPop && !(openPop.inside || openPop.root.contains.bind(openPop.root))(e.target)) openPop.close(); }, true);
+let uidN = 0;
+function makeSelect(root, labelId, options, value, onChange) {
+  const uid = 'sel' + (++uidN);
+  root.className = 'sel';
+  root.innerHTML = `<div class="sel-btn" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}-l" aria-labelledby="${labelId} ${uid}-v"><span class="val" id="${uid}-v"></span><span class="chev" aria-hidden="true"></span></div><ul class="pop" role="listbox" id="${uid}-l" aria-labelledby="${labelId}" hidden>${options.map((o, i) => `<li role="option" id="${uid}-${i}">${esc(o.label)}</li>`).join('')}</ul>`;
+  const btn = root.firstElementChild, list = root.lastElementChild, items = [...list.children], n = options.length;
+  let cur = Math.max(0, options.findIndex(o => o.value === value)), hl = -1, buf = '', timer = 0;
+  const isOpen = () => !list.hidden;
+  function paint() {
+    btn.firstElementChild.textContent = options[cur].label;
+    items.forEach((li, i) => { li.setAttribute('aria-selected', String(i === cur)); li.classList.toggle('hl', i === hl); });
+    if (hl >= 0) btn.setAttribute('aria-activedescendant', items[hl].id); else btn.removeAttribute('aria-activedescendant');
+  }
+  function open() { if (openPop) openPop.close(); hl = cur; list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openPop = { root, close }; paint(); }
+  function close() { hl = -1; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (openPop && openPop.root === root) openPop = null; paint(); }
+  function choose(i) { const changed = i !== cur; cur = i; close(); btn.focus(); if (changed) onChange(options[i].value); }
+  function typeahead(ch) {
+    clearTimeout(timer); buf += ch; timer = setTimeout(() => { buf = ''; }, 500);
+    const t = fold(buf), from = isOpen() ? hl : cur, same = [...t].every(x => x === t[0]);
+    let idx = -1;
+    if (t.length > 1 && !same && fold(options[from].label).startsWith(t)) idx = from;
+    else {
+      const qq = same ? t[0] : t;
+      for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (fold(options[j].label).startsWith(qq)) { idx = j; break; } }
+    }
+    if (idx < 0) return;
+    if (isOpen()) { hl = idx; paint(); }
+    else if (idx !== cur) { cur = idx; paint(); onChange(options[idx].value); }
+  }
+  btn.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && !(k === ' ' && !buf)) { e.preventDefault(); typeahead(k); return; }
+    if (!isOpen()) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(k)) { e.preventDefault(); open(); }
+      return;
+    }
+    switch (k) {
+      case 'ArrowDown': hl = (hl + 1) % n; break;
+      case 'ArrowUp': hl = (hl - 1 + n) % n; break;
+      case 'Home': hl = 0; break;
+      case 'End': hl = n - 1; break;
+      case 'Enter': case ' ': e.preventDefault(); choose(hl); return;
+      case 'Escape': e.preventDefault(); e.stopPropagation(); close(); return;
+      case 'Tab': close(); return;
+      default: return;
+    }
+    e.preventDefault(); paint();
+  });
+  btn.addEventListener('click', () => { isOpen() ? close() : open(); });
+  list.addEventListener('mousedown', e => e.preventDefault());
+  list.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li && items.indexOf(li) !== hl) { hl = items.indexOf(li); paint(); } });
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(items.indexOf(li)); });
+  paint();
+  return { btn, close, get value() { return options[cur].value; }, set value(v) { cur = Math.max(0, options.findIndex(o => o.value === v)); paint(); } };
+}
+
+const statusFilter = makeSelect($('#fStatus'), 'lblStatus', [{ value: '', label: 'All statuses' }, ...STATUSES.map(s => ({ value: s, label: s }))], '', v => { fStatus = v; listChanged(); });
+const ownerFilter = makeSelect($('#fOwner'), 'lblOwner', [{ value: '', label: 'All owners' }, ...OWNERS.map(s => ({ value: s, label: s }))], '', v => { fOwner = v; listChanged(); });
+const dOwner = makeSelect($('#dOwner'), 'lblDOwner', OWNERS.map(s => ({ value: s, label: s })), OWNERS[0], () => {});
+const dStatus = makeSelect($('#dStatus'), 'lblDStatus', STATUSES.map(s => ({ value: s, label: s })), STATUSES[0], () => {});
+
+/* ---------- render ---------- */
+const grid = $('#grid'), tbody = $('#rows'), allBox = $('#allBox');
+const BOX = '<span class="box" aria-hidden="true"><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="dash" viewBox="0 0 12 12"><path d="M3 6 L9 6"/></svg></span>';
+
+function render() {
+  const all = db.contacts;
+  $('#count').textContent = plural(all.length);
+  $('#toolbar').hidden = all.length === 0;
+  const v = view(), pages = Math.max(1, Math.ceil(v.length / PER));
+  if (page > pages) page = pages;
+  pageRows = v.slice((page - 1) * PER, page * PER);
+  for (const id of [...sel]) if (!pageRows.some(c => c.id === id)) sel.delete(id);
+
+  grid.hidden = $('#pager').hidden = v.length === 0;
+  const empty = $('#empty'); empty.hidden = v.length !== 0;
+  if (!all.length) {
+    $('#emptyTitle').textContent = 'No contacts yet';
+    $('#emptyText').textContent = 'People you add show here, with their company, owner and status.';
+    $('#emptyBtn').textContent = 'Add your first contact';
+  } else if (!v.length) {
+    const t = q.trim();
+    $('#emptyTitle').textContent = 'No contacts match';
+    $('#emptyText').textContent = ['Nothing found', t && `for “${t}”`, fStatus && `in ${fStatus}`, fOwner && `owned by ${fOwner}`].filter(Boolean).join(' ') + '. Try another search or filter.';
+    $('#emptyBtn').textContent = t && (fStatus || fOwner) ? 'Clear search and filters' : t ? 'Clear search' : 'Clear filters';
+  }
+
+  $('#bulk').hidden = sel.size === 0;
+  $('#selCount').textContent = `${sel.size} selected`;
+
+  tbody.innerHTML = pageRows.map(c => {
+    const s = sel.has(c.id), n = esc(c.name);
+    return `<tr role="row" aria-selected="${s}" data-id="${c.id}">`
+      + `<td role="gridcell" class="c0"><input type="checkbox" class="cb" tabindex="-1" aria-label="Select ${n}"${s ? ' checked' : ''}>${BOX}</td>`
+      + `<td role="gridcell" class="name" tabindex="-1" title="${n}">${n}</td>`
+      + `<td role="gridcell" tabindex="-1" title="${esc(c.company)}">${esc(c.company)}</td>`
+      + `<td role="gridcell" tabindex="-1" title="${esc(c.email)}">${esc(c.email)}</td>`
+      + `<td role="gridcell" tabindex="-1">${esc(c.owner)}</td>`
+      + `<td role="gridcell" tabindex="-1"><span class="pill ${c.status}">${c.status}</span></td>`
+      + (c.lastContacted ? `<td role="gridcell" class="num" tabindex="-1">${showDate(c.lastContacted)}</td>` : '<td role="gridcell" class="never" tabindex="-1">Never</td>')
+      + `<td role="gridcell" class="c7"><button type="button" class="btn rb" tabindex="-1" data-act="edit" aria-label="Edit ${n}">Edit</button></td>`
+      + `<td role="gridcell" class="c8"><button type="button" class="btn rb" tabindex="-1" data-act="del" aria-label="Delete ${n}">Delete</button></td></tr>`;
+  }).join('');
+
+  const k = pageRows.filter(c => sel.has(c.id)).length;
+  allBox.checked = k > 0 && k === pageRows.length;
+  allBox.indeterminate = k > 0 && k < pageRows.length;
+
+  grid.querySelectorAll('th[data-sort]').forEach(th => {
+    const on = sort.col === th.dataset.sort;
+    if (on) th.setAttribute('aria-sort', sort.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    th.querySelector('.arrow').textContent = on ? (sort.dir > 0 ? '↑' : '↓') : '';
+  });
+
+  const start = (page - 1) * PER + 1, end = start + pageRows.length - 1;
+  $('#range').textContent = !v.length ? '' : v.length === 1 ? 'Showing 1 contact' : start === end ? `Showing ${start} of ${v.length} contacts` : `Showing ${start}–${end} of ${v.length} contacts`;
+  let h = `<button type="button" class="btn pg" data-nav="prev" aria-label="Previous page" aria-disabled="${page === 1}">Previous</button>`;
+  for (let i = 1; i <= pages; i++) h += `<button type="button" class="btn pg" data-page="${i}" aria-label="Page ${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
+  h += `<button type="button" class="btn pg" data-nav="next" aria-label="Next page" aria-disabled="${page === pages}">Next</button>`;
+  $('#pages').innerHTML = h;
+  $('#pages').dataset.total = pages;
+
+  active.r = Math.min(active.r, pageRows.length);
+  applyTabStops();
+}
+
+/* ---------- grid focus ---------- */
+const cellTarget = (r, c) => { const cell = grid.rows[r] && grid.rows[r].cells[c]; return cell && (cell.querySelector('input,button') || cell); };
+function applyTabStops() {
+  grid.querySelectorAll('[tabindex="0"]').forEach(el => { el.tabIndex = -1; });
+  const t = cellTarget(active.r, active.c); if (t) t.tabIndex = 0;
+}
+function focusCell(r, c) { active = { r, c }; applyTabStops(); cellTarget(r, c).focus(); }
+function setActiveFrom(el) {
+  const cell = el && el.closest && el.closest('#grid th, #grid td');
+  if (cell) { active = { r: cell.parentElement.rowIndex, c: cell.cellIndex }; applyTabStops(); }
+}
+function focusEl(el) { setActiveFrom(el); el.focus(); }
+function focusFallback() {
+  if (!grid.hidden) focusCell(0, 0);
+  else if (!$('#empty').hidden) $('#emptyBtn').focus();
+  else $('#addBtn').focus();
+}
+grid.addEventListener('focusin', e => setActiveFrom(e.target));
+// also from the key or press itself: Chromium sends no focusin while its window is in the background
+['keydown', 'pointerdown', 'click', 'change'].forEach(t => grid.addEventListener(t, e => setActiveFrom(e.target), true));
+grid.addEventListener('keydown', e => {
+  const cell = e.target.closest('th,td'); if (!cell) return;
+  const r = cell.parentElement.rowIndex, c = cell.cellIndex, last = grid.rows.length - 1, mod = e.ctrlKey || e.metaKey;
+  let nr = r, nc = c;
+  switch (e.key) {
+    case 'ArrowUp': nr = Math.max(0, r - 1); break;
+    case 'ArrowDown': nr = Math.min(last, r + 1); break;
+    case 'ArrowLeft': nc = Math.max(0, c - 1); break;
+    case 'ArrowRight': nc = Math.min(8, c + 1); break;
+    case 'Home': if (mod) nr = 0; nc = 0; break;
+    case 'End': if (mod) nr = last; nc = 8; break;
+    case 'PageUp': nr = Math.max(0, r - 10); break;
+    case 'PageDown': nr = Math.min(last, r + 10); break;
+    case ' ':
+      if (e.target === cell) { e.preventDefault(); if (r > 0) toggleRow(+cell.parentElement.dataset.id); }
+      return;
+    default: return;
+  }
+  e.preventDefault(); focusCell(nr, nc);
+});
+
+/* ---------- list actions ---------- */
+function refocusActive() { focusCell(active.r, active.c); }
+function toggleRow(id) {
+  sel.has(id) ? sel.delete(id) : sel.add(id);
+  render(); refocusActive(); announce(`${sel.size} selected`);
+}
+tbody.addEventListener('change', e => { if (e.target.classList.contains('cb')) toggleRow(+e.target.closest('tr').dataset.id); });
+allBox.addEventListener('change', () => {
+  const all = pageRows.length > 0 && pageRows.every(c => sel.has(c.id));
+  pageRows.forEach(c => all ? sel.delete(c.id) : sel.add(c.id));
+  render(); focusCell(0, 0); announce(`${sel.size} selected`);
+});
+function listChanged() { page = 1; sel.clear(); render(); }
+$('#search').addEventListener('input', e => { q = e.target.value; listChanged(); });
+grid.querySelectorAll('.sort').forEach(b => b.addEventListener('click', () => {
+  const col = b.parentElement.dataset.sort;
+  sort = sort.col === col ? { col, dir: -sort.dir } : { col, dir: 1 };
+  page = 1; sel.clear(); render();
+  focusCell(0, b.parentElement.cellIndex);
+  announce(`Sorted by ${COLS[col]}, ${sort.dir > 0 ? 'ascending' : 'descending'}`);
+}));
+$('#pages').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const total = +$('#pages').dataset.total;
+  let to = b.dataset.page ? +b.dataset.page : b.dataset.nav === 'prev' ? page - 1 : page + 1;
+  const sel_ = b.dataset.page ? `[data-page="${b.dataset.page}"]` : `[data-nav="${b.dataset.nav}"]`;
+  if (to < 1 || to > total) return;
+  const changed = to !== page;
+  page = to; sel.clear(); render();
+  $('#pages').querySelector(sel_).focus();
+  if (changed) announce(`Page ${page} of ${total}`);
+});
+$('#emptyBtn').addEventListener('click', e => {
+  if (!db.contacts.length) { openForm(null, e.currentTarget); return; }
+  q = ''; $('#search').value = ''; fStatus = ''; fOwner = ''; statusFilter.value = ''; ownerFilter.value = '';
+  listChanged(); $('#search').focus();
+});
+$('#bulkClear').addEventListener('click', () => { sel.clear(); render(); focusFallback(); announce('Selection cleared'); });
+tbody.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const c = db.contacts.find(x => x.id === +b.closest('tr').dataset.id);
+  if (b.dataset.act === 'edit') openForm(c, b); else openConfirm([c.id], b);
+});
+$('#bulkDel').addEventListener('click', e => openConfirm(pageRows.filter(c => sel.has(c.id)).map(c => c.id), e.currentTarget, true));
+$('#addBtn').addEventListener('click', e => openForm(null, e.currentTarget));
+
+/* ---------- change status menu ---------- */
+const csBtn = $('#csBtn'), csMenu = $('#csMenu'), mItems = [...csMenu.children];
+function openMenu(i) { if (openPop) openPop.close(); csMenu.hidden = false; csBtn.setAttribute('aria-expanded', 'true'); openPop = { root: $('#menuWrap'), close: () => closeMenu(false) }; mItems[i].focus(); }
+function closeMenu(refocus) { csMenu.hidden = true; csBtn.setAttribute('aria-expanded', 'false'); openPop = null; if (refocus) csBtn.focus(); }
+csBtn.addEventListener('keydown', e => {
+  if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openMenu(0); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(mItems.length - 1); }
+});
+csBtn.addEventListener('click', () => { csMenu.hidden ? openMenu(0) : closeMenu(false); });
+csMenu.addEventListener('keydown', e => {
+  const i = mItems.indexOf(document.activeElement), n = mItems.length;
+  let to = -1;
+  switch (e.key) {
+    case 'ArrowDown': to = (i + 1) % n; break;
+    case 'ArrowUp': to = (i - 1 + n) % n; break;
+    case 'Home': to = 0; break;
+    case 'End': to = n - 1; break;
+    case 'Enter': case ' ': e.preventDefault(); applyStatus(STATUSES[i]); return;
+    case 'Escape': e.preventDefault(); closeMenu(true); return;
+    case 'Tab': e.preventDefault(); closeMenu(false); (e.shiftKey ? csBtn : $('#bulkDel')).focus(); return;
+    default:
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const ch = fold(e.key);
+        for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (fold(STATUSES[j]).startsWith(ch)) { to = j; break; } }
+        if (to < 0) { e.preventDefault(); return; }
+      } else return;
+  }
+  e.preventDefault(); mItems[to].focus();
+});
+csMenu.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li && document.activeElement !== li) li.focus(); });
+csMenu.addEventListener('click', e => { const li = e.target.closest('li'); if (li) applyStatus(STATUSES[mItems.indexOf(li)]); });
+function applyStatus(status) {
+  const n = sel.size;
+  db.contacts.forEach(c => { if (sel.has(c.id)) c.status = status; });
+  write(db); // a refused write shows no message (spec 5, Storage refused)
+  closeMenu(false); sel.clear(); render(); focusFallback();
+  announce(`${plural(n)} moved to ${status}`);
+}
+
+/* ---------- dialogs ---------- */
+const dlg = $('#dlg'), cdlg = $('#cdlg'), form = $('#form');
+for (const d of [dlg, cdlg]) {
+  d.addEventListener('close', () => {
+    if (openPop && d.contains(openPop.root)) openPop.close();
+    const after = d._after, opener = d._opener; d._after = d._opener = null;
+    if (after) after();
+    else if (visible(opener)) focusEl(opener);
+    else focusFallback();
+  });
+  d.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...d.querySelectorAll('input,button,[tabindex="0"]')].filter(el => visible(el) && !el.disabled);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+}
+$('#dlgCancel').addEventListener('click', () => dlg.close());
+$('#cCancel').addEventListener('click', () => cdlg.close());
+
+/* confirm */
+let pendingDelete = [];
+function nameList(names) {
+  if (names.length === 1) return names[0];
+  if (names.length <= 3) return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  return names.slice(0, 3).join(', ') + ` and ${names.length - 3} more`;
+}
+let bulkDelete = false;
+function openConfirm(ids, opener, bulk = false) {
+  pendingDelete = ids; bulkDelete = bulk;
+  const cs = ids.map(id => db.contacts.find(c => c.id === id));
+  if (!bulk) {
+    $('#cTitle').textContent = 'Delete this contact?';
+    $('#cText').textContent = `${cs[0].name} (${cs[0].company}) will be deleted. This can’t be undone.`;
+    $('#cOk').textContent = 'Delete contact';
+  } else {
+    $('#cTitle').textContent = `Delete ${plural(ids.length)}?`;
+    $('#cText').textContent = `${nameList(cs.map(c => c.name))} will be deleted. This can’t be undone.`;
+    $('#cOk').textContent = `Delete ${plural(ids.length)}`;
+  }
+  cdlg._opener = opener;
+  cdlg.showModal();
+  $('#cCancel').focus();
+}
+$('#cOk').addEventListener('click', () => {
+  const ids = pendingDelete, one = !bulkDelete;
+  const i = pageRows.findIndex(c => c.id === ids[0]), n = pageRows.length;
+  const gone = db.contacts.find(c => c.id === ids[0]);
+  db.contacts = db.contacts.filter(c => !ids.includes(c.id));
+  ids.forEach(id => sel.delete(id));
+  write(db); // a refused write shows no message (spec 5, Storage refused)
+  if (one && n === 1 && page > 1) page--;
+  render();
+  cdlg._after = () => {
+    if (!one) return focusFallback();
+    if (grid.hidden) return focusFallback();
+    const r = n === 1 ? pageRows.length : i < n - 1 ? i + 1 : i; // row index in the grid (header is row 0)
+    if (r >= 1 && r <= pageRows.length) focusCell(r, 8); else focusFallback();
+  };
+  cdlg.close();
+  announce(one ? `Deleted ${gone.name}` : `Deleted ${plural(ids.length)}`);
+});
+
+/* add / edit form */
+const fName = $('#fName'), fCompany = $('#fCompany'), fEmail = $('#fEmail'), fPhone = $('#fPhone');
+let editing = null, tried = false;
+const date = makeDate($('#dateBox'), () => liveCheck('date', false), () => liveCheck('date', true));
+const ERR = { name: $('#eName'), company: $('#eCompany'), email: $('#eEmail'), date: $('#eDate') };
+const DATE_ERR = ['Enter a full date or leave it empty', 'Enter the year in full, like 2026', 'That date doesn’t exist', 'Enter today or an earlier date'];
+function checkDate() {
+  const t = date.get().map((s, i) => (i < 2 && s !== '' && +s === 0) ? '' : s); // a lone 0 counts as empty
+  const filled = t.filter(Boolean).length;
+  if (!filled) return { err: '', iso: null };
+  if (filled < 3) return { err: DATE_ERR[0] };
+  const [m, d, y] = t.map(Number);
+  if (y < 1900) return { err: DATE_ERR[1] };
+  if (d > lastDay(m, y)) return { err: DATE_ERR[2] };
+  const iso = `${pad(y, 4)}-${pad(m)}-${pad(d)}`;
+  if (iso > todayIso()) return { err: DATE_ERR[3] };
+  return { err: '', iso };
+}
+const CHECKS = {
+  name: () => fName.value.trim() ? '' : 'Enter a name',
+  company: () => fCompany.value.trim() ? '' : 'Enter a company',
+  email: () => { const v = fEmail.value.trim(); return !v ? 'Enter an email address' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address like name@company.com'; },
+  date: () => checkDate().err,
+};
+function setErr(key, msg) {
+  ERR[key].textContent = msg;
+  if (key === 'date') date.setInvalid(!!msg);
+  else { const f = { name: fName, company: fCompany, email: fEmail }[key]; msg ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); }
+}
+// after the first Save: an error clears as soon as the field is valid, and is re-checked on leaving
+function liveCheck(key, leaving) {
+  if (!tried) return;
+  const msg = CHECKS[key]();
+  if (!msg || leaving) setErr(key, msg);
+}
+[['name', fName], ['company', fCompany], ['email', fEmail]].forEach(([k, f]) => {
+  f.addEventListener('input', () => liveCheck(k, false));
+});
+// "leaving a field" is worked out from where focus is, not from blur: Chromium sends no focus events while its window is in the background
+let lastEl = null;
+function syncDialogFocus() {
+  date.sync();
+  const a = document.activeElement; if (a === lastEl) return;
+  const prev = lastEl; lastEl = a;
+  const k = prev && { fName: 'name', fCompany: 'company', fEmail: 'email' }[prev.id];
+  if (k) liveCheck(k, true);
+}
+dlg.addEventListener('keydown', syncDialogFocus, true);
+dlg.addEventListener('keydown', () => setTimeout(syncDialogFocus));
+['pointerdown', 'focusin', 'focusout'].forEach(t => dlg.addEventListener(t, () => setTimeout(syncDialogFocus)));
+
+function openForm(c, opener) {
+  editing = c; tried = false;
+  $('#dlgTitle').textContent = c ? 'Edit contact' : 'Add contact';
+  $('#dlgSave').textContent = c ? 'Save changes' : 'Add contact';
+  $('#alert').hidden = true; $('#alert').textContent = '';
+  fName.value = c ? c.name : ''; fCompany.value = c ? c.company : ''; fEmail.value = c ? c.email : ''; fPhone.value = c ? c.phone : '';
+  dOwner.value = c ? c.owner : OWNERS[0]; dStatus.value = c ? c.status : STATUSES[0];
+  date.setIso(c ? c.lastContacted : null);
+  Object.keys(ERR).forEach(k => setErr(k, ''));
+  dlg._opener = opener;
+  dlg.showModal();
+  fName.focus(); lastEl = fName;
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (openPop) openPop.close();
+  tried = true;
+  let first = null;
+  for (const k of ['name', 'company', 'email', 'date']) {
+    const msg = CHECKS[k](); setErr(k, msg);
+    if (msg && !first) first = k;
+  }
+  if (first) { first === 'date' ? date.focusPart(0) : { name: fName, company: fCompany, email: fEmail }[first].focus(); return; }
+  const rec = { name: fName.value.trim(), company: fCompany.value.trim(), email: fEmail.value.trim(), phone: fPhone.value.trim(),
+    owner: dOwner.value, status: dStatus.value, lastContacted: checkDate().iso };
+  let next;
+  if (editing) { rec.id = editing.id; next = { contacts: db.contacts.map(c => c.id === rec.id ? rec : c), nextId: db.nextId }; }
+  else { rec.id = db.nextId; next = { contacts: [rec, ...db.contacts], nextId: db.nextId + 1 }; }
+  if (!write(next)) {
+    const a = $('#alert');
+    a.textContent = `The contact wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select ${editing ? 'Save changes' : 'Add contact'} again.`;
+    a.hidden = false; $('#dlgSave').focus(); return;
+  }
+  db = next;
+  if (!matches(rec)) { q = ''; $('#search').value = ''; fStatus = ''; fOwner = ''; statusFilter.value = ''; ownerFilter.value = ''; }
+  sel.clear();
+  const idx = view().findIndex(c => c.id === rec.id);
+  page = Math.floor(idx / PER) + 1;
+  render();
+  dlg._after = () => focusCell(idx % PER + 1, 7);
+  const msg = editing ? `Saved ${rec.name}` : `Added ${rec.name}`;
+  dlg.close();
+  announce(msg);
+});
+
+/* ---------- date field (hand-built, en-US mm / dd / yyyy) ---------- */
+function makeDate(box, onChange, onLeave) {
+  const cal = $('#cal'), calBtn = $('#calBtn'), calPrev = $('#calPrev'), calNext = $('#calNext'), calDays = $('#calDays');
+  const parts = [...box.querySelectorAll('.part')];
+  const PH = ['mm', 'dd', 'yyyy'], LEN = [2, 2, 4];
+  const t = ['', '', ''], typing = [false, false, false];
+  const range = i => i === 0 ? [1, 12] : i === 1 ? [1, lastDay(+t[0] || 0, +t[2] || 0)] : [1, 9999];
+  function paint() {
+    parts.forEach((el, i) => {
+      el.textContent = t[i] || PH[i];
+      el.classList.toggle('ph', !t[i]);
+      if (+t[i] >= 1) el.setAttribute('aria-valuenow', +t[i]); else el.removeAttribute('aria-valuenow'); // a lone 0 is below aria-valuemin
+      el.setAttribute('aria-valuetext', t[i] || 'Empty');
+    });
+    const k = realKey();
+    calBtn.setAttribute('aria-label', k ? 'Choose date, ' + longDate(...fromKey(k)) : 'Choose date');
+  }
+  const changed = () => { paint(); onChange(); };
+  let cur = -1; // the part that has focus, as far as this field knows
+  function sync() {
+    const a = document.activeElement;
+    if (!cal.hidden && a !== calBtn && !cal.contains(a)) closeCal(); // focus leaving closes the calendar
+    const j = parts.indexOf(a);
+    if (j === cur) return;
+    const prev = cur; cur = j;
+    if (j >= 0) typing[j] = false; // focusing a part and typing replaces it
+    if (prev >= 0 && prev < 2 && t[prev] !== '' && +t[prev] === 0) { t[prev] = ''; changed(); } // a lone 0 empties on leaving
+    if (j < 0) onLeave();
+  }
+  const go = i => { parts[i].focus(); sync(); };
+  function digit(i, c) {
+    if (i === 2) {
+      if (!typing[2] || t[2].length >= 4) { t[2] = c; typing[2] = true; } else t[2] += c;
+      return;
+    }
+    const top = i === 0 ? 12 : 31, maxFirst = i === 0 ? 1 : 3;
+    const fresh = () => {
+      if (+c > maxFirst) { t[i] = '0' + c; typing[i] = false; go(i + 1); }
+      else { t[i] = c; typing[i] = true; }
+    };
+    if (!typing[i]) return fresh();
+    const cand = t[i] + c;
+    if (cand === '00') { t[i] = ''; typing[i] = false; go(i + 1); }
+    else if (+cand > top) fresh();
+    else { t[i] = cand; typing[i] = false; go(i + 1); }
+  }
+  function step(i, delta, toEnd) {
+    const [min, max] = range(i);
+    let v;
+    if (toEnd) v = toEnd < 0 ? min : max;
+    else if (!t[i]) v = todayParts()[i];
+    else { const span = max - min + 1; v = Math.min(+t[i], max); v = ((v - min + delta) % span + span) % span + min; }
+    t[i] = pad(v, LEN[i]); typing[i] = false;
+  }
+  parts.forEach((el, i) => {
+    el.addEventListener('keydown', e => {
+      sync();
+      const k = e.key;
+      if (k === 'Tab') { setTimeout(sync); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^\d$/.test(k)) { e.preventDefault(); digit(i, k); changed(); return; }
+      switch (k) {
+        case 'ArrowLeft': if (i > 0) go(i - 1); break;
+        case 'ArrowRight': if (i < 2) go(i + 1); break;
+        case 'ArrowUp': step(i, 1); break;
+        case 'ArrowDown': step(i, -1); break;
+        case 'PageUp': step(i, [3, 7, 5][i]); break;
+        case 'PageDown': step(i, -[3, 7, 5][i]); break;
+        case 'Home': step(i, 0, -1); break;
+        case 'End': step(i, 0, 1); break;
+        case 'Backspace':
+          if (typing[i] && t[i]) { t[i] = t[i].slice(0, -1); if (!t[i]) typing[i] = false; }
+          else if (t[i]) t[i] = '';
+          else if (i > 0) go(i - 1);
+          break;
+        case 'Delete': t[i] = ''; typing[i] = false; break;
+        case '/': case '-': case '.':
+          if (t[i] && i < 2) { if (t[i].length === 1) t[i] = '0' + t[i]; typing[i] = false; go(i + 1); }
+          break;
+        case 'Enter': e.preventDefault(); box.closest('form').requestSubmit(); return;
+        default:
+          if (k.length === 1) e.preventDefault();
+          return;
+      }
+      e.preventDefault(); changed();
+    });
+    el.addEventListener('paste', e => {
+      e.preventDefault();
+      const s = (e.clipboardData.getData('text') || '').trim();
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), y, mo, d;
+      if (m) [y, mo, d] = [+m[1], +m[2], +m[3]];
+      else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) [mo, d, y] = [+m[1], +m[2], +m[3]];
+      else return;
+      if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > lastDay(mo, y)) return;
+      t[0] = pad(mo); t[1] = pad(d); t[2] = pad(y, 4); typing.fill(false); changed();
+    });
+  });
+  box.addEventListener('mousedown', e => {
+    if (e.target.closest('.calbtn')) return;
+    if (e.target.classList.contains('part')) { setTimeout(sync); return; }
+    e.preventDefault();
+    let best = parts[0], dist = Infinity;
+    parts.forEach(p => { const r = p.getBoundingClientRect(), dd = Math.abs(e.clientX - (r.left + r.width / 2)); if (dd < dist) { dist = dd; best = p; } });
+    best.focus(); sync();
+  });
+  $('#lblDate').addEventListener('click', () => go(0));
+
+  /* calendar (copies ui-sdk's Date Picker and Calendar: spec 5, Last contacted: the calendar) */
+  const MIN = 19000101;
+  const key = (y, m, d) => y * 10000 + m * 100 + d;
+  const fromKey = k => [Math.floor(k / 10000), Math.floor(k / 100) % 100, k % 100];
+  const addDays = (k, n) => { const [y, m, d] = fromKey(k); const dt = new Date(y, m - 1, d + n); return key(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()); };
+  const addMonths = (k, n) => { const [y, m, d] = fromKey(k); const i = y * 12 + m - 1 + n, yy = Math.floor(i / 12), mm = i % 12 + 1; return key(yy, mm, Math.min(d, lastDay(mm, yy))); };
+  const longDate = (y, m, d) => new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const nowKey = () => { const [m, d, y] = todayParts(); return key(y, m, d); };
+  // the field's date when it is a real date from 1900-01-01 to today, else 0
+  function realKey() {
+    if (!t.every(Boolean)) return 0;
+    const [m, d, y] = t.map(Number);
+    if (!m || !d || d > lastDay(m, y)) return 0;
+    const k = key(y, m, d);
+    return k >= MIN && k <= nowKey() ? k : 0;
+  }
+  let today = 0, picked = 0, stop = 0, vy = 0, vm = 0, side = '';
+  const calPop = { root: cal, inside: n => cal.contains(n) || calBtn.contains(n), close: () => closeCal() };
+  const clamp = k => Math.min(today, Math.max(MIN, k));
+  function show(k) { [vy, vm] = fromKey(k); stop = k; drawCal(); place(); }
+  function drawCal() {
+    $('#calTitle').textContent = new Date(vy, vm - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    calPrev.setAttribute('aria-disabled', String(vy === 1900 && vm === 1));
+    calNext.setAttribute('aria-disabled', String(key(vy, vm, 1) >= key(...fromKey(today).slice(0, 2), 1)));
+    const lead = new Date(vy, vm - 1, 1).getDay(), n = lastDay(vm, vy), cells = [];
+    for (let i = 0; i < lead; i++) cells.push('<div class="day blank" role="gridcell"></div>');
+    for (let d = 1; d <= n; d++) {
+      const k = key(vy, vm, d), off = k > today || k < MIN;
+      cells.push(`<div class="day" role="gridcell" data-d="${k}" aria-label="${longDate(vy, vm, d)}" aria-selected="${k === picked}"`
+        + (k === today ? ' aria-current="date"' : '') + (off ? ' aria-disabled="true"' : ` tabindex="${k === stop ? 0 : -1}"`) + `>${d}</div>`);
+    }
+    while (cells.length % 7) cells.push('<div class="day blank" role="gridcell"></div>');
+    let h = '';
+    for (let i = 0; i < cells.length; i += 7) h += `<div class="cal-row" role="row">${cells.slice(i, i + 7).join('')}</div>`;
+    calDays.innerHTML = h;
+  }
+  const dayEl = k => calDays.querySelector(`[data-d="${k}"]`);
+  // below if it fits with 8px to spare, else above; once below it stays below (capped, scrolling); above moves below as soon as it fits
+  function place() {
+    const css = getComputedStyle(document.documentElement), gap = parseFloat(css.getPropertyValue('--space-1')), edge = parseFloat(css.getPropertyValue('--space-2'));
+    cal.style.maxHeight = 'none'; cal.style.top = '0px';
+    const h = cal.offsetHeight, r = box.getBoundingClientRect(), roomBelow = innerHeight - edge - (r.bottom + gap), roomAbove = r.top - gap - edge;
+    if (side !== 'below') side = h <= roomBelow ? 'below' : 'above';
+    if (side === 'below') { cal.style.top = r.bottom + gap + 'px'; cal.style.maxHeight = roomBelow + 'px'; }
+    else { cal.style.top = r.top - gap - Math.min(h, roomAbove) + 'px'; cal.style.maxHeight = roomAbove + 'px'; }
+    cal.style.left = r.right - cal.offsetWidth + 'px';
+  }
+  function openCal() {
+    if (openPop) openPop.close();
+    today = nowKey(); picked = realKey(); side = '';
+    cal.hidden = false; calBtn.setAttribute('aria-expanded', 'true'); openPop = calPop;
+    show(picked || today);
+    dayEl(stop).focus();
+    syncDialogFocus(); side = ''; place(); // a leave-the-field error shown or hidden just now re-centres the dialog: place it again
+  }
+  function closeCal(refocus) {
+    if (cal.hidden) return;
+    cal.hidden = true; calBtn.setAttribute('aria-expanded', 'false');
+    if (openPop === calPop) openPop = null;
+    if (refocus) calBtn.focus();
+  }
+  function pick(k) {
+    const [y, m, d] = fromKey(k);
+    t[0] = pad(m); t[1] = pad(d); t[2] = pad(y, 4); typing.fill(false);
+    closeCal(true); changed();
+  }
+  function turn(n) { // Previous / Next month: the Tab stop becomes the selected day, else today, else the 1st
+    const [y, m] = fromKey(addMonths(key(vy, vm, 1), n)), inMonth = k => k && Math.floor(k / 100) === y * 100 + m;
+    show(inMonth(picked) ? picked : inMonth(today) ? today : key(y, m, 1));
+  }
+  calBtn.addEventListener('click', () => { cal.hidden ? openCal() : closeCal(true); });
+  calBtn.addEventListener('keydown', e => {
+    if (cal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCal(true); }
+    else if (e.key === 'Tab' && e.shiftKey) closeCal();
+  });
+  cal.addEventListener('mousedown', e => e.preventDefault()); // a press in the calendar never moves focus out of it
+  calPrev.addEventListener('click', () => { if (calPrev.getAttribute('aria-disabled') !== 'true') turn(-1); calPrev.focus(); });
+  calNext.addEventListener('click', () => { if (calNext.getAttribute('aria-disabled') !== 'true') turn(1); calNext.focus(); });
+  calDays.addEventListener('click', e => { const el = e.target.closest('[data-d]'); if (el && el.getAttribute('aria-disabled') !== 'true') pick(+el.dataset.d); });
+  cal.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCal(true); return; }
+    const el = e.target.closest && e.target.closest('[data-d]'); if (!el) return;
+    const k = +el.dataset.d, wd = new Date(vy, vm - 1, k % 100).getDay();
+    let to;
+    switch (e.key) {
+      case 'ArrowLeft': to = addDays(k, -1); break;
+      case 'ArrowRight': to = addDays(k, 1); break;
+      case 'ArrowUp': to = addDays(k, -7); break;
+      case 'ArrowDown': to = addDays(k, 7); break;
+      case 'Home': to = addDays(k, -wd); break;
+      case 'End': to = addDays(k, 6 - wd); break;
+      case 'PageUp': to = addMonths(k, e.shiftKey ? -12 : -1); break;
+      case 'PageDown': to = addMonths(k, e.shiftKey ? 12 : 1); break;
+      case 'Enter': case ' ': e.preventDefault(); pick(k); return;
+      case 'Tab': if (!e.shiftKey) { e.preventDefault(); closeCal(); $('#dlgCancel').focus(); } return;
+      default: return;
+    }
+    e.preventDefault();
+    to = clamp(to);
+    const [y, m] = fromKey(to);
+    if (y !== vy || m !== vm) show(to); else { stop = to; drawCal(); }
+    dayEl(to).focus();
+  });
+  // leaving the window closes it; focus that was in it goes to the calendar button
+  const leaveWindow = () => { if (!cal.hidden) { const inCal = cal.contains(document.activeElement); closeCal(); if (inCal) calBtn.focus(); } };
+  window.addEventListener('blur', e => { if (e.target === window) leaveWindow(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leaveWindow(); });
+
+  paint();
+  return {
+    get: () => t.slice(),
+    sync,
+    setIso(iso) { closeCal(); cur = -1; if (iso) { const [y, m, d] = iso.split('-'); t[0] = m; t[1] = d; t[2] = y; } else t.fill(''); typing.fill(false); paint(); },
+    setInvalid(on) { box.classList.toggle('invalid', on); parts.forEach(p => on ? p.setAttribute('aria-invalid', 'true') : p.removeAttribute('aria-invalid')); },
+    focusPart: go,
+  };
+}
+
+render();
+</script>
+</body>
+</html>

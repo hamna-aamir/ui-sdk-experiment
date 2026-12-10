@@ -1,0 +1,245 @@
+# contacts · selected · web · light · 1440x900
+Taken: 2026-12-10 12:55 PKT · http://localhost:8103/contacts.html · Orca browser tab a52cfad1-c5f3-4215-9c44-5299c48fe94d
+
+## How it was reached
+Fresh load (storage cleared, reload, viewport 1440x900), pointer parked at x 700 y 850. Real key presses: Tab x5 (grid, header box), ArrowDown (row 1 box), Space (selects Olivia Bennett), ArrowDown (row 2 box), Space (Marcus Lee), ArrowDown x2 (row 4 box), Space (Tomás Rivera). Focus look: read live, Orca's window had OS focus (hasFocus true, :focus-visible true on row 4's box); the ring is drawn on the visible box (.cb:focus-visible + .box).
+
+## Structure (orca snapshot --selector "main")
+page: a52cfad1-c5f3-4215-9c44-5299c48fe94d
+Contacts · CRM — http://localhost:8103/contacts.html
+- main
+  - sectionheader
+    - heading "Contacts" [level=1, ref=e1012]
+    - StaticText "28 contacts"
+    - button "Add contact" [ref=e1013]
+  - generic
+    - searchbox "Search name, company or email" [ref=e1014]
+    - StaticText "Status"
+    - combobox "Status All statuses" [expanded=false, ref=e1015]: All statuses
+      - StaticText "All statuses"
+    - StaticText "Owner"
+    - combobox "Owner All owners" [expanded=false, ref=e1016]: All owners
+      - StaticText "All owners"
+    - group "Selected contacts"
+      - StaticText "3 selected"
+      - generic
+        - button "Change status" [expanded=false, ref=e1162]
+      - button "Delete selected" [ref=e1155]
+        - StaticText "Delete"
+      - button "Clear selection" [ref=e1156]
+        - StaticText "Clear"
+  - grid "Contacts"
+    - rowgroup
+      - row "Select all contacts on this page Sort by Name Sort by Company Email Owner Status Sort by Last contacted Edit Delete"
+        - columnheader "Select all contacts on this page" [ref=e1022] clickable [cursor:pointer]
+          - checkbox "Select all contacts on this page" [checked=mixed, ref=e1121]
+        - columnheader "Sort by Name" [ref=e1023]
+          - button "Sort by Name" [ref=e1122]
+            - StaticText "Name"
+        - columnheader "Sort by Company" [ref=e1024]
+          - button "Sort by Company" [ref=e1123]
+            - StaticText "Company"
+        - columnheader "Email" [ref=e1025]
+        - columnheader "Owner" [ref=e1026]
+        - columnheader "Status" [ref=e1027]
+        - columnheader "Sort by Last contacted" [ref=e1028]
+          - button "Sort by Last contacted" [ref=e1124]
+            - StaticText "Last contacted"
+        - columnheader "Edit" [ref=e1029]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e1030]
+          - StaticText "Delete"
+    - rowgroup
+      - row "Select Olivia Bennett Olivia Bennett Northwind Traders olivia.bennett@northwind.com Ayesha Khan Customer Dec 4, 2026 Edit Olivia Bennett Delete Olivia Bennett" [selected]
+        - gridcell "Select Olivia Bennett" [ref=e1413] clickable [cursor:pointer]
+          - checkbox "Select Olivia Bennett" [checked=true, ref=e1503]
+        - gridcell "Olivia Bennett" [ref=e1414]
+        - gridcell "Northwind Traders" [ref=e1415]
+        - gridcell "olivia.bennett@northwind.com" [ref=e1416]
+        - gridcell "Ayesha Khan" [ref=e1417]
+        - gridcell "Customer" [ref=e1418]
+        - gridcell "Dec 4, 2026" [ref=e1419]
+        - gridcell "Edit Olivia Bennett" [ref=e1420]
+          - button "Edit Olivia Bennett" [ref=e1504]
+            - StaticText "Edit"
+        - gridcell "Delete Olivia Bennett" [ref=e1421]
+          - button "Delete Olivia Bennett" [ref=e1505]
+            - StaticText "Delete"
+      - row "Select Marcus Lee Marcus Lee Bluepeak Labs marcus@bluepeaklabs.io Daniel Ortiz Prospect Nov 21, 2026 Edit Marcus Lee Delete Marcus Lee" [selected]
+        - gridcell "Select Marcus Lee" [ref=e1422] clickable [cursor:pointer]
+          - checkbox "Select Marcus Lee" [checked=true, ref=e1506]
+        - gridcell "Marcus Lee" [ref=e1423]
+        - gridcell "Bluepeak Labs" [ref=e1424]
+        - gridcell "marcus@bluepeaklabs.io" [ref=e1425]
+        - gridcell "Daniel Ortiz" [ref=e1426]
+        - gridcell "Prospect" [ref=e1427]
+        - gridcell "Nov 21, 2026" [ref=e1428]
+        - gridcell "Edit Marcus Lee" [ref=e1429]
+          - button "Edit Marcus Lee" [ref=e1507]
+            - StaticText "Edit"
+        - gridcell "Delete Marcus Lee" [ref=e1430]
+          - button "Delete Marcus Lee" [ref=e1508]
+            - StaticText "Delete"
+      - row "Select Sara Ahmed Sara Ahmed Harbor & Co. sara.ahmed@harborco.com Mei Chen Lead Dec 8, 2026 Edit Sara Ahmed Delete Sara Ahmed"
+        - gridcell "Select Sara Ahmed" [ref=e1431] clickable [cursor:pointer]
+          - checkbox "Select Sara Ahmed" [checked=false, ref=e1509]
+        - gridcell "Sara Ahmed" [ref=e1432]
+        - gridcell "Harbor & Co." [ref=e1433]
+        - gridcell "sara.ahmed@harborco.com" [ref=e1434]
+        - gridcell "Mei Chen" [ref=e1435]
+        - gridcell "Lead" [ref=e1436]
+        - gridcell "Dec 8, 2026" [ref=e1437]
+        - gridcell "Edit Sara Ahmed" [ref=e1438]
+          - button "Edit Sara Ahmed" [ref=e1510]
+            - StaticText "Edit"
+        - gridcell "Delete Sara Ahmed" [ref=e1439]
+          - button "Delete Sara Ahmed" [ref=e1511]
+            - StaticText "Delete"
+      - row "Select Tomás Rivera Tomás Rivera Sandline Logistics tomas.rivera@sandline.com Sofia Rossi Customer Oct 15, 2026 Edit Tomás Rivera Delete Tomás Rivera" [selected]
+        - gridcell "Select Tomás Rivera" [ref=e1440] clickable [cursor:pointer]
+          - checkbox "Select Tomás Rivera" [checked=true, ref=e1512]
+        - gridcell "Tomás Rivera" [ref=e1441]
+        - gridcell "Sandline Logistics" [ref=e1442]
+        - gridcell "tomas.rivera@sandline.com" [ref=e1443]
+        - gridcell "Sofia Rossi" [ref=e1444]
+        - gridcell "Customer" [ref=e1445]
+        - gridcell "Oct 15, 2026" [ref=e1446]
+        - gridcell "Edit Tomás Rivera" [ref=e1447]
+          - button "Edit Tomás Rivera" [ref=e1513]
+            - StaticText "Edit"
+        - gridcell "Delete Tomás Rivera" [ref=e1448]
+          - button "Delete Tomás Rivera" [ref=e1514]
+            - StaticText "Delete"
+      - row "Select Hannah Schmidt Hannah Schmidt Verde Studio hannah@verdestudio.de Ayesha Khan Inactive Feb 11, 2026 Edit Hannah Schmidt Delete Hannah Schmidt"
+        - gridcell "Select Hannah Schmidt" [ref=e1449] clickable [cursor:pointer]
+          - checkbox "Select Hannah Schmidt" [checked=false, ref=e1515]
+        - gridcell "Hannah Schmidt" [ref=e1450]
+        - gridcell "Verde Studio" [ref=e1451]
+        - gridcell "hannah@verdestudio.de" [ref=e1452]
+        - gridcell "Ayesha Khan" [ref=e1453]
+        - gridcell "Inactive" [ref=e1454]
+        - gridcell "Feb 11, 2026" [ref=e1455]
+        - gridcell "Edit Hannah Schmidt" [ref=e1456]
+          - button "Edit Hannah Schmidt" [ref=e1516]
+            - StaticText "Edit"
+        - gridcell "Delete Hannah Schmidt" [ref=e1457]
+          - button "Delete Hannah Schmidt" [ref=e1517]
+            - StaticText "Delete"
+      - row "Select James Whitaker James Whitaker Northwind Traders james.whitaker@northwind.com Daniel Ortiz Customer Sep 30, 2026 Edit James Whitaker Delete James Whitaker"
+        - gridcell "Select James Whitaker" [ref=e1458] clickable [cursor:pointer]
+          - checkbox "Select James Whitaker" [checked=false, ref=e1518]
+        - gridcell "James Whitaker" [ref=e1459]
+        - gridcell "Northwind Traders" [ref=e1460]
+        - gridcell "james.whitaker@northwind.com" [ref=e1461]
+        - gridcell "Daniel Ortiz" [ref=e1462]
+        - gridcell "Customer" [ref=e1463]
+        - gridcell "Sep 30, 2026" [ref=e1464]
+        - gridcell "Edit James Whitaker" [ref=e1465]
+          - button "Edit James Whitaker" [ref=e1519]
+            - StaticText "Edit"
+        - gridcell "Delete James Whitaker" [ref=e1466]
+          - button "Delete James Whitaker" [ref=e1520]
+            - StaticText "Delete"
+      - row "Select Priya Nair Priya Nair Monsoon Analytics priya.nair@monsoon.ai Mei Chen Prospect Nov 2, 2026 Edit Priya Nair Delete Priya Nair"
+        - gridcell "Select Priya Nair" [ref=e1467] clickable [cursor:pointer]
+          - checkbox "Select Priya Nair" [checked=false, ref=e1521]
+        - gridcell "Priya Nair" [ref=e1468]
+        - gridcell "Monsoon Analytics" [ref=e1469]
+        - gridcell "priya.nair@monsoon.ai" [ref=e1470]
+        - gridcell "Mei Chen" [ref=e1471]
+        - gridcell "Prospect" [ref=e1472]
+        - gridcell "Nov 2, 2026" [ref=e1473]
+        - gridcell "Edit Priya Nair" [ref=e1474]
+          - button "Edit Priya Nair" [ref=e1522]
+            - StaticText "Edit"
+        - gridcell "Delete Priya Nair" [ref=e1475]
+          - button "Delete Priya Nair" [ref=e1523]
+            - StaticText "Delete"
+      - row "Select Lucas Martin Lucas Martin Atelier Nord lucas.martin@ateliernord.fr Sofia Rossi Lead Never Edit Lucas Martin Delete Lucas Martin"
+        - gridcell "Select Lucas Martin" [ref=e1476] clickable [cursor:pointer]
+          - checkbox "Select Lucas Martin" [checked=false, ref=e1524]
+        - gridcell "Lucas Martin" [ref=e1477]
+        - gridcell "Atelier Nord" [ref=e1478]
+        - gridcell "lucas.martin@ateliernord.fr" [ref=e1479]
+        - gridcell "Sofia Rossi" [ref=e1480]
+        - gridcell "Lead" [ref=e1481]
+        - gridcell "Never" [ref=e1482]
+        - gridcell "Edit Lucas Martin" [ref=e1483]
+          - button "Edit Lucas Martin" [ref=e1525]
+            - StaticText "Edit"
+        - gridcell "Delete Lucas Martin" [ref=e1484]
+          - button "Delete Lucas Martin" [ref=e1526]
+            - StaticText "Delete"
+      - row "Select Kenji Watanabe Kenji Watanabe Kumo Systems kenji@kumosystems.jp Ayesha Khan Customer Jul 18, 2026 Edit Kenji Watanabe Delete Kenji Watanabe"
+        - gridcell "Select Kenji Watanabe" [ref=e1485] clickable [cursor:pointer]
+          - checkbox "Select Kenji Watanabe" [checked=false, ref=e1527]
+        - gridcell "Kenji Watanabe" [ref=e1486]
+        - gridcell "Kumo Systems" [ref=e1487]
+        - gridcell "kenji@kumosystems.jp" [ref=e1488]
+        - gridcell "Ayesha Khan" [ref=e1489]
+        - gridcell "Customer" [ref=e1490]
+        - gridcell "Jul 18, 2026" [ref=e1491]
+        - gridcell "Edit Kenji Watanabe" [ref=e1492]
+          - button "Edit Kenji Watanabe" [ref=e1528]
+            - StaticText "Edit"
+        - gridcell "Delete Kenji Watanabe" [ref=e1493]
+          - button "Delete Kenji Watanabe" [ref=e1529]
+            - StaticText "Delete"
+      - row "Select Grace Okafor Grace Okafor Copperleaf Software grace.okafor@copperleaf.io Daniel Ortiz Prospect Dec 1, 2026 Edit Grace Okafor Delete Grace Okafor"
+        - gridcell "Select Grace Okafor" [ref=e1494] clickable [cursor:pointer]
+          - checkbox "Select Grace Okafor" [checked=false, ref=e1530]
+        - gridcell "Grace Okafor" [ref=e1495]
+        - gridcell "Copperleaf Software" [ref=e1496]
+        - gridcell "grace.okafor@copperleaf.io" [ref=e1497]
+        - gridcell "Daniel Ortiz" [ref=e1498]
+        - gridcell "Prospect" [ref=e1499]
+        - gridcell "Dec 1, 2026" [ref=e1500]
+        - gridcell "Edit Grace Okafor" [ref=e1501]
+          - button "Edit Grace Okafor" [ref=e1531]
+            - StaticText "Edit"
+        - gridcell "Delete Grace Okafor" [ref=e1502]
+          - button "Delete Grace Okafor" [ref=e1532]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e1011]
+    - paragraph
+      - StaticText "Showing 1–10 of 28 contacts"
+    - generic
+      - button "Previous page" [disabled, ref=e1408]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e1409]
+        - StaticText "1"
+      - button "Page 2" [ref=e1410]
+        - StaticText "2"
+      - button "Page 3" [ref=e1411]
+        - StaticText "3"
+      - button "Next page" [ref=e1412]
+        - StaticText "Next"
+
+## Values (computed, one line per element)
+toolbar: "Status All statuses Owner All owners 3 selected Change statu" · box 120,96 1200x40 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none
+bulk bar: "3 selected Change status Delete Clear" · box 931,96 388.8x40 · color rgb(26, 26, 26) · bg rgb(237, 242, 252) · font 15px/22.5px w400 · pad 4px 4px 4px 16px · gap 8px · radius 8px · border none
+count: "3 selected" · box 947,105 74.8x22.5 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px · radius 0px · border none · tabular-nums
+Change status: "Change status" · box 1038,100 134.3x32 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · cursor pointer
+Change status chevron: box 1151,109 9.9x9.9 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 14px/21px w400 · pad 0px · radius 0px · border right 1.5px rgb(102, 102, 102), bottom 1.5px rgb(102, 102, 102) · cursor pointer · transform matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, -2)
+Delete (bar): "Delete" · box 1180,100 67.8x32 · color rgb(198, 40, 40) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · cursor pointer
+Clear: "Clear" · box 1256,100 59.9x32 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14px/21px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · cursor pointer
+header box (mixed): box 136,166 18x18 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 13px/19.5px w600 · pad 0px · radius 4px · border 1.5px solid rgb(43, 89, 195) · cursor pointer · transform matrix(1, 0, 0, 1, -9, -9)
+header dash glyph: box 139,169 12x12 · color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w600 · pad 0px · radius 0px · border none · cursor pointer
+row 1: "Olivia Bennett" · box 169,198 184x48 · color rgb(26, 26, 26) · bg rgb(237, 242, 252) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 1 box: box 136,213 18x18 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 0px · radius 4px · border 1.5px solid rgb(43, 89, 195) · cursor pointer · transform matrix(1, 0, 0, 1, -9, -9)
+row 1 check glyph: box 139,216 12x12 · color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 0px · border none · cursor pointer
+row 2 name: "Marcus Lee" · box 169,246 184x48 · color rgb(26, 26, 26) · bg rgb(237, 242, 252) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 name (not selected): "Sara Ahmed" · box 169,294 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 4 pill on selected: "Customer" · box 923,354 76.5x24 · color rgb(29, 107, 53) · bg rgb(220, 243, 226) · font 13px/19.5px w500 · pad 0px 8px · radius 999px · border none
+row 4 box (focused): box 136,357 18x18 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 0px · radius 4px · border 1.5px solid rgb(43, 89, 195) · outline 2px solid rgb(43, 89, 195) off 1px · cursor pointer · transform matrix(1, 0, 0, 1, -9, -9)
+table: "Name Company Email Owner Status Last contacted Edit Delete O" · box 120,152 1200x527 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px · radius 8px · border 1px solid rgb(227, 227, 227)
+search: box 120,96 320x40 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 12px 0px 36px · radius 6px · border 1px solid rgb(138, 138, 138) · cursor text
+
+## Faults
+faults: none
+truncated: none
+focus: input "Select Tomás Rivera" · hasFocus true · :focus-visible true
+focus rules that paint the active element on :focus-visible (read from the stylesheet):
+  :focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+  .cb:focus-visible { outline: none; }
+  .cb:focus-visible + .box { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }

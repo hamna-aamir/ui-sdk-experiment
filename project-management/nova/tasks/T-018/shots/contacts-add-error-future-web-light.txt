@@ -1,0 +1,56 @@
+# contacts · add-error-future · web · light · 1440x900
+Taken: 2026-12-10 14:33 PKT · http://localhost:8103/contacts.html · Orca browser tab faad61d8-28ea-46f4-8d4d-967ec76b9be9 · rework 1
+
+## How it was reached
+Escape closed the dialog (focus on Add contact), Enter reopened it. Typed Nadia Rahman / Cedar Bay Hotels / nadia.rahman@cedarbay.com, Tab x4 to the month, digits 12112026 (tomorrow), Enter.
+
+## Structure (orca snapshot --selector "#dlg")
+page: faad61d8-28ea-46f4-8d4d-967ec76b9be9
+Contacts · CRM — http://localhost:8103/contacts.html
+- dialog "Add contact"
+  - form
+    - heading "Add contact" [level=2, ref=e3872]
+    - LabelText
+      - StaticText "Name (required)"
+    - textbox "Name (required)" [ref=e3873]: Nadia Rahman
+      - StaticText "Nadia Rahman"
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e3874]: Cedar Bay Hotels
+      - StaticText "Cedar Bay Hotels"
+    - LabelText
+      - StaticText "Email (required)"
+    - textbox "Email (required)" [ref=e3875]: nadia.rahman@cedarbay.com
+      - StaticText "nadia.rahman@cedarbay.com"
+    - StaticText "Owner"
+    - combobox "Owner Ayesha Khan" [expanded=false, ref=e3879]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Status"
+    - combobox "Status Lead" [expanded=false, ref=e3880]: Lead
+      - StaticText "Lead"
+    - LabelText
+      - StaticText "Phone"
+    - textbox "Phone" [ref=e3876]
+    - StaticText "Last contacted"
+    - group "Last contacted"
+      - spinbutton "month" [ref=e3881]: 12
+        - StaticText "12"
+      - spinbutton "day" [ref=e3882]: 11
+        - StaticText "11"
+      - spinbutton "year" [ref=e3883]: 2026
+        - StaticText "2026"
+      - button "Choose date" [expanded=false, ref=e3884]
+    - paragraph
+      - StaticText "Enter today or an earlier date"
+    - button "Cancel" [ref=e3877]
+    - button "Add contact" [ref=e3878]
+
+## Values and faults (computed)
+date box: "12 / 11 / 2026" · box 728,541.3 248x40 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 8px · radius 6px · border 1px solid rgb(198, 40, 40) · outline 2px solid rgb(43, 89, 195) off 1px · cursor text
+part month: "12" · box 737,547.3 34x28 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow 12 · valuetext 12 · invalid true
+part day: "11" · box 779.3,547.3 34x28 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow 11 · valuetext 11 · invalid true
+part year: "2026" · box 821.7,547.3 48x28 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow 2026 · valuetext 2026 · invalid true
+calendar button: box 941,547.3 28x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 4px · border none · cursor pointer · name "Choose date" · expanded false · glyph 947,553.3 16x16 stroke rgb(102, 102, 102)
+date error: "Enter today or an earlier date" · box 728,585.3 248x19.5 · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · radius 0px · border none · cursor auto
+focus: month · box 737,547.3 34x28 · :focus-visible true · hasFocus true · outline 3px none rgb(255, 255, 255) off 1px · bg rgb(43, 89, 195)
+faults: none

@@ -1,0 +1,23 @@
+contacts · B-O1 · calendar against the date box · web light · 1440 x 900
+Reached in my own Orca tab on port 8103 (orca viewport 1440 x 900 after every reload), real presses (orca click) and keys (orca keypress); fields filled with orca fill.
+Values: the date box (#dateBox) and the calendar (#cal) by getBoundingClientRect, y top to bottom, x left to right; gap = calendar top - box bottom (below) or box top - calendar bottom (above). Spec: 4px (--space-1), right edges aligned.
+Fix: contacts.html:1009, openCal runs syncDialogFocus() and places the calendar again after the day takes focus, so an error that the press shows or hides is in place before the calendar is measured.
+
+Check's evidence before the fix (Build QA re-check 1): A box 541-581, calendar top 597 (16px gap); B box 565-605, calendar top 597 (covers the box's bottom 8px).
+
+A · error appears below the box: Add contact, Save (empty, three errors), fill Name/Company/Email, type 12 in the month, press the calendar button
+  before press: box 553-593, calendar hidden, no date error
+  after press:  "Enter a full date or leave it empty" shown, box 541-581, calendar 585-855 x 698-976 · gap below 4 · box right 976 = calendar right 976 · focus Thursday, December 10, 2026
+A2 · same, error already shown, Escape then Enter on the button: box 541-581, calendar 585-855 · gap below 4
+B · error appears above the box: same dialog, date 12/01/2026, Name emptied, press the calendar button
+  before press: box 553-593, no name error
+  after press:  "Enter a name" shown, box 565-605, calendar 609-879 x 698-976 · gap below 4 · bottom 879 inside 900 - 8 · focus Tuesday, December 1, 2026
+C · opens above, no error: Edit Ahmed Hassan (Aug 25, 2026), press the calendar button
+  box 553-593, calendar 243-549 x 698-976 · gap above 4 (rework 1 read: 243 to 549, unchanged)
+D · opens above, error appears: same dialog, Save with Name empty, type it, empty it, press the calendar button
+  before press: box 553-593, no name error
+  after press:  "Enter a name" shown, box 565-605, calendar 255-561 x 698-976 · gap above 4 · focus Tuesday, August 25, 2026
+No error, empty field (Add contact, press the button): box 553-593, calendar 597-867 x 698-976 · gap below 4 (rework 1 read: 597 to 867, unchanged)
+
+Nothing else moved (same reads as rework 1): Aug opens above 243-549; Previous → July moves below 597-867; Next back to Aug stays below 597-892; reopen by Enter → above again 243-549; ArrowLeft + Enter picks Aug 24, calendar closes, focus on "Choose date, Monday, August 24, 2026", parts 08/24/2026; Escape closes the dialog, focus on Edit Ahmed Hassan, saved lastContacted still 2026-08-25 (nothing saved). Dialog box rows with no error: date box 553-593 as before.
+Faults: none.

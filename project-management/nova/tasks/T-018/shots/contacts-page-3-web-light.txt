@@ -1,0 +1,198 @@
+# contacts · page-3 · web · light · 1440x900
+Taken: 2026-12-10 13:00 PKT · http://localhost:8103/contacts.html · Orca browser tab a52cfad1-c5f3-4215-9c44-5299c48fe94d
+
+## How it was reached
+Fresh load (storage cleared, reload, viewport 1440x900). Real click on the "3" page button, pointer then moved to x 300 y 850. Focus stays on "3" (mouse focus, so no ring, as Chromium does for any mouse press).
+
+## Structure (orca snapshot --selector "main")
+page: a52cfad1-c5f3-4215-9c44-5299c48fe94d
+Contacts · CRM — http://localhost:8103/contacts.html
+- main
+  - sectionheader
+    - heading "Contacts" [level=1, ref=e3096]
+    - StaticText "28 contacts"
+    - button "Add contact" [ref=e3097]
+  - generic
+    - searchbox "Search name, company or email" [ref=e3098]
+    - StaticText "Status"
+    - combobox "Status All statuses" [expanded=false, ref=e3099]: All statuses
+      - StaticText "All statuses"
+    - StaticText "Owner"
+    - combobox "Owner All owners" [expanded=false, ref=e3100]: All owners
+      - StaticText "All owners"
+  - grid "Contacts"
+    - rowgroup
+      - row "Select all contacts on this page Sort by Name Sort by Company Email Owner Status Sort by Last contacted Edit Delete"
+        - columnheader "Select all contacts on this page" [ref=e3106] clickable [cursor:pointer]
+          - checkbox "Select all contacts on this page" [checked=false, ref=e3205]
+        - columnheader "Sort by Name" [ref=e3107]
+          - button "Sort by Name" [ref=e3206]
+            - StaticText "Name"
+        - columnheader "Sort by Company" [ref=e3108]
+          - button "Sort by Company" [ref=e3207]
+            - StaticText "Company"
+        - columnheader "Email" [ref=e3109]
+        - columnheader "Owner" [ref=e3110]
+        - columnheader "Status" [ref=e3111]
+        - columnheader "Sort by Last contacted" [ref=e3112]
+          - button "Sort by Last contacted" [ref=e3208]
+            - StaticText "Last contacted"
+        - columnheader "Edit" [ref=e3113]
+          - StaticText "Edit"
+        - columnheader "Delete" [ref=e3114]
+          - StaticText "Delete"
+    - rowgroup
+      - row "Select Liam O'Connor Liam O'Connor Redstone Mining liam.oconnor@redstone.com Ayesha Khan Inactive Mar 14, 2026 Edit Liam O'Connor Delete Liam O'Connor"
+        - gridcell "Select Liam O'Connor" [ref=e3244] clickable [cursor:pointer]
+          - checkbox "Select Liam O'Connor" [checked=false, ref=e3316]
+        - gridcell "Liam O'Connor" [ref=e3245]
+        - gridcell "Redstone Mining" [ref=e3246]
+        - gridcell "liam.oconnor@redstone.com" [ref=e3247]
+        - gridcell "Ayesha Khan" [ref=e3248]
+        - gridcell "Inactive" [ref=e3249]
+        - gridcell "Mar 14, 2026" [ref=e3250]
+        - gridcell "Edit Liam O'Connor" [ref=e3251]
+          - button "Edit Liam O'Connor" [ref=e3317]
+            - StaticText "Edit"
+        - gridcell "Delete Liam O'Connor" [ref=e3252]
+          - button "Delete Liam O'Connor" [ref=e3318]
+            - StaticText "Delete"
+      - row "Select Yuki Tanaka Yuki Tanaka Silverline Telecom yuki.tanaka@silverline.net Daniel Ortiz Lead Nov 12, 2026 Edit Yuki Tanaka Delete Yuki Tanaka"
+        - gridcell "Select Yuki Tanaka" [ref=e3253] clickable [cursor:pointer]
+          - checkbox "Select Yuki Tanaka" [checked=false, ref=e3319]
+        - gridcell "Yuki Tanaka" [ref=e3254]
+        - gridcell "Silverline Telecom" [ref=e3255]
+        - gridcell "yuki.tanaka@silverline.net" [ref=e3256]
+        - gridcell "Daniel Ortiz" [ref=e3257]
+        - gridcell "Lead" [ref=e3258]
+        - gridcell "Nov 12, 2026" [ref=e3259]
+        - gridcell "Edit Yuki Tanaka" [ref=e3260]
+          - button "Edit Yuki Tanaka" [ref=e3320]
+            - StaticText "Edit"
+        - gridcell "Delete Yuki Tanaka" [ref=e3261]
+          - button "Delete Yuki Tanaka" [ref=e3321]
+            - StaticText "Delete"
+      - row "Select Fatima Malik Fatima Malik Tidewater Ports fatima.malik@tidewater.com Mei Chen Prospect Sep 8, 2026 Edit Fatima Malik Delete Fatima Malik"
+        - gridcell "Select Fatima Malik" [ref=e3262] clickable [cursor:pointer]
+          - checkbox "Select Fatima Malik" [checked=false, ref=e3322]
+        - gridcell "Fatima Malik" [ref=e3263]
+        - gridcell "Tidewater Ports" [ref=e3264]
+        - gridcell "fatima.malik@tidewater.com" [ref=e3265]
+        - gridcell "Mei Chen" [ref=e3266]
+        - gridcell "Prospect" [ref=e3267]
+        - gridcell "Sep 8, 2026" [ref=e3268]
+        - gridcell "Edit Fatima Malik" [ref=e3269]
+          - button "Edit Fatima Malik" [ref=e3323]
+            - StaticText "Edit"
+        - gridcell "Delete Fatima Malik" [ref=e3270]
+          - button "Delete Fatima Malik" [ref=e3324]
+            - StaticText "Delete"
+      - row "Select Ben Carter Ben Carter Union Square Retail ben.carter@unionsquare.com Sofia Rossi Inactive Apr 22, 2026 Edit Ben Carter Delete Ben Carter"
+        - gridcell "Select Ben Carter" [ref=e3271] clickable [cursor:pointer]
+          - checkbox "Select Ben Carter" [checked=false, ref=e3325]
+        - gridcell "Ben Carter" [ref=e3272]
+        - gridcell "Union Square Retail" [ref=e3273]
+        - gridcell "ben.carter@unionsquare.com" [ref=e3274]
+        - gridcell "Sofia Rossi" [ref=e3275]
+        - gridcell "Inactive" [ref=e3276]
+        - gridcell "Apr 22, 2026" [ref=e3277]
+        - gridcell "Edit Ben Carter" [ref=e3278]
+          - button "Edit Ben Carter" [ref=e3326]
+            - StaticText "Edit"
+        - gridcell "Delete Ben Carter" [ref=e3279]
+          - button "Delete Ben Carter" [ref=e3327]
+            - StaticText "Delete"
+      - row "Select Zoë Laurent Zoë Laurent Cliffside Media zoe.laurent@cliffside.media Ayesha Khan Lead Nov 18, 2026 Edit Zoë Laurent Delete Zoë Laurent"
+        - gridcell "Select Zoë Laurent" [ref=e3280] clickable [cursor:pointer]
+          - checkbox "Select Zoë Laurent" [checked=false, ref=e3328]
+        - gridcell "Zoë Laurent" [ref=e3281]
+        - gridcell "Cliffside Media" [ref=e3282]
+        - gridcell "zoe.laurent@cliffside.media" [ref=e3283]
+        - gridcell "Ayesha Khan" [ref=e3284]
+        - gridcell "Lead" [ref=e3285]
+        - gridcell "Nov 18, 2026" [ref=e3286]
+        - gridcell "Edit Zoë Laurent" [ref=e3287]
+          - button "Edit Zoë Laurent" [ref=e3329]
+            - StaticText "Edit"
+        - gridcell "Delete Zoë Laurent" [ref=e3288]
+          - button "Delete Zoë Laurent" [ref=e3330]
+            - StaticText "Delete"
+      - row "Select Mateo García Mateo García Harlow Design mateo@harlowdesign.com Daniel Ortiz Customer Jul 1, 2026 Edit Mateo García Delete Mateo García"
+        - gridcell "Select Mateo García" [ref=e3289] clickable [cursor:pointer]
+          - checkbox "Select Mateo García" [checked=false, ref=e3331]
+        - gridcell "Mateo García" [ref=e3290]
+        - gridcell "Harlow Design" [ref=e3291]
+        - gridcell "mateo@harlowdesign.com" [ref=e3292]
+        - gridcell "Daniel Ortiz" [ref=e3293]
+        - gridcell "Customer" [ref=e3294]
+        - gridcell "Jul 1, 2026" [ref=e3295]
+        - gridcell "Edit Mateo García" [ref=e3296]
+          - button "Edit Mateo García" [ref=e3332]
+            - StaticText "Edit"
+        - gridcell "Delete Mateo García" [ref=e3297]
+          - button "Delete Mateo García" [ref=e3333]
+            - StaticText "Delete"
+      - row "Select Emma Novak Emma Novak Kestrel Aviation emma.novak@kestrelair.com Mei Chen Lead Dec 2, 2026 Edit Emma Novak Delete Emma Novak"
+        - gridcell "Select Emma Novak" [ref=e3298] clickable [cursor:pointer]
+          - checkbox "Select Emma Novak" [checked=false, ref=e3334]
+        - gridcell "Emma Novak" [ref=e3299]
+        - gridcell "Kestrel Aviation" [ref=e3300]
+        - gridcell "emma.novak@kestrelair.com" [ref=e3301]
+        - gridcell "Mei Chen" [ref=e3302]
+        - gridcell "Lead" [ref=e3303]
+        - gridcell "Dec 2, 2026" [ref=e3304]
+        - gridcell "Edit Emma Novak" [ref=e3305]
+          - button "Edit Emma Novak" [ref=e3335]
+            - StaticText "Edit"
+        - gridcell "Delete Emma Novak" [ref=e3306]
+          - button "Delete Emma Novak" [ref=e3336]
+            - StaticText "Delete"
+      - row "Select Rohan Mehta Rohan Mehta Vantage Retail Group rohan.mehta@vantageretail.com Sofia Rossi Prospect Aug 7, 2026 Edit Rohan Mehta Delete Rohan Mehta"
+        - gridcell "Select Rohan Mehta" [ref=e3307] clickable [cursor:pointer]
+          - checkbox "Select Rohan Mehta" [checked=false, ref=e3337]
+        - gridcell "Rohan Mehta" [ref=e3308]
+        - gridcell "Vantage Retail Group" [ref=e3309]
+        - gridcell "rohan.mehta@vantageretail.com" [ref=e3310]
+        - gridcell "Sofia Rossi" [ref=e3311]
+        - gridcell "Prospect" [ref=e3312]
+        - gridcell "Aug 7, 2026" [ref=e3313]
+        - gridcell "Edit Rohan Mehta" [ref=e3314]
+          - button "Edit Rohan Mehta" [ref=e3338]
+            - StaticText "Edit"
+        - gridcell "Delete Rohan Mehta" [ref=e3315]
+          - button "Delete Rohan Mehta" [ref=e3339]
+            - StaticText "Delete"
+  - navigation "Pages" [ref=e3095]
+    - paragraph
+      - StaticText "Showing 21–28 of 28 contacts"
+    - generic
+      - button "Previous page" [ref=e3239]
+        - StaticText "Previous"
+      - button "Page 1" [ref=e3240]
+        - StaticText "1"
+      - button "Page 2" [ref=e3241]
+        - StaticText "2"
+      - button "Page 3" [ref=e3242]
+        - StaticText "3"
+      - button "Next page" [disabled, ref=e3243]
+        - StaticText "Next"
+
+## Values (computed, one line per element)
+table: "Name Company Email Owner Status Last contacted Edit Delete L" · box 120,152 1200x431 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px · radius 8px · border 1px solid rgb(227, 227, 227)
+row 1 name: "Liam O'Connor" · box 169,198 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 8 name: "Rohan Mehta" · box 169,534 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border none
+last row first cell: box 121,534 48x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 0px 0px 0px 7px · border none · cursor pointer
+last row last cell: "Delete" · box 1235,534 84x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 12px 0px 4px · radius 0px 0px 7px · border none
+pager: "Showing 21–28 of 28 contacts Previous 1 2 3 Next" · box 120,599 1200x36 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · gap 16px · radius 0px · border none
+range: "Showing 21–28 of 28 contacts" · box 120,607 199.4x21 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 14px/21px w400 · pad 0px · radius 0px · border none · tabular-nums
+Previous: "Previous" · box 1037,599 84.9x36 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · tabular-nums · cursor pointer
+Page 1: "1" · box 1130,599 36x36 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · tabular-nums · cursor pointer
+Page 3 (current, focused): "3" · box 1218,599 36x36 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(43, 89, 195) · tabular-nums · cursor pointer
+Next (disabled): "Next" · box 1262,599 57.8x36 · color rgb(163, 163, 163) · bg rgb(250, 250, 250) · font 15px/22.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · tabular-nums · cursor default
+
+## Faults
+faults: none
+truncated: none
+focus: button "Page 3" · hasFocus true · :focus-visible false
+focus rules that paint the active element on :focus-visible (read from the stylesheet):
+  :focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }

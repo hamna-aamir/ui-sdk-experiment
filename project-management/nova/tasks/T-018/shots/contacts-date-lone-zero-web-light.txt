@@ -1,0 +1,52 @@
+# contacts · date-lone-zero · web · light · 1440x900
+Taken: 2026-12-10 14:36 PKT · http://localhost:8103/contacts.html · Orca browser tab faad61d8-28ea-46f4-8d4d-967ec76b9be9 · rework 1
+
+## How it was reached
+B-Y1 proof (new, rework 1). Click Add contact, Tab x6 to the month, digit 0. The month holds a lone 0: aria-valuenow is absent (was 0, below aria-valuemin 1), aria-valuetext "0". Then Tab (read below) empties it.
+
+## Structure (orca snapshot --selector "#dlg")
+page: faad61d8-28ea-46f4-8d4d-967ec76b9be9
+Contacts · CRM — http://localhost:8103/contacts.html
+- dialog "Add contact"
+  - form
+    - heading "Add contact" [level=2, ref=e4288]
+    - LabelText
+      - StaticText "Name (required)"
+    - textbox "Name (required)" [ref=e4289]
+    - LabelText
+      - StaticText "Company (required)"
+    - textbox "Company (required)" [ref=e4290]
+    - LabelText
+      - StaticText "Email (required)"
+    - textbox "Email (required)" [ref=e4291]
+    - StaticText "Owner"
+    - combobox "Owner Ayesha Khan" [expanded=false, ref=e4295]: Ayesha Khan
+      - StaticText "Ayesha Khan"
+    - StaticText "Status"
+    - combobox "Status Lead" [expanded=false, ref=e4296]: Lead
+      - StaticText "Lead"
+    - LabelText
+      - StaticText "Phone"
+    - textbox "Phone" [ref=e4292]
+    - StaticText "Last contacted"
+    - group "Last contacted"
+      - spinbutton "month" [ref=e4297]: 0
+        - StaticText "0"
+      - spinbutton "day" [ref=e4298]: 0
+        - StaticText "dd"
+      - spinbutton "year" [ref=e4299]: 0
+        - StaticText "yyyy"
+      - button "Choose date" [expanded=false, ref=e4300]
+    - button "Cancel" [ref=e4293]
+    - button "Add contact" [ref=e4294]
+
+## Values and faults (computed)
+date box: "0 / dd / yyyy" · box 728,553 248x40 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px 8px · radius 6px · border 1px solid rgb(138, 138, 138) · outline 2px solid rgb(43, 89, 195) off 1px · cursor text
+part month: "0" · box 737,559 34x28 · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext 0 · invalid null
+part day: "dd" · box 779.3,559 34x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext Empty · invalid null
+part year: "yyyy" · box 821.7,559 48x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px 4px · radius 4px · border none · cursor text · aria-valuenow null · valuetext Empty · invalid null
+calendar button: box 941,559 28x28 · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w400 · pad 0px · radius 4px · border none · cursor pointer · name "Choose date" · expanded false · glyph 947,565 16x16 stroke rgb(102, 102, 102)
+date error: box 0,0 0x0 · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · radius 0px · border none · display none · cursor auto
+focus: month · box 737,559 34x28 · :focus-visible true · hasFocus true · outline 3px none rgb(255, 255, 255) off 1px · bg rgb(43, 89, 195)
+faults: none
+After Tab (month, day, year: label, text, aria-valuenow, aria-valuetext): [["month","mm",null,"Empty"],["day","dd",null,"Empty"],["year","yyyy",null,"Empty"]]

@@ -1,0 +1,47 @@
+# contacts · hover · web · light · 1440x900
+Taken: 2026-12-10 13:01 PKT · http://localhost:8103/contacts.html · Orca browser tab a52cfad1-c5f3-4215-9c44-5299c48fe94d
+
+## How it was reached
+Continued from list (fresh load). A real pointer move (orca mouse move) to x 700 y 318, over row 3's Email cell (Sara Ahmed). Read while the pointer stays there; tr:hover true, every cell of row 3 --row-hover, its buttons keep --surface.
+
+## Structure (orca snapshot --selector "#rows tr:nth-child(3)")
+page: a52cfad1-c5f3-4215-9c44-5299c48fe94d
+Contacts · CRM — http://localhost:8103/contacts.html
+- row "Select Sara Ahmed Sara Ahmed Harbor & Co. sara.ahmed@harborco.com Mei Chen Lead Dec 8, 2026 Edit Sara Ahmed Delete Sara Ahmed"
+  - gridcell "Select Sara Ahmed" [ref=e4105] clickable [cursor:pointer]
+    - checkbox "Select Sara Ahmed" [checked=false, ref=e4187]
+  - gridcell "Sara Ahmed" [ref=e4106]
+  - gridcell "Harbor & Co." [ref=e4107]
+  - gridcell "sara.ahmed@harborco.com" [ref=e4108]
+  - gridcell "Mei Chen" [ref=e4109]
+  - gridcell "Lead" [ref=e4110]
+  - gridcell "Dec 8, 2026" [ref=e4111]
+  - gridcell "Edit Sara Ahmed" [ref=e4112]
+    - button "Edit Sara Ahmed" [ref=e4188]
+      - StaticText "Edit"
+  - gridcell "Delete Sara Ahmed" [ref=e4113]
+    - button "Delete Sara Ahmed" [ref=e4189]
+      - StaticText "Delete"
+
+## Values (computed, one line per element)
+row 2: "Marcus Lee" · box 169,246 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 box cell: box 121,294 48x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px · radius 0px · border bottom 1px rgb(227, 227, 227) · cursor pointer
+row 3 name: "Sara Ahmed" · box 169,294 184x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 company: "Harbor & Co." · box 353,294 184x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 email: "sara.ahmed@harborco.com" · box 537,294 246x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 owner: "Mei Chen" · box 783,294 128x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 status: "Lead" · box 911,294 112x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 pill: "Lead" · box 923,306 45.9x24 · color rgb(122, 82, 0) · bg rgb(255, 244, 214) · font 13px/19.5px w500 · pad 0px 8px · radius 999px · border none
+row 3 date: "Dec 8, 2026" · box 1023,294 144x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227) · tabular-nums
+row 3 Edit cell: "Edit" · box 1167,294 68x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 4px 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 Edit: "Edit" · box 1179,304 49.4x28 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · cursor pointer
+row 3 Delete cell: "Delete" · box 1235,294 84x48 · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15px/22.5px w400 · pad 0px 12px 0px 4px · radius 0px · border bottom 1px rgb(227, 227, 227)
+row 3 Delete: "Delete" · box 1239,304 65.2x28 · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 13px/19.5px w400 · pad 0px 12px · gap 8px · radius 6px · border 1px solid rgb(227, 227, 227) · cursor pointer
+row 3 box: box 136,309 18x18 · color rgb(255, 255, 255) · bg rgb(255, 255, 255) · font 15px/22.5px w400 · pad 0px · radius 4px · border 1.5px solid rgb(138, 138, 138) · cursor pointer · transform matrix(1, 0, 0, 1, -9, -9)
+row 4 name: "Tomás Rivera" · box 169,342 184x48 · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15px/22.5px w600 · pad 0px 12px · radius 0px · border bottom 1px rgb(227, 227, 227)
+
+## Faults
+faults: none
+truncated: none
+focus: body · hasFocus true · :focus-visible false
+focus rules: none (body)
