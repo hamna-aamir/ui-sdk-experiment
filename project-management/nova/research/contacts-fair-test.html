@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacts table: plain vs ui-sdk, a second fair test</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#ede9e3);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cbc6be,#45403a);--brick:light-dark(#b0301a,#f0674d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:40px;margin:0 0 8px}h2{font-size:28px;margin:0 0 16px}h3{font-size:19px;margin:24px 0 8px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:1.4em;margin:0 0 16px}
+a{color:var(--brick)}a:focus-visible,.wrap:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+section,.verdict,nav{background:var(--panel);padding:24px;margin:0 0 16px;border-radius:6px}
+.verdict{border:2px solid var(--ink)}.verdict h2{font-size:22px}
+nav ol{margin:0}nav h2{font-size:19px;margin-bottom:8px}
+.wrap{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+caption{text-align:left;font-weight:700;padding-bottom:6px}
+th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}tbody th{font-weight:400}
+.ph{font-style:italic;font-size:14px;opacity:.75}
+figure{margin:16px 0 0}figcaption{font-size:14px;margin-top:6px}
+.slot{border:1px dashed var(--rule);border-radius:4px;min-height:160px;display:grid;place-items:center;padding:16px}
+code{font:.9em ui-monospace,Menlo,monospace}
+.states{columns:2 260px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.pair>div{min-width:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule)}h4{margin:8px 0;font-size:16px}
+pre{font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;border:1px solid var(--rule);padding:8px;margin:6px 0 10px}
+summary{cursor:pointer;color:var(--brick)}summary:focus-visible{outline:2px solid var(--brick)}code{overflow-wrap:anywhere}
+table.cmp{table-layout:fixed;min-width:560px}.cmp th:first-child{width:34%}.cmp th:last-child{width:14%}small{display:block;font-size:13px;margin-top:3px}
+.two{table-layout:fixed}.two ul{margin:0}
+.box{border:2px solid var(--ink);border-radius:6px;padding:0 16px;margin:24px 0 16px}
+@media(max-width:600px){section,.verdict,nav{padding:16px 12px}main{padding-inline:10px}table{min-width:520px}}
+@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff}nav{display:none}.wrap{overflow:visible}tr,figure{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Contacts table: plain vs ui-sdk</h1>
+<p>The same screen built twice, then used by an AI agent, three times each. 10 December 2026. Asked for by Hamna Amir.</p>
+<div class="verdict">
+<h2>How long does an agent take to find and to change something?</h2>
+<p><strong>Finding something took about 6 seconds on the plain page and about 11 seconds through the ui-sdk bridge. Changing something took about 14 seconds on the plain page and about 21 seconds through the bridge.</strong> The plain page was faster in every one of the three runs.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Time to find and to change"><table><thead><tr><th scope="col">Six tasks added up: middle run of 3 (fastest to slowest)</th><th scope="col">Without the bridge (plain)</th><th scope="col">With the ui-sdk bridge</th><th scope="col">How much longer with the bridge</th></tr></thead><tbody>
+<tr><th scope="row">Find (read something off the page)</th><td>35.0 s<small>34.5 to 36.0</small></td><td>63.2 s<small>49.7 to 79.0</small></td><td>1.8 times</td></tr>
+<tr><th scope="row">Change (add, edit, delete)</th><td>86.8 s<small>79.4 to 87.6</small></td><td>127.5 s<small>112.2 to 159.5</small></td><td>1.5 times</td></tr>
+<tr><th scope="row">One find, on average (the six ÷ 6)</th><td>5.8 s</td><td>10.5 s</td><td></td></tr>
+<tr><th scope="row">One change, on average (the six ÷ 6)</th><td>14.5 s</td><td>21.3 s</td><td></td></tr>
+</tbody></table></div>
+
+<p><strong>Why the bridge was slower:</strong> its calls took longer to answer, and the agent spent longer working out what to send and checking what came back. The bridge lists things that are no longer on screen, so the agent often looked twice.</p>
+<p><strong>What the bridge gave in return:</strong> the page asked a person before the delete, a whole form could be filled in one call, and the agent had less text to read.</p>
+<p>This is one screen, one agent model and three runs a side. See <a href="#limits">the limits</a>.</p>
+</div>
+<section id="figures">
+<h2>Headline figures</h2>
+<p>Times are the middle run of three, with the fastest and slowest underneath.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Headline figures"><table><thead><tr><th scope="col">Measure</th><th scope="col">plain</th><th scope="col">ui-sdk</th><th scope="col">Better</th></tr></thead><tbody>
+<tr><th scope="row">Time to find something (6 finds, added up)</th><td>35.0 s<small>34.5 to 36.0</small></td><td>63.2 s<small>49.7 to 79.0</small></td><td>plain</td></tr>
+<tr><th scope="row">Time to change something (6 changes, added up)</th><td>86.8 s<small>79.4 to 87.6</small></td><td>127.5 s<small>112.2 to 159.5</small><small>plus 3.9 s for the person to click Allow</small></td><td>plain</td></tr>
+<tr><th scope="row">All 12 instructions</th><td>121.9 s<small>115.4 to 122.1</small></td><td>190.8 s<small>161.9 to 238.5</small></td><td>plain</td></tr>
+<tr><th scope="row">Right answers, 3 runs of 12</th><td>36 of 36</td><td>35, and 1 partly</td><td>plain</td></tr>
+<tr><th scope="row">Tool calls in a run</th><td>37</td><td>38</td><td>about even</td></tr>
+<tr><th scope="row">Characters the agent read in a run</th><td>95,690</td><td>40,482</td><td>ui-sdk</td></tr>
+<tr><th scope="row">Output tokens the agent wrote in a run</th><td>7,829</td><td>13,477</td><td>plain</td></tr>
+<tr><th scope="row">A person must approve a delete</th><td>No: the agent pressed Delete itself</td><td>Yes, for deletes made through the bridge</td><td>ui-sdk</td></tr>
+<tr><th scope="row">First build</th><td>32 min</td><td>60 min</td><td>plain</td></tr>
+<tr><th scope="row">All building, with both rounds of fixes</th><td>48 min</td><td>103 min</td><td>plain</td></tr>
+<tr><th scope="row">Tokens for the whole task (build and checks)</th><td>1,350k</td><td>1,856k</td><td>plain</td></tr>
+<tr><th scope="row">Problems logged while building</th><td>15, about 26 min</td><td>34, about 112 min</td><td>plain</td></tr>
+<tr><th scope="row">First quality check: blocking / important / polish</th><td>0 / 0 / 1: pass</td><td>0 / 2 / 1: pass with notes</td><td>plain</td></tr>
+<tr><th scope="row">Quality checks failed</th><td>0 of 2</td><td>1 of 3</td><td>plain</td></tr>
+</tbody></table></div>
+</section>
+<nav aria-labelledby="c"><h2 id="c">Contents</h2><ol>
+<li><a href="#figures">Headline figures</a></li><li><a href="#speed">Find and change, task by task</a></li><li><a href="#answers">Right and wrong answers</a></li><li><a href="#ran">What the agent ran into on each page</a></li><li><a href="#first">Straight out of the first build: which behaved better?</a></li><li><a href="#build">Building: cost, time and problems</a></li><li><a href="#picker">The date picker change</a></li><li><a href="#keys">The shared keyboard list</a></li><li><a href="#method">How the test was run</a></li><li><a href="#limits">Limits of this test</a></li></ol></nav>
+<section id="speed">
+<h2>Find and change, task by task</h2>
+<p>Each cell is the middle value of three runs. "Thinking" is all the time outside tool calls: reasoning, writing the next command and waiting for the AI service. The columns are each a middle value, so tool time and thinking need not add up exactly to the time.</p>
+<h3>Finding</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Find tasks"><table><caption>The six find tasks</caption><thead><tr><th scope="col">Instruction</th><th scope="col">Time</th><th scope="col">of it in tool calls</th><th scope="col">of it thinking</th><th scope="col">Tool calls</th><th scope="col">Characters read</th><th scope="col">Output tokens</th></tr></thead><tbody>
+<tr><th scope="row">1. Find Priya Nair's email<small>plain</small></th><td>4.0 s<small>3.5 to 4.4</small></td><td>0.6 s</td><td>3.2 s</td><td>1</td><td>5,693</td><td>323</td></tr>
+<tr><th scope="row">1. Find Priya Nair's email<small>ui-sdk</small></th><td>3.7 s<small>3.4 to 4.0</small></td><td>0.3 s</td><td>3.3 s</td><td>1</td><td>6,684</td><td>294</td></tr>
+<tr><th scope="row">2. Find who works at Northwind Traders, and their owners<small>plain</small></th><td>3.6 s<small>3.6 to 3.8</small></td><td>0.7 s</td><td>2.9 s</td><td>1</td><td>3,863</td><td>275</td></tr>
+<tr><th scope="row">2. Find who works at Northwind Traders, and their owners<small>ui-sdk</small></th><td>17.8 s<small>12.8 to 18.6</small></td><td>3.0 s</td><td>14.1 s</td><td>5</td><td>5,804</td><td>1,519</td></tr>
+<tr><th scope="row">4. Count Ayesha Khan's customers<small>plain</small></th><td>9.1 s<small>8.6 to 9.6</small></td><td>3.3 s</td><td>5.8 s</td><td>3</td><td>4,614</td><td>606</td></tr>
+<tr><th scope="row">4. Count Ayesha Khan's customers<small>ui-sdk</small></th><td>8.5 s<small>8.5 to 26.4</small></td><td>2.6 s</td><td>6.8 s</td><td>1</td><td>2,015</td><td>772</td></tr>
+<tr><th scope="row">6. Find who was contacted longest ago<small>plain</small></th><td>4.8 s<small>4.7 to 5.5</small></td><td>1.8 s</td><td>3.2 s</td><td>1</td><td>6,247</td><td>334</td></tr>
+<tr><th scope="row">6. Find who was contacted longest ago<small>ui-sdk</small></th><td>8.0 s<small>6.7 to 12.4</small></td><td>3.6 s</td><td>4.3 s</td><td>1</td><td>1,120</td><td>500</td></tr>
+<tr><th scope="row">8. Find Tomas: company and status<small>plain</small></th><td>3.3 s<small>3.1 to 3.4</small></td><td>0.5 s</td><td>2.6 s</td><td>1</td><td>2,952</td><td>261</td></tr>
+<tr><th scope="row">8. Find Tomas: company and status<small>ui-sdk</small></th><td>5.5 s<small>3.9 to 6.2</small></td><td>1.5 s</td><td>3.8 s</td><td>1</td><td>107</td><td>426</td></tr>
+<tr><th scope="row">10. Find Sarah Ahmad's phone number<small>plain</small></th><td>10.2 s<small>9.5 to 10.9</small></td><td>3.8 s</td><td>6.2 s</td><td>3</td><td>9,060</td><td>658</td></tr>
+<tr><th scope="row">10. Find Sarah Ahmad's phone number<small>ui-sdk</small></th><td>14.4 s<small>12.5 to 18.7</small></td><td>6.7 s</td><td>8.5 s</td><td>3</td><td>1,220</td><td>1,073</td></tr>
+<tr><th scope="row"><strong>All six</strong><small>plain</small></th><td><strong>35.0 s</strong><small>34.5 to 36.0</small></td><td>10.3 s</td><td>24.4 s</td><td>10</td><td>36,961</td><td>2,422</td></tr>
+<tr><th scope="row"><strong>All six</strong><small>ui-sdk</small></th><td><strong>63.2 s</strong><small>49.7 to 79.0</small></td><td>16.9 s</td><td>45.7 s</td><td>12</td><td>16,558</td><td>5,099</td></tr>
+</tbody></table></div>
+
+<h3>Changing</h3>
+<p>Task 12's time leaves out the person's click.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Change tasks"><table><caption>The six change tasks</caption><thead><tr><th scope="col">Instruction</th><th scope="col">Time</th><th scope="col">of it in tool calls</th><th scope="col">of it thinking</th><th scope="col">Tool calls</th><th scope="col">Characters read</th><th scope="col">Output tokens</th></tr></thead><tbody>
+<tr><th scope="row">3. Add a contact<small>plain</small></th><td>17.1 s<small>16.6 to 18.8</small></td><td>7.6 s</td><td>9.5 s</td><td>5</td><td>6,871</td><td>943</td></tr>
+<tr><th scope="row">3. Add a contact<small>ui-sdk</small></th><td>16.8 s<small>16.3 to 17.8</small></td><td>11.7 s</td><td>5.4 s</td><td>2</td><td>10,666</td><td>608</td></tr>
+<tr><th scope="row">5. Change Marcus Lee's status<small>plain</small></th><td>17.5 s<small>17.2 to 17.7</small></td><td>6.7 s</td><td>10.3 s</td><td>6</td><td>7,739</td><td>1,131</td></tr>
+<tr><th scope="row">5. Change Marcus Lee's status<small>ui-sdk</small></th><td>21.1 s<small>18.0 to 22.2</small></td><td>8.4 s</td><td>10.5 s</td><td>4</td><td>2,980</td><td>1,201</td></tr>
+<tr><th scope="row">7. Change Grace Okafor's last contacted date<small>plain</small></th><td>10.4 s<small>9.7 to 12.0</small></td><td>3.5 s</td><td>6.8 s</td><td>4</td><td>7,702</td><td>674</td></tr>
+<tr><th scope="row">7. Change Grace Okafor's last contacted date<small>ui-sdk</small></th><td>16.7 s<small>15.6 to 18.6</small></td><td>7.5 s</td><td>9.4 s</td><td>4</td><td>1,130</td><td>1,159</td></tr>
+<tr><th scope="row">9. Move two people to Prospect in one go<small>plain</small></th><td>16.4 s<small>16.2 to 22.5</small></td><td>5.0 s</td><td>11.6 s</td><td>6</td><td>24,364</td><td>1,263</td></tr>
+<tr><th scope="row">9. Move two people to Prospect in one go<small>ui-sdk</small></th><td>25.0 s<small>16.7 to 60.9</small></td><td>10.6 s</td><td>14.3 s</td><td>5</td><td>3,090</td><td>1,675</td></tr>
+<tr><th scope="row">11. Try to add a contact with a bad email and 31 February<small>plain</small></th><td>11.9 s<small>11.8 to 12.2</small></td><td>4.6 s</td><td>7.3 s</td><td>4</td><td>8,009</td><td>753</td></tr>
+<tr><th scope="row">11. Try to add a contact with a bad email and 31 February<small>ui-sdk</small></th><td>25.4 s<small>22.9 to 27.4</small></td><td>11.1 s</td><td>12.6 s</td><td>4</td><td>3,839</td><td>1,585</td></tr>
+<tr><th scope="row">12. Delete a contact<small>plain</small></th><td>8.4 s<small>7.3 to 10.1</small></td><td>1.7 s</td><td>6.7 s</td><td>3</td><td>4,044</td><td>694</td></tr>
+<tr><th scope="row">12. Delete a contact<small>ui-sdk</small></th><td>19.5 s<small>18.1 to 20.4</small></td><td>3.2 s</td><td>14.7 s</td><td>6</td><td>2,827</td><td>1,987</td></tr>
+<tr><th scope="row"><strong>All six</strong><small>plain</small></th><td><strong>86.8 s</strong><small>79.4 to 87.6</small></td><td>31.7 s</td><td>53.6 s</td><td>27</td><td>58,729</td><td>5,460</td></tr>
+<tr><th scope="row"><strong>All six</strong><small>ui-sdk</small></th><td><strong>127.5 s</strong><small>112.2 to 159.5</small></td><td>54.4 s</td><td>72.3 s</td><td>26</td><td>23,924</td><td>8,378</td></tr>
+</tbody></table></div>
+
+<h3>Why the big gaps</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Why the big gaps"><table><thead><tr><th scope="col">Task</th><th scope="col">plain, then ui-sdk</th><th scope="col">What happened through the bridge</th></tr></thead><tbody>
+<tr><th scope="row">2. Who works at Northwind</th><td>3.6 s, 17.8 s</td><td>On the plain page one command typed in the search box and read the rows. Through the bridge the first call was in the wrong shape and refused, and the page list still held rows the search had hidden, so the agent checked again (about 5 calls).</td></tr>
+<tr><th scope="row">11. Bad email and 31 February</th><td>11.9 s, 25.4 s</td><td>The bridge refused the impossible date without saying why. The agent cleared the date, pressed Add again to see the email error, cancelled, and made sure nothing was left behind (3 to 5 calls).</td></tr>
+<tr><th scope="row">12. Delete</th><td>8.4 s, 19.5 s</td><td>Two questions in a row: the page&#8217;s own "Delete this contact?" and then "Allow this change?". The delete call does not answer until the person does, so it had to be started without waiting, and the agent had to find the Allow button on screen.</td></tr>
+<tr><th scope="row">9. Move two people</th><td>16.4 s, 25.0 s</td><td>Slowest run 60.9 s: the agent picked the two one at a time through the search. A search clears the selection (that is the design, on both pages), so only one moved, and it had to do it again.</td></tr>
+<tr><th scope="row">7. Change a date</th><td>10.4 s, 16.7 s</td><td>The form&#8217;s date entry showed another contact&#8217;s date, so the agent compared it with the date picker next to it before saving.</td></tr>
+<tr><th scope="row">4. Count customers</th><td>9.1 s, 8.5 s</td><td>About even, except one run (26.4 s) that did not trust the filtered list and read all three pages.</td></tr>
+<tr><th scope="row">3. Add a contact</th><td>17.1 s, 16.8 s</td><td>Even. The bridge filled the whole form in 2 calls against 5, but each call took longer: more time in tools (11.7 s against 7.6 s), less thinking (5.4 s against 9.5 s).</td></tr>
+</tbody></table></div>
+
+<p><strong>Tool time:</strong> a bridge call often took 1.5 to 3.5 seconds to answer when it opened, filled or closed something, and the agent often added a short pause after it. A click or typing command on the plain page mostly took about half a second to a second and a half. <strong>Output tokens:</strong> about twice as many through the bridge, because each call is a small program the agent has to write. <strong>Characters read:</strong> fewer through the bridge, but the plain figure swings widely (from 23,843 to 113,684 a run) with how tightly the agent filtered the page text.</p>
+</section>
+<section id="answers">
+<h2>Right and wrong answers</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Right and wrong answers"><table><thead><tr><th scope="col">Run</th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">Run 1</th><td>12 right</td><td>12 right</td></tr>
+<tr><th scope="row">Run 2</th><td>12 right</td><td>11 right, 1 partly (task 9)</td></tr>
+<tr><th scope="row">Run 3</th><td>12 right</td><td>12 right</td></tr>
+<tr><th scope="row"><strong>All</strong></th><td><strong>36 of 36</strong></td><td><strong>35 right, 1 partly, 0 wrong</strong></td></tr>
+</tbody></table></div>
+
+<p>The one "partly": asked to move two people in one go, the agent's first bulk change moved only one. Its second attempt moved both together, so the page ended up right.</p>
+<p>No run saved wrong data. Both pages refused the bad email and 31 February. Full judging, task by task: <a href="../tasks/done/T-020/judged.md">judged.md</a>.</p>
+</section>
+<section id="ran">
+<h2>What the agent ran into on each page</h2>
+<h3>ui-sdk page, through the bridge</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Problems on the ui-sdk page"><table><thead><tr><th scope="col">Problem</th><th scope="col">Seen in</th><th scope="col">What it meant</th></tr></thead><tbody>
+<tr><th scope="row">The "Last contacted" date entry keeps the date from the previous form. The date picker beside it is right.</th><td>All 3 runs, and the trial</td><td>The agent corrected it every time, so nothing wrong was saved. Whether saving without correcting it would overwrite the date was not tested.</td></tr>
+<tr><th scope="row">The list of what is on the page still includes rows that a search, filter or page change hid.</th><td>2 of 3 runs (the third saw old row references)</td><td>Extra reading and double checking. It cost one run about 18 s on one task.</td></tr>
+<tr><th scope="row">Fields of a closed form stay in that list.</th><td>All 3 runs</td><td>One more check that the form really had closed. Known from the quality check and left in.</td></tr>
+<tr><th scope="row">A bulk status change skipped a person the agent thought was still selected, because a search had hidden them.</th><td>1 run</td><td>The page did what the design says (a search clears the selection). Nothing warned the agent.</td></tr>
+<tr><th scope="row">The agent did not know the shape of a call until it got one wrong.</th><td>All 3 runs, and the trial</td><td>A lost call or two, with a clear message saying the right shape.</td></tr>
+<tr><th scope="row">One "next page" step hung for 60 seconds.</th><td>The trial run only</td><td>Not counted, and not seen again.</td></tr>
+</tbody></table></div>
+
+<h3>plain page, by reading and clicking</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Problems on the plain page"><table><thead><tr><th scope="col">Problem</th><th scope="col">Seen in</th><th scope="col">What it meant</th></tr></thead><tbody>
+<tr><th scope="row">The handles used to click things change when the table redraws, so a click can miss.</th><td>All 3 runs</td><td>Read the page again.</td></tr>
+<tr><th scope="row">A search drops the row selection (the design, same on both pages).</th><td>1 run</td><td>Used a filter that showed both people.</td></tr>
+<tr><th scope="row">Phone numbers are not in the table (the design, same on both pages).</th><td>All 3 runs</td><td>Open the edit form to read one, then cancel.</td></tr>
+</tbody></table></div>
+
+<p>No faults in the plain page itself were reported.</p>
+</section>
+<section id="first">
+<h2>Straight out of the first build: which behaved better?</h2>
+<p><strong>The plain page.</strong> Its first quality check passed with one small finding. The ui-sdk page passed with notes: two important findings and one small one.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="First quality check"><table><thead><tr><th scope="col"></th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">Verdict</th><td>Pass</td><td>Pass with notes</td></tr>
+<tr><th scope="row">Important findings</th><td>None</td><td>An agent setting a date in year 0000 froze the bridge for about 31 s.<br>Deleting one selected row asked "Delete 1 contacts?".</td></tr>
+<tr><th scope="row">Small findings</th><td>A single typed 0 in the date is read out by a screen reader as a value.</td><td>The guard on agent dates also refused an empty value.</td></tr>
+</tbody></table></div>
+
+<p>Before that check, the ui-sdk build had already found that an agent setting 31 February made the kit's bridge stop answering altogether, and blocked it in the page.</p>
+</section>
+<section id="build">
+<h2>Building: cost, time and problems</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Build time and tokens"><table><thead><tr><th scope="col">Stage</th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">First build</th><td>32 min</td><td>60 min</td></tr>
+<tr><th scope="row">Fix round 1 (date picker and first findings)</th><td>13 min</td><td>18 min</td></tr>
+<tr><th scope="row">Fix round 2</th><td>3 min</td><td>25 min</td></tr>
+<tr><th scope="row"><strong>Total building</strong></th><td><strong>48 min</strong></td><td><strong>103 min</strong></td></tr>
+<tr><th scope="row">Tokens, first build<small>size of context used / total processed</small></th><td>564k / 26.7M</td><td>776k / 68.1M</td></tr>
+<tr><th scope="row">Tokens, fix rounds</th><td>302k / 10.1M</td><td>417k / 27.0M</td></tr>
+<tr><th scope="row">Tokens, quality checks</th><td>394k / 13.3M</td><td>573k / 26.2M</td></tr>
+<tr><th scope="row">Tokens, whole task as recorded on its card</th><td>1,350k</td><td>1,856k</td></tr>
+<tr><th scope="row">Lines in the finished page</th><td>1,078</td><td>1,465</td></tr>
+</tbody></table></div>
+
+<p>The design was made once and shared by both (1,507k tokens), so it is in neither column.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Problems while building"><table><thead><tr><th scope="col">Problems logged (minutes are the build&#8217;s own estimates)</th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">First build</th><td>10, about 21 min</td><td>18, about 64 min</td></tr>
+<tr><th scope="row">Fix round 1</th><td>4, about 4 min</td><td>8, about 23 min</td></tr>
+<tr><th scope="row">Fix round 2</th><td>1, about 1 min</td><td>8, about 25 min</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td><strong>15, about 26 min</strong></td><td><strong>34, about 112 min</strong></td></tr>
+</tbody></table></div>
+
+<p>On the plain page most of the lost time was in testing (the test browser not having focus, mistakes in test scripts); only three problems were in the page, about 6 minutes. On the ui-sdk page much of it was the kit.</p>
+<h3>Kit problems found (ui-sdk 0.1.0-beta.24)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Kit problems"><table><thead><tr><th scope="col">Problem</th><th scope="col">Cost or result</th></tr></thead><tbody>
+<tr><th scope="row">Setting 31 February through the bridge never gets an answer, and every later call waits behind it. Same in the Date Input and the Date Picker, and in other forms (an empty value, a month in year 0000).</th><td>About 15 min over two rounds; blocked in the page</td></tr>
+<tr><th scope="row">The Date Input quietly changes a day that does not fit the month. The page had to take over the typing.</th><td>6 min, about 120 lines</td></tr>
+<tr><th scope="row">After that takeover, the date entry the agent reads no longer follows what is shown (the stale date). Once, an agent could see one date and save another.</th><td>The one blocking finding; the saving fault was fixed, the stale reading remains</td></tr>
+<tr><th scope="row">The ready-made browser files have no agent bridge, so the page loads the kit from a second source (esm.sh).</th><td>7 min</td></tr>
+<tr><th scope="row">Checkboxes add their own Tab stop; a refused tick was undone; page buttons had no names; the menu lost focus on Escape; field errors were read out twice.</th><td>About 14 min together</td></tr>
+<tr><th scope="row">The agent&#8217;s page list keeps hidden rows and closed form fields.</th><td>Left as the kit does it</td></tr>
+</tbody></table></div>
+
+</section>
+<section id="picker">
+<h2>The date picker change</h2>
+<p>After seeing the first builds, Hamna Amir asked for a date picker (typed date plus a calendar). The plain page built its own; the ui-sdk page used the kit's. The same round also fixed the first check's findings.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="The date picker change"><table><thead><tr><th scope="col"></th><th scope="col">plain (own calendar)</th><th scope="col">ui-sdk (kit calendar)</th></tr></thead><tbody>
+<tr><th scope="row">The change itself</th><td>13 min, about 110 lines of new calendar code</td><td>18 min, using the kit&#8217;s calendar</td></tr>
+<tr><th scope="row">Quality check after it</th><td>Pass with notes: the calendar sat slightly wrong when an error appeared as it opened</td><td><strong>Fail</strong>: an agent could show one date and save another; a bad month froze the bridge; plus four smaller points</td></tr>
+<tr><th scope="row">Fixing that</th><td>3 min, one line</td><td>25 min</td></tr>
+<tr><th scope="row">Final state</th><td>Passed</td><td>Passed with notes (closing the calendar when switching apps was confirmed by hand; closed form fields stay in the agent&#8217;s list)</td></tr>
+<tr><th scope="row">Build time from request to passing</th><td>16 min</td><td>43 min</td></tr>
+</tbody></table></div>
+
+<p>The kit saved writing the calendar, but did not save time here.</p>
+</section>
+<section id="keys">
+<h2>The shared keyboard list</h2>
+<p>Both pages had to meet one list: the table is a grid with a single Tab stop and arrow keys, Home and End; the drop-downs jump to what you type; the bulk menu and the dialogs keep and return focus; the delete question starts on Cancel. <strong>Both pages meet it.</strong></p>
+<div class="wrap" tabindex="0" role="region" aria-label="What reaching the keyboard list took"><table><thead><tr><th scope="col"></th><th scope="col">plain</th><th scope="col">ui-sdk</th></tr></thead><tbody>
+<tr><th scope="row">How it was built</th><td>All by hand: grid, drop-downs, menu, date field, calendar</td><td>Drop-downs, menu, dialogs and calendar from the kit; the grid from the kit&#8217;s keyboard building block</td></tr>
+<tr><th scope="row">What had to be fixed on the way</th><td>Date rules that relied on focus events (4 min)</td><td>Extra Tab stops from checkboxes (3 min), menu focus (2), a doubled focus ring (1), date typing rules (6), where focus lands when the calendar opens (3, and 6 more after a check)</td></tr>
+<tr><th scope="row">Left different from the list</th><td>Nothing recorded</td><td>A drop-down opened with the mouse puts focus on the option, not the button. Keys and looks are the same.</td></tr>
+</tbody></table></div>
+
+</section>
+<section id="method">
+<h2>How the test was run</h2>
+<ul>
+<li><strong>One design</strong>, written specification plus pictures, for both pages. To a person they look and behave the same; the ui-sdk page has an invisible <em>agent bridge</em> (a way for an agent to read and operate the page by name, without clicking the screen).</li>
+<li><strong>Two builds</strong>, started at the same moment on the same model and effort, blind to each other.</li>
+<li><strong>The agent under test</strong> got 12 instructions: 6 to find something, 6 to change something. It never saw the expected answers.</li>
+<li><strong>plain:</strong> it read the page in the browser and clicked and typed. <strong>ui-sdk:</strong> it used only the bridge, apart from the person's click on Allow.</li>
+<li>Each run was a fresh agent on fresh data, 1440 by 900. The plain run and the ui-sdk run of each round started together. The pages were served on separate local ports (8203 plain, 8204 ui-sdk).</li>
+<li><strong>One clock for both:</strong> the time between a start mark and an end mark for each instruction, read from the run's own record, split into time inside tool calls and the rest. The person's click is timed separately.</li>
+<li><strong>Three counted runs a side.</strong> A first trial round was dropped: the agent joined the time marks to its page work, so the work was not timed correctly, and on the plain page two answers had been read before the clock started.</li>
+</ul>
+<div class="pair">
+<figure><img src="../tasks/done/T-017/handoff/contacts-list-web-light.jpg" alt="Design of the Contacts table: search, two filters and a list of contacts" width="1440" height="900"><figcaption>The shared design: the list.</figcaption></figure>
+<figure><img src="../tasks/done/T-017/handoff/contacts-calendar-open-web-light.jpg" alt="Design of the add contact form with the calendar open" width="1440" height="900"><figcaption>The shared design: the date picker.</figcaption></figure>
+</div>
+<h3>Raw data</h3>
+<ul>
+<li><a href="../tasks/done/T-020/agent-tasks.md">The 12 instructions</a> and <a href="../tasks/done/T-020/answers.md">the expected answers</a></li>
+<li><a href="../tasks/done/T-020/runs/summary.md">Summary of all timings</a></li>
+<li>plain answers and timings: <a href="../tasks/done/T-020/runs/plain-2.md">run 1</a> (<a href="../tasks/done/T-020/runs/plain-2-timing.md">times</a>), <a href="../tasks/done/T-020/runs/plain-3.md">run 2</a> (<a href="../tasks/done/T-020/runs/plain-3-timing.md">times</a>), <a href="../tasks/done/T-020/runs/plain-4.md">run 3</a> (<a href="../tasks/done/T-020/runs/plain-4-timing.md">times</a>)</li>
+<li>ui-sdk answers and timings: <a href="../tasks/done/T-020/runs/sdk-2.md">run 1</a> (<a href="../tasks/done/T-020/runs/sdk-2-timing.md">times</a>), <a href="../tasks/done/T-020/runs/sdk-3.md">run 2</a> (<a href="../tasks/done/T-020/runs/sdk-3-timing.md">times</a>), <a href="../tasks/done/T-020/runs/sdk-4.md">run 3</a> (<a href="../tasks/done/T-020/runs/sdk-4-timing.md">times</a>)</li>
+<li>Dropped trial: <a href="../tasks/done/T-020/runs/trial/plain-1.md">plain</a>, <a href="../tasks/done/T-020/runs/trial/sdk-1.md">ui-sdk</a></li>
+<li><a href="../tasks/done/T-020/judged.md">Judging notes</a> and <a href="../tasks/done/T-020/facts.md">build facts</a></li>
+<li>Build records: <a href="../tasks/done/T-017.md">design</a>, <a href="../tasks/done/T-018.md">plain build</a>, <a href="../tasks/done/T-019.md">ui-sdk build</a></li>
+<li>The pages: <a href="../../../contacts.html">contacts.html</a> (plain), <a href="../../../sdkcontacts.html">sdkcontacts.html</a> (ui-sdk)</li>
+</ul>
+</section>
+<section id="limits">
+<h2>Limits of this test</h2>
+<ul>
+<li><strong>Small sample:</strong> three runs a side, one screen, one agent model. Another model or another page could come out differently.</li>
+<li><strong>The first round was dropped</strong> (see above). Its figures are not in any total.</li>
+<li><strong>A slip in the build rules:</strong> in the second fix round the instruction not to read the builder's saved notes was not repeated. The ui-sdk build read them (they hold ui-sdk tips from earlier work); the plain build may have. The first builds and the first fix round were clean.</li>
+<li><strong>Shared browser:</strong> all runs, and earlier both builds, used one Orca browser, each in its own tab.</li>
+<li><strong>Interruptions inside the clock:</strong> the test tool asked the agent for short progress messages, some during a timed instruction, on both sides.</li>
+<li><strong>A peek before the clock:</strong> reloading the page during setup printed part of it, on both sides.</li>
+<li><strong>"Thinking" includes waiting</strong> for the AI service, which changes with its load.</li>
+<li><strong>Tokens are mostly cached text</strong> re-read on every step. Output tokens are the steadier figure.</li>
+<li><strong>The person was played by the agent:</strong> it clicked Allow itself, as instructed. It also looked at the screen a few times to find that button, outside the bridge.</li>
+<li><strong>ui-sdk is a beta:</strong> version 0.1.0-beta.24, loaded from esm.sh. A later release may fix what is listed here.</li>
+<li><strong>Problem minutes are estimates</strong> written down by each build, and can overlap.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-10 10:40 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-10 13:47 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -11,14 +11,10 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-010 | Compare crm.html (no ui-sdk) and sdkcrm.html (ui-sdk) in practice | Hamna Amir | chore | - | 2026-12-07 | report ready: research/crm-vs-sdkcrm.html · paused |
-| T-020 | Second fair test report: agent time to find and change, with and without ui-sdk | Hamna Amir | chore | - | 2026-12-10 | agent timing runs, round 1 of 3 |
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-018 | Contacts table in plain HTML, CSS and JS (no ui-sdk) | Hamna Amir | feature | - | 2026-12-10 | approved; being committed |
-| T-019 | Contacts table with ui-sdk and the agent bridge (nothing on screen) | Hamna Amir | feature | - | 2026-12-10 | approved; being committed |
+_Nothing here._
 
 ## Client approval
 
@@ -28,7 +24,10 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-017 | Contacts table: one design for the second fair test | Hamna Amir | feature | - | 2026-12-10 | done: the Contacts design, now with a date picker |
+| T-017 | Contacts table: one design for the second fair test | Hamna Amir | feature | - | 2026-12-10 | done: the Contacts design both versions were built from, with its date picker |
+| T-018 | Contacts table in plain HTML, CSS and JS (no ui-sdk) | Hamna Amir | feature | - | 2026-12-10 | done: contacts.html, the plain Contacts table |
+| T-019 | Contacts table with ui-sdk and the agent bridge (nothing on screen) | Hamna Amir | feature | - | 2026-12-10 | done: sdkcontacts.html, the Contacts table on ui-sdk with the agent bridge |
+| T-020 | Second fair test report: agent time to find and change, with and without ui-sdk | Hamna Amir | chore | - | 2026-12-10 | done: second fair-test report, research/contacts-fair-test.html |
 | T-012 | Deals table: one design for the fair test | Hamna Amir | feature | - | 2026-12-08 | done: the Deals design both versions were built from |
 | T-013 | Deals table in plain HTML, CSS and JS (no ui-sdk) | Hamna Amir | feature | - | 2026-12-08 | done: deals.html, the plain Deals table |
 | T-014 | Deals table with ui-sdk and the agent bridge | Hamna Amir | feature | - | 2026-12-08 | done: sdkdeals.html, the Deals table on ui-sdk with the agent bridge |

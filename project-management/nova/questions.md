@@ -25,6 +25,7 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 - 2026-12-10 · T-017 · Change after the builds → Hamna Amir: "use date picker", "and for plan create one"
 - 2026-12-10 · T-017 · Design gate (date picker) → Hamna Amir: "Approve"
 - 2026-12-10 · T-018, T-019 · Team review and app-switch check → Hamna Amir: "Approve, done" (both)
+- 2026-12-10 · T-020 · Is the second fair-test report right? → Hamna Amir: "Approve"
 - 2026-12-10 · T-017 · Search: should 'Tomas' find 'Tomás'? → Hamna Amir: "Ignore accents"
 - 2026-12-10 · T-017 · Last contacted: a typed MM/DD/YYYY field on both, or each kit's own date field? → Hamna Amir: "for ui sdk create its own and for plain one create one"
 
