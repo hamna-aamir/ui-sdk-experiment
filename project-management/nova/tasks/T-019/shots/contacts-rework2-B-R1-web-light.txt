@@ -1,0 +1,26 @@
+T-019 · rework 2 · B-R1 · an agent's date-input change shows one date and saves another
+Where: port 8104, own Orca tab, 1440×900, document.hasFocus() true; window.agent act, person typing by orca type; saved value read from localStorage contacts.v1
+Fix: sdkcontacts.html:1282-1290 (afterAgentDate: after the kit has run a date-input setValue/clear, the parts show exactly that date and the field re-checks; same for date-picker when the shown date differs), wired from the allow at :1452
+
+B-R1 (a) · contacts reset to the 28 samples · Olivia Bennett stored: 2026-12-04
+Edit contact open · field shows 12/04/2026 · picker 2026-12-04
+act date-input clear -> ok (1175 ms)
+   field _/_/_ · picker null · button "Choose date"
+act press Save changes -> ok (2747 ms)
+   stored lastContacted: null · row Last contacted cell: Never
+B-R1 (b) · Edit again · field _/_/_
+act date-input setValue "2026-11-02" -> ok (999 ms)
+   field 11/02/2026
+   person typed 05 05 2025 by keys (orca type) · field 05/05/2025 · kit date-input value still "2026-11-02"
+act date-input setValue "2026-11-02" again (equal to the kit's stale value) -> ok (336 ms)
+   field 11/02/2026 · picker 2026-11-02
+act press Save changes -> ok (2722 ms)
+   stored lastContacted: 2026-11-02 · row cell: Nov 2, 2026
+B-R1 (c) · person types over an agent date, agent clears · field 11/02/2026
+   person typed 07 07 2025 · field 07/07/2025
+act date-input clear -> ok (970 ms)
+   field _/_/_ · picker null
+act press Save changes -> ok (2712 ms)
+   stored lastContacted: null · row cell: Never
+
+Result: in each case the saved value equals the field (a: null / Never, b: 2026-11-02 / Nov 2, 2026, c: null / Never). Before the fix (re-check 1) a saved 2026-12-04 and b saved 2025-05-05.

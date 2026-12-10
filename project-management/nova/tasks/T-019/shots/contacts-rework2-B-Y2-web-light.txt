@@ -1,0 +1,11 @@
+T-019 · rework 2 · B-Y2 · the page's open-focus no longer undoes a key pressed right after opening
+Fix: sdkcontacts.html:1242-1249 (a key or press inside the calendar, or a month change not made by the page, after opening marks it touched) and :1265 (openchangecomplete focuses the field's date or today only when untouched)
+How: real keys (orca keypress Enter then ArrowLeft) are ~470 ms apart in Orca, later than openchangecomplete here (keydown Enter 185 ms, openchangecomplete 501 ms, ArrowLeft 658 ms → Dec 9 kept), so the race was made with keydown events dispatched in the page right after the kit focused a day:
+
+412 kit focused Thursday, December 10, 2026 · ArrowLeft
+446 after ArrowLeft Wednesday, December 9, 2026
+620 openchangecomplete · focus after page handler: Choose date, Wednesday, December 9, 2026
+1953 after Enter: open false · picked 2026-12-09 · field 12/09/2026 · focus Choose date, Wednesday, December 9, 2026
+
+Red check (the touched test taken out, reloaded, same script): kit focused Dec 10 · ArrowLeft → openchangecomplete put focus back on Dec 10 → Enter picked 2026-12-10 (field 12/10/2026). Put back: Dec 9 picked, as above.
+Also found and fixed by the same rule: an agent's setMonth right after a person opened the calendar was turned back by the open-focus (monthchange agent 2026-03, then the page's focus moved it to 2026-11) and the act answered after 36 s "didn't take"; now answers ok in 0.5 to 1 s and the month stays (B-O3 file, B-Y4 file).

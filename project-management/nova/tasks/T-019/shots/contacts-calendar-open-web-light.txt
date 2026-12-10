@@ -1,0 +1,67 @@
+# contacts-calendar-open-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T09:36:43Z · rework 1
+
+## How it was reached
+Sample data reset (contacts.v1 removed, reload, viewport 1440×900). Add contact by Enter on the header button; one press on the dialog title for OS focus (document.hasFocus() true after it); by real keys: type "Nadia Rahman", Tab, "Cedar Bay Hotels", Tab, "nadia.rahman@cedarbay.com", Tab ×7 (Owner, Status, Phone, month, day, year, calendar button "Choose date"), Enter on the calendar button.
+
+## Focus and state
+document.hasFocus() true · active ui-calendar-day "Thursday, December 10, 2026" · :focus-visible true
+parts mm / dd / yyyy · picker value null · button "Choose date" aria-expanded true aria-haspopup dialog aria-controls cal · calendar role dialog "Choose date" side bottom scroll 0 · heading "December 2026" level 2 live polite · grid "December 2026" weeks 5 · previous aria-disabled null · next aria-disabled true · tab stop Thursday, December 10, 2026 · selected none · today aria-current date dot 4pxx4px bg rgb(43, 89, 195) bottom 4px · disabled days 11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,1,2 · outside days visibility hidden · error "" · box data-error false
+
+## Structure (orca snapshot --selector '#fld-date' and the calendar)
+page: 33bc2087-6204-4ac5-b07e-b9b638ad97f1
+Contacts · CRM — http://localhost:8104/sdkcontacts.html
+- generic
+  - StaticText "Last contacted"
+  - generic
+    - generic
+      - group "Last contacted"
+        - spinbutton "month" [ref=e3092]: 0
+        - spinbutton "day" [ref=e3093]: 0
+        - spinbutton "year" [ref=e3094]: 0
+      - button "Choose date" [expanded=true, ref=e3057]
+    - dialog "Choose date"
+      - button "Previous month" [ref=e3095]
+      - heading "December 2026" [level=2, ref=e3096]
+page: 33bc2087-6204-4ac5-b07e-b9b638ad97f1
+Contacts · CRM — http://localhost:8104/sdkcontacts.html
+- dialog "Choose date"
+  - button "Previous month" [ref=e3095]
+  - heading "December 2026" [level=2, ref=e3096]
+  - button "Next month" [disabled, ref=e3097]
+  - grid "December 2026"
+    - rowgroup
+      - row "Sunday Monday Tuesday Wednesday Thursday Friday Saturday"
+        - columnheader "Sunday" [ref=e3098]
+          - StaticText "Su"
+        - columnheader "Monday" [ref=e3099]
+          - StaticText "Mo"
+        - columnheader "Tuesday" [ref=e3100]
+          - StaticText "Tu"
+        - columnheader "Wednesday" [ref=e3101]
+
+## Values (computed, one line per element)
+dialog: box 440,219 560x462 · display block · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px · cursor auto
+date box: box 728,553 248x40 · display flex · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · radius 6 · border 1 rgb(138, 138, 138) · outline none · shadow none · cursor text
+date month: box 737,559 34x28 · display block · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · radius 4 · border none · outline none · shadow none · cursor text
+calendar button: box 941,559 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgb(236, 238, 242) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor pointer
+calendar glyph: box 947,565 16x16 · display block · vis visible · color rgb(102, 102, 102) · bg rgb(102, 102, 102) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor pointer
+date error: box 0,0 0x0 · display none · vis visible · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+calendar: box 698,597 278x270 · display block · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 12 · radius 8 · border 1 rgb(227, 227, 227) · outline none · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px · cursor auto
+heading: box 779,613 116x23 · display block · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+previous: box 711,610 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor pointer
+previous chevron: box 721,619 10x10 · display block · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor pointer
+next: box 935,610 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor default
+next chevron: box 943,619 10x10 · display block · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor default
+weekday Su: box 711,646 36x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13/19.5px w500 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+day outside (first): box 711,674 36x36 · display flex · vis hidden · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 14/21px w400 · pad 0 · radius 6 · border none · outline none · shadow none · cursor pointer
+day plain (first in month): box 783,674 36x36 · display flex · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 14/21px w400 · pad 0 · radius 6 · border none · outline none · shadow none · cursor pointer
+day today: box 855,710 36x36 · display flex · vis visible · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 14/21px w700 · pad 0 · radius 6 · border none · outline 2 rgb(43, 89, 195) off 1 · shadow none · cursor pointer
+day selected: (none)
+day disabled (first): box 891,710 36x36 · display flex · vis visible · color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14/21px w400 · pad 0 · radius 6 · border none · outline none · shadow none · cursor default
+day focused: box 855,710 36x36 · display flex · vis visible · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 14/21px w700 · pad 0 · radius 6 · border none · outline 2 rgb(43, 89, 195) off 1 · shadow none · cursor pointer
+
+## Faults (1440)
+faults: none
+
+## Compared with contacts-calendar-open-web-light.jpg and spec.md
+Match. Crop of x 680–1000, y 530–880 read side by side with the picture: the same pixels to the eye (box, "mm / dd / yyyy", calendar button with --hover fill, header, Su–Sa, Dec 1–10 in --fg, today 10 bold --accent with its dot and the 2px ring, 11–31 in --fg-disabled, Next chevron disabled). Spec numbers: calendar x 698 to 976, y 597 to 867 (278×270, 5 weeks, below), padding 12, edge 1 --line, radius 8, --shadow-pop; days 36×36; weekday row 28 high; buttons 28×28; heading 15/600; nothing selected; tab stop today; Dec 11–31 aria-disabled and cursor default; Next aria-disabled true; outside days visibility hidden. Next chevron edge read separately: rgb(163, 163, 163) (--fg-disabled).

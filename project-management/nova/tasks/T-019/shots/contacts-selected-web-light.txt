@@ -1,0 +1,41 @@
+# contacts-selected-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:08:33Z
+
+## How it was reached
+Reloaded (fresh page), focus start at the top, real keys (orca tab switch before each): Tab ×5 (into the grid on the header box), ArrowDown, Space (Olivia Bennett), ArrowDown, Space (Marcus Lee), ArrowDown ×2, Space (Tomás Rivera). Focus on row 4's box; header box aria-checked mixed; live region "3 selected".
+
+## Focus
+focus: ui-checkbox "Select Tomás Rivera" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now 2px rgb(43, 89, 195) offset 1px. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+td:focus-visible → applies to td { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+
+## Structure (orca snapshot --selector '#bulk', first 12 lines)
+- group "Selected contacts"
+  - StaticText "3 selected"
+  - button "Change status" [expanded=false, ref=e1565]
+  - button "Delete selected" [ref=e1566]
+    - StaticText "Delete"
+  - button "Clear selection" [ref=e1567]
+    - StaticText "Clear"
+
+## Values (computed, one line per element)
+selection bar: box 931,96 389x40 · display flex · color rgb(26, 26, 26) · bg rgb(237, 242, 252) · font 15/22.5px w400 · pad 4 4 4 16 · gap 8px · radius 8 · border none · outline none · shadow none
+count: box 947,105 75x23 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+change status: box 1038,100 134x32 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14/21px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(227, 227, 227) · outline none · shadow none
+delete (danger text): box 1180,100 68x32 · display flex · color rgb(198, 40, 40) · bg rgb(255, 255, 255) · font 14/21px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(227, 227, 227) · outline none · shadow none
+clear: box 1256,100 60x32 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14/21px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(227, 227, 227) · outline none · shadow none
+header box (mixed): box 136,167 18x18 · display inline-flex · color rgb(102, 102, 102) · bg rgb(43, 89, 195) · font 13/19.5px w600 · pad 0 · gap normal · radius 4 · border 1.5 rgb(43, 89, 195) · outline none · shadow none
+row 1 box (checked): box 136,214 18x18 · display inline-flex · color rgb(26, 26, 26) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 0 · gap normal · radius 4 · border 1.5 rgb(43, 89, 195) · outline none · shadow none
+row 3 box (unchecked): box 136,310 18x18 · display inline-flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 · gap normal · radius 4 · border 1.5 rgb(138, 138, 138) · outline none · shadow none
+row 1 name cell (selected): box 169,198 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(237, 242, 252) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+row 3 name cell: box 169,294 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+row 1 pill (keeps colours): box 923,210 77x24 · display inline-flex · color rgb(29, 107, 53) · bg rgb(220, 243, 226) · font 13/19.5px w500 · pad 0 8 · gap normal · radius 999 · border none · outline none · shadow none
+toolbar: box 120,96 1200x40 · display flex · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · gap 16px · radius 0 · border none · outline none · shadow none
+table: box 120,152 1200x527 · display table · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 · gap normal · radius 8 · border 1 rgb(227, 227, 227) · outline none · shadow none
+
+## Faults (1440)
+faults: none
+
+## Compared with contacts-selected-web-light.jpg and spec.md
+Match. Bar x 931 to 1320, y 96, 40 high (--bulk-bg, radius 8, padding 4 4 4 16, no edge), "3 selected" semibold tabular; Change status / Delete (--err text) / Clear 32 high bar buttons; toolbar and table do not move (table still y 152); rows 1, 2, 4 every cell --row-selected rgb(237,242,252), row 3 none; checked boxes --accent with the check glyph, header box mixed (--accent with the dash); pills keep their colours.
+glyphs: header .g-dash block 12x12 stroke rgb(255, 255, 255) · header .g-check none 0x0 stroke rgb(255, 255, 255) · row 1 .g-check block 12x12 stroke rgb(255, 255, 255)

@@ -16,6 +16,10 @@ work to them.
 ## Standing rules
 
 ## Lessons
+- 2026-12-10 · T-019 · a blind fair-test rework read Build's memory because its dispatch line said only 'follow the Fair-test rules in your task file' while build.md says to read memory first → every job line of a blind build, reworks included, says 'Do NOT read .claude/agent-memory/build/' in so many words
+- 2026-12-10 · T-019 · the page guarded the agent's setValue on the date picker but not the inner date-input's clear and setValue or the picker's setMonth, so an agent could stall the bridge or save a date the field didn't show → list every bridge entry the kit exposes for a field (snapshot) and guard and test each one, not only the one the page uses
+- 2026-12-10 · T-017 · the date field went through two design rounds and both builds before Hamna saw it as a control and asked for a date picker → when a brief names a control people pick from (a date, a colour, a file), show the team the control itself at the design gate and ask whether it is typed, picked or both
+- 2026-12-10 · T-017 · the brief named a date field and the design swapped it for a typed text field on its own call, so the team's answer meant a redraw after design QA → when a design wants a different control from the one the brief names, ask before drawing it
 - 2026-12-08 · T-015 · clean.mjs finish deleted the pictures and logs a report in research/ links to (it only reads task documents), and the move to done/ broke the report's paths → for a task whose output is a report, point the report at tasks/done/<id>/ before Finish and restore anything the clean-up removes that the report cites
 - 2026-12-08 · T-014 · build QA passed a kit date field that saves 31 Feb as 3 Feb 0006 and a number field that turns -5 into 5 and 1e3 into 13 → at build QA, feed every date and number field impossible and odd values (31 Feb, 0, -5, 1e3, paste) and read what is saved, not only what is shown
 - 2026-12-08 · T-015 · the agent under test read a task list that also held the expected answers, so its run was not blind → give an agent under test only the instructions; keep the answers in a separate file it is told not to open

@@ -1,0 +1,22 @@
+T-019 · rework 2 · B-Y4 · an agent turns the calendar only where a person can, and focus stays on a day
+Fix: months: sdkcontacts.html:1447-1451 (B-O3 file: 1899-12, 2027-01, previous on 1900-01, next on this month refused at once); focus: :1276-1280 (calStop: the selected day if shown, else today if shown, else the 1st, spec.md §5) and :1288 (after an agent's setMonth/previous/next with the calendar open, if focus is not in the calendar it goes to that day)
+
+B-Y4 · act date-picker setValue 2026-11-20 -> ok (624 ms)
+   calendar opened by a press · month 2026-11 · focus ui-calendar-day Friday, November 20, 2026
+   act setMonth 2026-12 -> ok (807 ms)
+   focus ui-calendar-day Thursday, December 10, 2026 (today: the value is not in December)
+   focus moved to body by script · open true
+   act setMonth 2026-11 -> ok (654 ms)
+   focus ui-calendar-day Friday, November 20, 2026 (the selected day)
+   act previous (focus on body first) -> ok (506 ms)
+   month 2026-10 · focus ui-calendar-day Thursday, October 1, 2026 (the 1st)
+   act next (focus on body first) -> ok (503 ms)
+   month 2026-11 · focus ui-calendar-day Friday, November 20, 2026
+
+Red check: with the focus line taken out (same run, focus on body before setMonth 2026-05) → focus stayed on body; put back → Friday, May 1, 2026:
+hasFocus true open true focus ui-calendar-day Thursday, December 10, 2026
+after blur(): open true focus body 
+setMonth 2026-05 -> ok (898 ms)
+   month 2026-05 · open true · focus ui-calendar-day Friday, May 1, 2026
+
+Note: in this visit's runs the kit itself kept focus on a day when focus was still in the calendar; the page's line only acts when focus has left it (the body case re-check 1 saw).

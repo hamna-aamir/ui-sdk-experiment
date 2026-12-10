@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-08T10:18:23.662Z",
+  "generatedAt": "2026-12-10T10:40:46.008Z",
   "project": {
     "name": "sdk-experiment",
     "noRequester": "Sdk-experiment",
@@ -1070,7 +1070,12 @@
       ],
       "history": [],
       "file": "project-management/nova/tasks/done/T-015.md",
-      "shots": [],
+      "shots": [
+        "project-management/nova/tasks/done/T-015/shots/plain-list.jpg",
+        "project-management/nova/tasks/done/T-015/shots/sdk-dev-panel.jpg",
+        "project-management/nova/tasks/done/T-015/shots/sdk-grid-focus.jpg",
+        "project-management/nova/tasks/done/T-015/shots/sdk-list.jpg"
+      ],
       "prdTitle": "",
       "moves": [
         {
@@ -1146,6 +1151,320 @@
         }
       ],
       "doneAt": "2026-12-08"
+    },
+    {
+      "id": "T-017",
+      "title": "Contacts table: one design for the second fair test",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-10",
+      "updated": "2026-12-10",
+      "note": "done: the Contacts design, now with a date picker",
+      "summary": "Hamna's words (2026-12-10): \"can we do another experiment like that? this time donot give dev buttton and brudge drawer so that we mae excat same things and then do comparision. aslo i eant how uch time agnet is takig to change and find something in page using ui sdk brudge and lik without like in plain\". Her answers: a new screen (not Deals again); the same keyboard behaviour list for both pages; desktop 1440 only, as the first test.",
+      "brief": "Hamna's words (2026-12-10): \"can we do another experiment like that? this time donot give dev buttton and brudge drawer so that we mae excat same things and then do comparision. aslo i eant how uch time agnet is takig to change and find something in page using ui sdk brudge and lik without like in plain\". Her answers: a new screen (not Deals again); the same keyboard behaviour list for both pages; desktop 1440 only, as the first test.\n\nOne design that two pages will be built from, side by side and blind to each other: T-018 in plain HTML/CSS/JS (contacts.html), T-019 with ui-sdk web components and the agent bridge (sdkcontacts.html). **Both pages are exactly the same to a person:** no Dev button, no bridge panel, no part shown on only one page. The ui-sdk page's agent bridge (window.agent) has nothing on screen; the only thing a person ever sees from it is the browser's own \"Allow it?\" confirm when an agent asks to delete. Use only controls both can make: table (as a grid), button, text field, email field, date field, select menu, checkbox, dialog, confirm dialog, menu, pagination, status pill (styled text).\n\nStart from the first test's approved design system to save time: tokens and parts in tasks/done/T-012/handoff/spec.md §1 to §3 (drop its Dev panel and anything marked ui-sdk only). The hand-off must still restate every value, since the builders may not open tasks/done/.\n\nWho and when: a salesperson or account manager looking up and updating the people they deal with, during the working day, at a desktop.\n\nContent: 28 sample contacts (3 pages at 10, the last with 8), varied enough that an agent can be asked to find things (two people at one company, two similar names, every owner and status used, dates spread over the last year). Columns: select box, Name, Company, Email, Owner, Status (a coloured pill: Lead, Prospect, Customer, Inactive), Last contacted (a date), Edit, Delete. Header: \"Contacts\", the count shown, and an \"Add contact\" button. Toolbar: search (name, company or email; ignores accents, Hamna Amir 2026-12-10: \"Ignore accents\"), a Status filter (All statuses plus the 4) and an Owner filter (All owners plus 4 people). Sorting on Name, Company and Last contacted (up and down, with an arrow). Pages of 10 with Previous, Next and page buttons.\n\nSelecting: a box per row, plus a header box for the page (mixed state when some are picked). With rows selected, a bar shows \"N selected\", Change status (a menu), Delete and Clear.\n\nAdd and edit dialog: Name (required), Company (required), Email (required, must look like an email), Phone (optional), Owner (a select of the 4 people), Status (a select), Last contacted (optional; a real date, not in the future: 31 Feb and tomorrow are errors). A segmented date field, the same look on both pages: the ui-sdk page uses ui-sdk's own Date Input, the plain page builds its own (Hamna Amir, 2026-12-10: \"for ui sdk create its own and for plain one create one\"). Errors show on save and clear as each field is fixed. A save error (the browser refuses to store) shows a message in the dialog only (Hamna Amir's decision in the first test). Delete asks first, for one contact and for several. Data is saved in the browser (localStorage key contacts.v1) and stays after a reload; removing that key and reloading brings back the 28 samples (the timing runs start from it).\n\nKeyboard, one list for both pages (Hamna Amir, 2026-12-10: \"Same list for both\"): the table is an APG data grid on both: one tab stop, arrow keys between cells, Home and End along a row, Ctrl+Home and Ctrl+End to the first and last cell, Space toggles the row's box, Enter presses Edit or Delete, focus kept on a sensible cell when rows go. Selects as select-only comboboxes with typeahead, the bulk menu as a menu button, dialogs keep focus inside and return it on close, the delete confirm starts on Cancel. T-018 writes these by hand; T-019 takes them from ui-sdk components and @ui-sdk/core behaviours (createGridFocus for the grid). Write the list once in spec.md; it applies to both pages.\n\nFair-test rules (Hamna Amir, 2026-12-08, kept for this second test on 2026-12-10): the two builds (T-018 plain, T-019 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-017/handoff/). Each reads only its own task file, tasks/T-017/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, deals.html, sdkdeals.html, tasks/done/, tasks/T-010*, tasks/T-020*, research/, spikes/, tasks/T-017/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-018: 8103, T-019: 8104) so saved data never mixes; nobody touches port 8000 (the team's) or 8101/8102 (the first test's). Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
+      "acceptance": [
+        {
+          "text": "A mock-up at 1440 of every state: the list; hover; keyboard focus on a grid cell; search with no results; no contacts at all; the status filter open; the owner filter open; a sorted column; page 3; rows selected with the bar; the change-status menu; the add dialog empty and with errors (bad email, 31 Feb, a future date); the edit dialog filled; a select open in the dialog; the save error; delete confirm for one contact and for several",
+          "done": false
+        },
+        {
+          "text": "No Dev button, no bridge panel, nothing shown on only one page: one look for both",
+          "done": false
+        },
+        {
+          "text": "Only controls both a plain page and ui-sdk can make (see the brief)",
+          "done": false
+        },
+        {
+          "text": "One keyboard list for both pages, grid included; every control has a visible focus",
+          "done": false
+        },
+        {
+          "text": "Every colour, white on fills and icon strokes included, is a token",
+          "done": false
+        },
+        {
+          "text": "Hand-off (after approval): spec.md with exact tokens, sizes, copy, behaviour, the keyboard list and the 28 contacts, plus an image of every state. Both builders work from the hand-off only and never see the mock-up code or tasks/done/, so the images and spec must be enough on their own",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-10",
+          "name": "Hamna Amir (date picker)",
+          "notes": "Approve"
+        },
+        {
+          "kind": "design",
+          "date": "2026-12-10",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-10",
+          "stage": "team",
+          "text": "Hamna Amir asked for changes after seeing the built date field: \"use date picker\" and \"and for plan create one\" → Last contacted becomes a date picker (typed parts plus a calendar): ui-sdk's own Date Picker on the ui-sdk page, a hand-built one on the plain page, the same look on both"
+        },
+        {
+          "date": "2026-12-10",
+          "stage": "team",
+          "text": "Hamna Amir chose the date field: \"for ui sdk create its own and for plain one create one\" (segmented, ui-sdk's Date Input on one page, a hand-built one on the other; the mock had a typed field)"
+        }
+      ],
+      "file": "project-management/nova/tasks/T-017.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-10",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "done"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-10"
+    },
+    {
+      "id": "T-018",
+      "title": "Contacts table in plain HTML, CSS and JS (no ui-sdk)",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "COMMIT",
+      "column": "in-review",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-10",
+      "updated": "2026-12-10",
+      "note": "approved; being committed",
+      "summary": "Build the Contacts table at the project root as one file, contacts.html, exactly as T-017's approved hand-off says (tasks/T-017/handoff/: spec.md and images), desktop 1440 only. Plain HTML, CSS and JavaScript, no libraries and nothing from a CDN. The table is a data grid with the hand-off's keyboard list, written by hand. Last contacted is a segmented date field you build yourself, not the browser's input type=date (Hamna Amir, 2026-12-10: \"for ui sdk create its own and for plain one create one\").",
+      "brief": "Build the Contacts table at the project root as one file, contacts.html, exactly as T-017's approved hand-off says (tasks/T-017/handoff/: spec.md and images), desktop 1440 only. Plain HTML, CSS and JavaScript, no libraries and nothing from a CDN. The table is a data grid with the hand-off's keyboard list, written by hand. Last contacted is a segmented date field you build yourself, not the browser's input type=date (Hamna Amir, 2026-12-10: \"for ui sdk create its own and for plain one create one\").\n\nThis is one half of the second fair test (T-018 plain, T-019 ui-sdk); the two are built at the same time and compared afterwards for build cost, time, problems, behaviour and how fast an agent finds and changes things on each (T-020).\n\nFair-test rules (Hamna Amir, 2026-12-08, kept for this second test on 2026-12-10): the two builds (T-018 plain, T-019 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-017/handoff/). Each reads only its own task file, tasks/T-017/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, deals.html, sdkdeals.html, tasks/done/, tasks/T-010*, tasks/T-020*, research/, spikes/, tasks/T-017/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-018: 8103, T-019: 8104) so saved data never mixes; nobody touches port 8000 (the team's) or 8101/8102 (the first test's). Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
+      "acceptance": [
+        {
+          "text": "Every state in the hand-off, at 1440, matches its image and spec.md",
+          "done": false
+        },
+        {
+          "text": "Search, both filters, sort (Name, Company, Last contacted), pages, add, edit, delete (one and several), select and change status for several, errors that clear as you fix them, empty and no results all work, and the data stays after a reload; removing localStorage contacts.v1 and reloading brings back the 28 samples",
+          "done": false
+        },
+        {
+          "text": "Date and email fields refuse what the hand-off refuses (31 Feb, a future date, a bad email, pasted text) and save exactly what is shown",
+          "done": false
+        },
+        {
+          "text": "Everything works with the keyboard alone, with a visible focus, and focus returns to a sensible control after each dialog or menu closes",
+          "done": false
+        },
+        {
+          "text": "The table works as the hand-off's grid (one tab stop, arrows, Home/End, Ctrl+Home/End, Space, Enter, focus kept when rows go), written by hand",
+          "done": false
+        },
+        {
+          "text": "\"Problems hit\" is filled in, with the minutes each cost",
+          "done": false
+        }
+      ],
+      "whereToSee": [
+        {
+          "label": "contacts.html (plain), served on port 8103",
+          "url": "http://127.0.0.1:8103/contacts.html"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-10",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
+      "history": [],
+      "file": "project-management/nova/tasks/T-018.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-10",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-review"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-019",
+      "title": "Contacts table with ui-sdk and the agent bridge (nothing on screen)",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "COMMIT",
+      "column": "in-review",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-10",
+      "updated": "2026-12-10",
+      "note": "approved; being committed",
+      "summary": "Build the Contacts table at the project root as one file, sdkcontacts.html, exactly as T-017's approved hand-off says (tasks/T-017/handoff/: spec.md and images), desktop 1440 only. Use ui-sdk web components for every control the kit ships; where it ships none (the table), build it from @ui-sdk/core behaviours (createGridFocus for the grid), looking the same as the hand-off. Last contacted uses ui-sdk's own Date Input (Hamna Amir, 2026-12-10: \"for ui sdk create its own and for plain one create one\"). Add ui-sdk's agent bridge (window.agent: snapshot, act, query) covering every control, with the kit's confirm before any delete an agent asks for. No Dev button and no panel: the bridge has nothing on screen, so the page looks and behaves exactly like the plain one (Hamna Amir, 2026-12-10: \"donot give dev buttton and brudge drawer so that we mae excat same things\").",
+      "brief": "Build the Contacts table at the project root as one file, sdkcontacts.html, exactly as T-017's approved hand-off says (tasks/T-017/handoff/: spec.md and images), desktop 1440 only. Use ui-sdk web components for every control the kit ships; where it ships none (the table), build it from @ui-sdk/core behaviours (createGridFocus for the grid), looking the same as the hand-off. Last contacted uses ui-sdk's own Date Input (Hamna Amir, 2026-12-10: \"for ui sdk create its own and for plain one create one\"). Add ui-sdk's agent bridge (window.agent: snapshot, act, query) covering every control, with the kit's confirm before any delete an agent asks for. No Dev button and no panel: the bridge has nothing on screen, so the page looks and behaves exactly like the plain one (Hamna Amir, 2026-12-10: \"donot give dev buttton and brudge drawer so that we mae excat same things\").\n\nThis is one half of the second fair test (T-018 plain, T-019 ui-sdk); the two are built at the same time and compared afterwards for build cost, time, problems, behaviour and how fast an agent finds and changes things on each (T-020).\n\nFair-test rules (Hamna Amir, 2026-12-08, kept for this second test on 2026-12-10): the two builds (T-018 plain, T-019 ui-sdk) start at the same moment, on the same model and effort, from the same hand-off (tasks/T-017/handoff/). Each reads only its own task file, tasks/T-017/handoff/, lessons.md and its own page. Neither opens crm.html, sdkcrm.html, deals.html, sdkdeals.html, tasks/done/, tasks/T-010*, tasks/T-020*, research/, spikes/, tasks/T-017/mockups/, the other card's page or task file, or .claude/agent-memory/build/ (a clean start, like a new team). Lessons go in the task Log, not member memory. Each serves its page on its own port (T-018: 8103, T-019: 8104) so saved data never mixes; nobody touches port 8000 (the team's) or 8101/8102 (the first test's). Each keeps a \"Problems hit\" list in its Build section: what went wrong, minutes lost, how it was solved.",
+      "acceptance": [
+        {
+          "text": "Every state in the hand-off, at 1440, matches its image and spec.md",
+          "done": false
+        },
+        {
+          "text": "Search, both filters, sort (Name, Company, Last contacted), pages, add, edit, delete (one and several), select and change status for several, errors that clear as you fix them, empty and no results all work, and the data stays after a reload; removing localStorage contacts.v1 and reloading brings back the 28 samples",
+          "done": false
+        },
+        {
+          "text": "Date and email fields refuse what the hand-off refuses (31 Feb, a future date, a bad email, pasted text) and save exactly what is shown",
+          "done": false
+        },
+        {
+          "text": "Everything works with the keyboard alone, with a visible focus, and focus returns to a sensible control after each dialog or menu closes",
+          "done": false
+        },
+        {
+          "text": "The table is built from @ui-sdk/core behaviours as the hand-off's grid (one tab stop, arrows, Home/End, Ctrl+Home/End, Space, Enter, focus kept when rows go)",
+          "done": false
+        },
+        {
+          "text": "The agent bridge: snapshot lists every control with a clear name; act can do every task a person can; query finds rows and controls; an agent's delete asks the person first; nothing about the bridge shows on the page",
+          "done": false
+        },
+        {
+          "text": "\"Problems hit\" is filled in, with the minutes each cost",
+          "done": false
+        }
+      ],
+      "whereToSee": [
+        {
+          "label": "sdkcontacts.html (ui-sdk), served on port 8104",
+          "url": "http://127.0.0.1:8104/sdkcontacts.html"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-10",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
+      "history": [],
+      "file": "project-management/nova/tasks/T-019.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-10",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-review"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-020",
+      "title": "Second fair test report: agent time to find and change, with and without ui-sdk",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "BUILD",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-10",
+      "updated": "2026-12-10",
+      "note": "agent timing runs, round 1 of 3",
+      "summary": "Hamna's words (2026-12-10): \"aslo i eant how uch time agnet is takig to change and find something in page using ui sdk brudge and lik without like in plain\".",
+      "brief": "Hamna's words (2026-12-10): \"aslo i eant how uch time agnet is takig to change and find something in page using ui sdk brudge and lik without like in plain\".\n\nOnce T-018 (contacts.html, plain) and T-019 (sdkcontacts.html, ui-sdk) both pass build QA and look the same side by side at 1440:\n- One task list for both pages, split into **find** tasks (read something off the page) and **change** tasks (add, edit, change status, delete). The expected answers live in a separate file the agent never opens.\n- **3 runs per page** (Nova's call; Hamna Amir: \"decide\"). Each run is a fresh agent on the same model, on fresh data (localStorage contacts.v1 removed, reload, 1440×900, its own Orca tab). Each round runs the plain run and the ui-sdk run at the same moment, so both face the same machine. Plain: Orca browser snapshot, clicks and typing. ui-sdk: window.agent only, through orca eval.\n- **One clock for both** (the first test timed the two pages differently): per task, from the agent's start marker to its answer, read from the run's own transcript timestamps, split into time inside tool calls and time thinking; plus tool calls, characters read and tokens. The ui-sdk delete approval is timed on its own line, not inside the agent's time. The report uses the middle run of three and shows the range.\n- One new HTML report, research/contacts-fair-test.html, easy to read: the answer to \"how long does an agent take to find and to change something, with and without ui-sdk\" first; then build cost, time and problems; behaviour at each page's first build QA (which behaved better straight out of the build); the shared keyboard list and what reaching it cost each; right and wrong answers; limits. The first test's report and every old file stay as they are.",
+      "acceptance": [
+        {
+          "text": "3 blind runs per page on the same task list, find and change tasks marked, every step recorded",
+          "done": false
+        },
+        {
+          "text": "Times from one clock for both pages, split into tool time and thinking time, median and range",
+          "done": false
+        },
+        {
+          "text": "One HTML file (not a Claude artifact), easy to read, figures in clean tables",
+          "done": false
+        },
+        {
+          "text": "Build cost, time, problems and first-QA behaviour compared from T-018 and T-019's own records",
+          "done": false
+        },
+        {
+          "text": "research/deals-fair-test.html, research/crm-vs-sdkcrm.html and the old pages unchanged",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-020.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-10",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [

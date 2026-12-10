@@ -1,0 +1,88 @@
+# contacts-add-errors-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:10:31Z
+
+## How it was reached
+From add-empty with real keys (orca tab switch before each): Tab (Company), type "Cedar Bay Hotels", Tab (Email), type "nadia.rahman@cedarbay", Tab ×4 (Owner, Status, Phone, the date's month), type 02312026 (fills 02 / 31 / 2026; the day stays 31), Enter (submits). Dialog stays open; focus goes to Name (first invalid). a11y: name aria-describedby→"Enter a name" · month aria-describedby→"That date doesn’t exist" aria-invalid true · parts month=02 valuetext 02, day=31 valuetext 31, year=2026 valuetext 2026
+
+## Focus
+focus: input#in-name "" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now 2px rgb(43, 89, 195) offset 1px. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+## Structure (orca snapshot --selector '#contact-dialog', first 45 lines)
+- dialog "Add contact"
+  - heading "Add contact" [level=2, ref=e1839]
+  - form
+    - generic
+      - generic
+        - StaticText "Name (required)"
+      - textbox "Name (required)" [ref=e1842]
+      - StaticText "Enter a name"
+    - generic
+      - generic
+        - StaticText "Company (required)"
+      - textbox "Company (required)" [ref=e1843]: Cedar Bay Hotels
+        - StaticText "Cedar Bay Hotels"
+    - generic
+      - generic
+        - StaticText "Email (required)"
+      - textbox "Email (required)" [ref=e1844]: nadia.rahman@cedarbay
+        - StaticText "nadia.rahman@cedarbay"
+      - StaticText "Enter an email address like name@company.com"
+    - generic
+      - StaticText "Owner"
+      - combobox "Owner" [expanded=false, ref=e1845]: Ayesha Khan
+        - StaticText "Ayesha Khan"
+    - generic
+      - StaticText "Status"
+      - combobox "Status" [expanded=false, ref=e1846]: Lead
+        - StaticText "Lead"
+    - generic
+      - StaticText "Phone"
+      - textbox "Phone" [ref=e1847]
+    - generic
+      - StaticText "Last contacted"
+      - group "Last contacted"
+        - spinbutton "month" [ref=e1848]: 2
+          - StaticText "02"
+        - spinbutton "day" [ref=e1849]: 31
+          - StaticText "31"
+        - spinbutton "year" [ref=e1850]: 2026
+          - StaticText "2026"
+      - StaticText "That date doesn’t exist"
+    - button "Cancel" [ref=e1840]
+    - button "Add contact" [ref=e1841]
+
+## Values (computed, one line per element)
+dialog: box 440,184 560x533 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · gap normal · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+name (invalid): box 464,275 248x40 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 6 · border 1 rgb(198, 40, 40) · outline 2 rgb(43, 89, 195) off 1 · shadow none
+name error: box 464,319 248x20 · display block · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+company: box 728,275 248x40 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 6 · border 1 rgb(138, 138, 138) · outline none · shadow none
+email (invalid): box 464,379 512x40 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 6 · border 1 rgb(198, 40, 40) · outline none · shadow none
+email error: box 464,423 512x20 · display block · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+owner select: box 464,484 248x40 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(138, 138, 138) · outline none · shadow none
+phone: box 464,565 248x40 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 6 · border 1 rgb(138, 138, 138) · outline none · shadow none
+date box (error): box 728,565 248x40 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · gap normal · radius 6 · border 1 rgb(198, 40, 40) · outline none · shadow none
+date month: box 737,571 34x28 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · gap normal · radius 4 · border none · outline none · shadow none
+date day: box 779,571 34x28 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · gap normal · radius 4 · border none · outline none · shadow none
+date error: box 728,609 248x20 · display block · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+save: box 859,652 117x40 · display flex · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 0 16 · gap 8px · radius 6 · border 1 rgb(43, 89, 195) · outline none · shadow none
+
+## Faults (1440)
+faults:
+not a fault: div[data-ui-sdk-announcer] "That date doesn’t exist" is ui-sdk's own visually hidden announcer (role status, position fixed, 1×1, clip-path inset(50%)); it holds the last field error it announced, never shows and never changes the page size. faults (visible): none
+
+## Compared with contacts-add-errors-web-light.jpg and spec.md
+Match. Errors "Enter a name", "Enter an email address like name@company.com", "That date doesn’t exist" (13px --err, 4 below their field); Name and Email edges --err (aria-invalid true), the date box edge --err; Company keeps --field-line; date shows 02 / 31 / 2026 as typed (not clamped); dialog grows to fit (y 184 to 716 as in the picture); focus ring on Name over the red edge.
+
+## Rework 1 (2026-12-10T09:38:30Z): the date field is now a date picker
+Reached: from add-empty by keys: Tab, "Cedar Bay Hotels", Tab, "nadia.rahman@cedarbay", Tab ×4 (Owner, Status, Phone, month), 0 2 3 1 2 0 2 6, Enter.
+document.hasFocus() true · active input "in-name" · :focus-visible true
+parts 02 / 31 / 2026 · picker value null · button "Choose date" aria-expanded false aria-haspopup dialog aria-controls null · calendar closed (display none) · error "That date doesn’t exist" · box data-error true
+dialog: box 440,184 560x533 · display block · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px · cursor auto
+date box: box 728,565 248x40 · display flex · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · radius 6 · border 1 rgb(198, 40, 40) · outline none · shadow none · cursor text
+date month: box 737,571 34x28 · display block · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · radius 4 · border none · outline none · shadow none · cursor text
+calendar button: box 941,571 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor pointer
+calendar glyph: box 947,577 16x16 · display block · vis visible · color rgb(102, 102, 102) · bg rgb(102, 102, 102) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor pointer
+date error: box 728,609 248x20 · display block · vis visible · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+faults: none
+Compared: Match. Errors "Enter a name", "Enter an email address like name@company.com", "That date doesn’t exist"; focus in Name; the date box edge --err (rgb 198,40,40) while the calendar button keeps its look (no fill, --muted glyph); 02 / 31 / 2026 kept as typed; picker value null, so the button reads "Choose date".

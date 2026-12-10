@@ -1,0 +1,70 @@
+T-019 · rework 2 · B-O3 (and B-Y4's months) · every bridge entry the kit exposes for the date field, guarded and tested (lesson 2026-12-10)
+Entries in the Edit contact dialog's snapshot: date-input "Last contacted" [setValue, clear]; date-picker "Choose date, …" [setOpen, setValue, clear, setMonth, previous, next]
+Fix: sdkcontacts.html:1447-1451 (setMonth/previous/next refused unless the month they land on is yyyy-mm from 1900-01 to this month); :1441 ("" refused on both entries: date-input setValue "" stalled the bridge once the kit held a value; clear with null or clear)
+Run: one act per line, timer per act, then the field (shown), the picker value and month; Olivia Bennett's Edit contact, calendar shut
+
+start shown _/_/_ · picker null · month 2025-07 · open false
+date-input setValue "2026-10-15" -> ok (911 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue "2026-02-31" -> FAIL The app refused setValue on c28. (7 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue "0000-01-01" -> FAIL The app refused setValue on c28. (7 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue "hello" -> FAIL The app refused setValue on c28. (7 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue "" -> FAIL The app refused setValue on c28. (7 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue "2026-10-15" -> ok (668 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input setValue null -> ok (741 ms)
+   shown _/_/_ · picker null · month 2026-10 · open false
+date-input setValue "2026-10-15" -> ok (742 ms)
+   shown 10/15/2026 · picker 2026-10-15 · month 2026-10 · open false
+date-input clear -> ok (739 ms)
+   shown _/_/_ · picker null · month 2026-10 · open false
+date-picker setValue "2026-09-09" -> ok (746 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker setValue "2026-02-31" -> FAIL The app refused setValue on c29. (7 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker setValue "2027-01-01" -> FAIL The app refused setValue on c29. (5 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker setValue "1899-12-31" -> FAIL The app refused setValue on c29. (8 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker setValue "" -> FAIL The app refused setValue on c29. (8 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker setValue null -> ok (674 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setValue "2026-09-09" -> ok (744 ms)
+   shown 09/09/2026 · picker 2026-09-09 · month 2026-09 · open false
+date-picker clear -> ok (744 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "0000-01" -> FAIL The app refused setMonth on c29. (7 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "1899-12" -> FAIL The app refused setMonth on c29. (7 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "2027-01" -> FAIL The app refused setMonth on c29. (7 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "2026-13" -> FAIL The app refused setMonth on c29. (7 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "nope" -> FAIL The app refused setMonth on c29. (6 ms)
+   shown _/_/_ · picker null · month 2026-09 · open false
+date-picker setMonth "1900-01" -> ok (397 ms)
+   shown _/_/_ · picker null · month 1900-01 · open false
+date-picker previous -> FAIL The app refused previous on c29. (7 ms)
+   shown _/_/_ · picker null · month 1900-01 · open false
+date-picker next -> ok (473 ms)
+   shown _/_/_ · picker null · month 1900-02 · open false
+date-picker setMonth "2026-12" -> ok (742 ms)
+   shown _/_/_ · picker null · month 2026-12 · open false
+date-picker next -> FAIL The app refused next on c29. (8 ms)
+   shown _/_/_ · picker null · month 2026-12 · open false
+date-picker previous -> ok (475 ms)
+   shown _/_/_ · picker null · month 2026-11 · open false
+date-picker setMonth "2026-12" -> ok (744 ms)
+   shown _/_/_ · picker null · month 2026-12 · open false
+
+setOpen (true/false): see contacts-rework2-B-Y4-web-light.txt and the B-Y2 file; both answer.
+Saved after acts (Save changes pressed by the agent, localStorage read): date-picker setValue 2026-09-09 → stored 2026-09-09; person types 02/31/2026, act date-picker clear → field empty, no error, stored null; date-input cases in the B-R1 file.
+
+Before the fix (this visit, before editing): next on 2026-12 → 2027-01 (a month a person can't reach); setMonth 1900-01 then previous → no answer in 4 s and every later act waited.
+Every refused step answers in 2 to 8 ms; nothing queues behind it.

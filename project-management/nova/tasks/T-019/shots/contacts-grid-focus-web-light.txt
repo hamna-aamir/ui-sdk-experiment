@@ -1,0 +1,37 @@
+# contacts-grid-focus-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:13:56Z
+
+## How it was reached
+Fresh samples (removed contacts.v1, reloaded), pointer moved to the h1 (orca hover), focus start at the top, then real keys with orca tab switch before each: Tab ×5 (Add contact → search → Status → Owner → grid on the header box), ArrowDown ×2, ArrowRight ×2. Focus lands on row 2's Company cell (Bluepeak Labs). Grid tab stops after the moves: ["TD:Bluepeak Labs"] (one).
+
+## Focus
+focus: td "Bluepeak Labs" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now 2px rgb(43, 89, 195) offset -2px. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+td:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+
+## Structure (orca snapshot --selector 'tbody tr:nth-child(2)', first 14 lines)
+- row "Select Marcus Lee Marcus Lee Bluepeak Labs marcus@bluepeaklabs.io Daniel Ortiz Prospect Nov 21, 2026 Edit Marcus Lee Delete Marcus Lee"
+  - gridcell "Select Marcus Lee" [ref=e2161] clickable [cursor:pointer]
+    - checkbox "Select Marcus Lee" [checked=false, ref=e2249]
+  - gridcell "Marcus Lee" [ref=e2162]
+  - gridcell "Bluepeak Labs" [ref=e2163] focusable [tabindex]
+  - gridcell "marcus@bluepeaklabs.io" [ref=e2164]
+  - gridcell "Daniel Ortiz" [ref=e2165]
+  - gridcell "Prospect" [ref=e2166]
+  - gridcell "Nov 21, 2026" [ref=e2167]
+  - gridcell "Edit Marcus Lee" [ref=e2168]
+    - button "Edit Marcus Lee" [ref=e2250]
+      - StaticText "Edit"
+  - gridcell "Delete Marcus Lee" [ref=e2169]
+    - button "Delete Marcus Lee" [ref=e2251]
+
+## Values (computed, one line per element)
+focused cell r2 Company: box 353,246 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline 2 rgb(43, 89, 195) off -2 · shadow none
+r2 name (no row fill): box 169,246 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r2 box: box 136,262 18x18 · display inline-flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 · gap normal · radius 4 · border 1.5 rgb(138, 138, 138) · outline none · shadow none
+
+## Faults (1440)
+faults: none
+
+## Compared with contacts-grid-focus-web-light.jpg and spec.md
+Match. The cell takes focus itself (gridcell, tabindex 0, the grid's only tab stop) and shows the ring inside the cell, read live: outline 2px rgb(43,89,195) offset -2px (td:focus-visible), as in the picture; row 2 gets no fill (aria-selected false, transparent).

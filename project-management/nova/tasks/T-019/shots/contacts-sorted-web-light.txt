@@ -1,0 +1,42 @@
+# contacts-sorted-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:07:44Z
+
+## How it was reached
+Continued with real keys (orca tab switch before each): Escape (closes Owner, nothing chosen), Tab (into the grid on the header box), ArrowRight ×6 (header cells → the Last contacted sort button), Enter (ascending), Enter (descending). Focus stays on the sort button; th aria-sort="descending" on Last contacted only; live region: "Sorted by Last contacted, descending". Page 1 order: Daniel Brooks (Dec 9, 2026), Sara Ahmed (Dec 8, 2026), Olivia Bennett (Dec 4, 2026), Emma Novak (Dec 2, 2026), Grace Okafor (Dec 1, 2026), Mia Thompson (Nov 30, 2026), Sarah Ahmad (Nov 27, 2026), Marcus Lee (Nov 21, 2026), Zoë Laurent (Nov 18, 2026), Yuki Tanaka (Nov 12, 2026).
+
+## Focus
+focus: button "Sort by Last contacted" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now 2px rgb(43, 89, 195) offset 1px. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+th:focus-visible → applies to th { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+
+## Structure (orca snapshot --selector 'thead', first 14 lines)
+- rowgroup
+  - row "Select all contacts on this page Sort by Name Sort by Company Email Owner Status Sort by Last contacted Edit Delete"
+    - columnheader "Select all contacts on this page" [ref=e796] clickable [cursor:pointer]
+      - checkbox "Select all contacts on this page" [checked=false, ref=e895]
+    - columnheader "Sort by Name" [ref=e797]
+      - button "Sort by Name" [ref=e896]
+        - StaticText "Name"
+    - columnheader "Sort by Company" [ref=e798]
+      - button "Sort by Company" [ref=e897]
+        - StaticText "Company"
+    - columnheader "Email" [ref=e799]
+    - columnheader "Owner" [ref=e800]
+    - columnheader "Status" [ref=e801]
+    - columnheader "Sort by Last contacted" [ref=e802]
+
+## Values (computed, one line per element)
+sort button Last contacted (sorted): box 1031,161 117x28 · display inline-flex · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 13/19.5px w600 · pad 0 4 · gap 4px · radius 0 · border none · outline 2 rgb(43, 89, 195) off 1 · shadow none
+arrow slot: box 1134,165 10x20 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 13/19.5px w600 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+sort button Name (unsorted): box 177,161 59x28 · display inline-flex · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 13/19.5px w600 · pad 0 4 · gap 4px · radius 0 · border none · outline none · shadow none
+row 1 name: box 169,198 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+row 1 date: box 1023,198 144x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+page 1: box 1130,695 36x36 · display inline-flex · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 6 · border 1 rgb(43, 89, 195) · outline none · shadow none
+range: box 120,703 191x21 · display block · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 14/21px w400 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+
+## Faults (1440)
+faults: none
+
+## Compared with contacts-sorted-web-light.jpg and spec.md
+Match. Header "Last contacted ↓" in --fg (sorted), other headers --muted; rows in the picture's order, Daniel Brooks (Dec 9, 2026) first, Yuki Tanaka (Nov 12, 2026) tenth; page 1, Previous disabled, "Showing 1–10 of 28 contacts". The picture shows no focus; the page keeps focus on the sort button (spec §5 Sort), ring per the Focus line.
+arrow slot ::before content: "↓" (read with getComputedStyle(…, "::before").content)

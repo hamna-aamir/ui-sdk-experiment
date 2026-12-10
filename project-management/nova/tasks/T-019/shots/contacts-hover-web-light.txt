@@ -1,0 +1,65 @@
+# contacts-hover-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:04:03Z
+
+## How it was reached
+From list (fresh samples, page 1): orca tab switch to this job's tab, then orca hover (real trusted pointer) on row 3's Email cell (Sara Ahmed). Read while the pointer stays there; row 3 matches :hover = true.
+
+## Focus
+focus: body "Contacts
+      28 contacts
+    
+    Add " focus-visible false
+
+## Structure (orca snapshot --selector 'tbody tr:nth-child(3)', first 30 lines)
+- row "Select Sara Ahmed Sara Ahmed Harbor & Co. sara.ahmed@harborco.com Mei Chen Lead Dec 8, 2026 Edit Sara Ahmed Delete Sara Ahmed"
+  - gridcell "Select Sara Ahmed" [ref=e327] clickable [cursor:pointer]
+    - checkbox "Select Sara Ahmed" [checked=false, ref=e409]
+  - gridcell "Sara Ahmed" [ref=e328]
+  - gridcell "Harbor & Co." [ref=e329]
+  - gridcell "sara.ahmed@harborco.com" [ref=e330]
+  - gridcell "Mei Chen" [ref=e331]
+  - gridcell "Lead" [ref=e332]
+  - gridcell "Dec 8, 2026" [ref=e333]
+  - gridcell "Edit Sara Ahmed" [ref=e334]
+    - button "Edit Sara Ahmed" [ref=e410]
+      - StaticText "Edit"
+  - gridcell "Delete Sara Ahmed" [ref=e335]
+    - button "Delete Sara Ahmed" [ref=e411]
+      - StaticText "Delete"
+
+## Values (computed, one line per element)
+r3 box cell: box 121,294 48x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 name: box 169,294 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 company: box 353,294 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 email: box 537,294 246x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 owner: box 783,294 128x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 status: box 911,294 112x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 date: box 1023,294 144x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 edit cell: box 1167,294 68x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 4 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 del cell: box 1235,294 84x48 · display table-cell · color rgb(26, 26, 26) · bg rgb(245, 247, 251) · font 15/22.5px w400 · pad 0 12 0 4 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r3 pill (keeps its colours): box 923,306 46x24 · display inline-flex · color rgb(122, 82, 0) · bg rgb(255, 244, 214) · font 13/19.5px w500 · pad 0 8 · gap normal · radius 999 · border none · outline none · shadow none
+r2 name (not hovered): box 169,246 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+r4 name (not hovered): box 169,342 184x48 · display table-cell · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 0 12 · gap normal · radius 0 · border t none / b 1 rgb(227, 227, 227) / l none · outline none · shadow none
+
+## Faults (1440)
+faults: none
+
+## Compared with contacts-hover-web-light.jpg and spec.md
+Match. Every cell of row 3 (Sara Ahmed) has bg rgb(245,247,251) = --row-hover; rows 2 and 4 stay transparent on the --surface table; Lead pill keeps --status-lead colours; nothing else moves. Hover read: yes, with a real orca hover after orca tab switch (the hover style sits under @media (hover: hover), which matches in Orca's browser).
+
+## Other hover looks (orca tab switch, then a real orca hover on each, read while the pointer stays)
+Add contact (primary → --accent-hover #234bb0 = rgb(35,75,176)): hovered=true bg rgb(35, 75, 176) border rgb(35, 75, 176) color rgb(255, 255, 255)
+Edit row 1 (secondary → --hover #eceef2): hovered=true bg rgb(236, 238, 242) border rgb(227, 227, 227) color rgb(26, 26, 26)
+Status select (edge → --field-line-hover rgb(92,92,92), fill stays --surface): hovered=true bg rgb(255, 255, 255) border rgb(92, 92, 92) color rgb(26, 26, 26)
+search field (edge → --field-line-hover): hovered=true bg rgb(255, 255, 255) border rgb(92, 92, 92) color rgb(26, 26, 26)
+row 5 box unchecked (edge → --field-line-hover): hovered=true bg rgb(255, 255, 255) border rgb(92, 92, 92) color rgb(26, 26, 26)
+Page 2 (secondary → --hover): hovered=true bg rgb(236, 238, 242) border rgb(227, 227, 227) color rgb(26, 26, 26)
+Page 1 current (→ --accent-hover): hovered=true bg rgb(35, 75, 176) border rgb(35, 75, 176) color rgb(255, 255, 255)
+Previous disabled (no change: --bg, --line, --fg-disabled): hovered=true bg rgb(250, 250, 250) border rgb(227, 227, 227) color rgb(163, 163, 163)
+Sort by Name unsorted, hovered: color rgb(26, 26, 26) (→ --fg), arrow slot "↕" in rgb(102, 102, 102) (↕ in --muted)
+cursors: box cell pointer · Previous disabled default · sort pointer · option pointer · date box text
+Change status bar button (fill stays --surface, edge → --field-line rgb(138,138,138)): hovered=true bg rgb(255, 255, 255) border rgb(138, 138, 138) color rgb(26, 26, 26)
+bar Delete (danger text, same hover): hovered=true bg rgb(255, 255, 255) border rgb(138, 138, 138) color rgb(198, 40, 40)
+selected row 1 under the pointer (stays --row-selected rgb(237,242,252)): hovered=true bg rgb(237, 242, 252) border rgb(26, 26, 26) color rgb(26, 26, 26)
+confirm danger button (→ --err-hover rgb(165,31,31)): hovered=true bg rgb(165, 31, 31) border rgb(165, 31, 31) color rgb(255, 255, 255)
+date box (edge → --field-line-hover): hovered=true bg rgb(255, 255, 255) border rgb(92, 92, 92) color rgb(26, 26, 26)
+after: dialog open false, selected 0, count 28 contacts

@@ -1,0 +1,23 @@
+# contacts-agent-date-guard-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T09:41:18Z · rework 1 (B-O1, B-Y1, and the new picker)
+
+Nothing on screen: the agent bridge's answers, timed, each act raced against a 4 s timeout, in Edit contact for Olivia Bennett (reached by keys: focus Edit Olivia Bennett, Enter). "parts" is what the field shows after the act; "dp" the picker's value; "di" the kit Date Input's own value.
+
+## Acts (one per line, in order; a hang would show TIMEOUT and every later line would wait behind it)
+date-input.setValue(["0000-01-01"]) 8ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c28."},"steps":[] … | parts 12/04/2026 dp 2026-12-04 di null
+date-input.setValue(["2026-02-31"]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c28."},"steps":[] … | parts 12/04/2026 dp 2026-12-04 di null
+date-input.setValue([""]) 847ms → {"ok":true,"steps":[{"step":0,"ref":"c28","result":false}] … | parts 12/04/2026 dp 2026-12-04 di null
+date-input.setValue(["2026-11-02"]) 1005ms → {"ok":true,"steps":[{"step":0,"ref":"c28","changes":[{"component":"date-picker","label":"Choose date, Monday, November 2, 2026","key":"value","v… | parts 11/02/2026 dp 2026-11-02 di 2026-11-02
+date-input.setValue([null]) 14ms → {"ok":true,"steps":[{"step":0,"ref":"c28","changes":[{"component":"date-picker","label":"Choose date","key":"value","value":null},{"component":"… | parts -/-/- dp null di null
+date-picker.setValue(["0000-01-01"]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c29."},"steps":[] … | parts -/-/- dp null di null
+date-picker.setValue(["2026-02-31"]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c29."},"steps":[] … | parts -/-/- dp null di null
+date-picker.setValue(["2026-12-11"]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c29."},"steps":[] … | parts -/-/- dp null di null
+date-picker.setValue(["1899-12-31"]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c29."},"steps":[] … | parts -/-/- dp null di null
+date-picker.setValue([""]) 3ms → {"ok":false,"error":{"step":0,"message":"The app refused setValue on c29."},"steps":[] … | parts -/-/- dp null di null
+date-picker.setValue(["2026-12-04"]) 995ms → {"ok":true,"steps":[{"step":0,"ref":"c29","changes":[{"component":"date-picker","label":"Choose date, Friday, December 4, 2026","key":"value","v… | parts 12/04/2026 dp 2026-12-04 di null
+date-picker.clear([]) 1007ms → {"ok":true,"steps":[{"step":0,"ref":"c29","changes":[{"component":"date-picker","label":"Choose date","key":"value","value":null}… | parts -/-/- dp null di null
+date-input.setValue(["2026-12-04"]) 20ms → {"ok":true,"steps":[{"step":0,"ref":"c28","changes":[{"component":"date-picker","label":"Choose date, Friday, December 4, 2026","key":"value","v… | parts 12/04/2026 dp 2026-12-04 di 2026-12-04
+
+## Read
+- B-O1: date-input setValue "0000-01-01" is refused at once ("The app refused setValue"), as are 2026-02-31; the next acts answer normally, so nothing queues behind it. Before: about 31 s.
+- B-Y1: date-input setValue "" now passes the guard like null; the kit answers at once with result false and changes nothing (the field is cleared with null or clear, both shown above).
+- New: the picker has the same kit hang (Problems hit, rework), so date-picker setValue is guarded too: impossible days, a year below 1900, a date after today and "" are refused at once; real dates fill the parts and are saved as shown.

@@ -1,0 +1,23 @@
+# contacts-delete-bar-one-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T09:41:01Z · rework 1 (B-O2)
+
+No picture of its own: spec.md §4 copy table "delete several", with Nova's decision (2026-12-10) for one row: "Delete 1 contact?" and "Delete 1 contact". Layout is the delete-many confirm's.
+
+## How it was reached
+Page 1, by keys: focus "Select Second Visit" (row 1's box), Space (bar "1 selected"), focus the bar's Delete, Enter.
+
+## Structure (orca snapshot --selector '#confirm-dialog')
+- alertdialog "Delete 1 contact?"
+  - heading "Delete 1 contact?" [level=2, ref=e3866]
+  - paragraph
+    - StaticText "Second Visit will be deleted. This can’t be undone."
+  - button "Cancel" [ref=e3867]
+  - button "Delete 1 contact" [ref=e3868]
+
+## Values
+{"title":"Delete 1 contact?","text":"Second Visit will be deleted. This can’t be undone.","button":"Delete 1 contact","focus":"Cancel","hasFocus":true,"agentConfirm":"Deletes Second Visit for good"}
+
+## After Tab, Enter (Delete 1 contact)
+{"live":"Deleted 1 contact","focus":"Select all contacts on this page","visible":true,"stored":["Agent Picked","Olivia Bennett"]}
+
+## Compared with spec.md
+Match. Title "Delete 1 contact?", button "Delete 1 contact", text "Second Visit will be deleted. This can’t be undone.", focus on Cancel; after deleting, live region "Deleted 1 contact" (also singular now, like the other counts) and focus on the header box, a visible control (lesson T-003). The row's own Delete still asks "Delete this contact?" / "Delete contact".

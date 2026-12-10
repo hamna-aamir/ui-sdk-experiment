@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts · CRM</title>
+<!-- shortcut: ui-sdk.dev's browser build has no agent entry, so the kit and its one core come from esm.sh, pinned; move to npm packages when the project gets a build step -->
+<script type="importmap">
+{
+  "imports": {
+    "@ui-sdk/web": "https://esm.sh/*@ui-sdk/web@0.1.0-beta.24",
+    "@ui-sdk/web/": "https://esm.sh/*@ui-sdk/web@0.1.0-beta.24/",
+    "@ui-sdk/core": "https://esm.sh/*@ui-sdk/core@0.1.0-beta.24",
+    "@ui-sdk/core/": "https://esm.sh/*@ui-sdk/core@0.1.0-beta.24/"
+  }
+}
+</script>
+<style>
+@layer ui-sdk;
+
+:root {
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --fg-disabled: #a3a3a3;
+  --line: #e3e3e3;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --accent: #2b59c3;
+  --accent-hover: #234bb0;
+  --err: #c62828;
+  --err-hover: #a51f1f;
+  --on-fill: #ffffff;
+  --field-line: #8a8a8a;
+  --field-line-hover: #5c5c5c;
+  --hover: #eceef2;
+  --row-hover: #f5f7fb;
+  --row-selected: #edf2fc;
+  --bulk-bg: #edf2fc;
+  --scrim: rgba(0,0,0,.35);
+  --status-lead-bg: #fff4d6; --status-lead-fg: #7a5200;
+  --status-prospect-bg: #e1ecfd; --status-prospect-fg: #1f4b99;
+  --status-customer-bg: #dcf3e2; --status-customer-fg: #1d6b35;
+  --status-inactive-bg: #eeeeee; --status-inactive-fg: #555555;
+
+  --shadow-pop: 0 8px 24px rgba(0,0,0,.14);
+  --shadow-dialog: 0 12px 40px rgba(0,0,0,.2);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --radius-sm: 4px; --radius-control: 6px; --radius-box: 8px; --radius-dialog: 10px; --radius-pill: 999px;
+
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-small: 13px; --text-label: 14px; --text-body: 15px; --text-heading: 17px;
+  --text-title: 20px; --text-display: 24px;
+  --leading-body: 1.5; --leading-title: 1.3; --leading-display: 1.25;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  --dur-fast: 150ms;
+
+  --content-max: 1200px;
+  --control-h: 40px; --control-h-sm: 32px; --page-btn: 36px; --row-btn-h: 28px;
+  --row-h: 48px; --head-h: 44px;
+  --check: 18px; --check-edge: 1.5px; --glyph: 12px; --icon: 16px; --pill-h: 24px;
+  --chev: 7px; --chev-edge: 1.5px; --arrow-w: 10px;
+  --date-part-w: 34px; --date-year-w: 48px; --date-part-h: 28px; --cal-day: 36px; --today-dot: 4px;
+  --focus-w: 2px;
+  --dialog-w: 560px; --confirm-w: 440px; --search-w: 320px; --filter-w: 152px; --menu-min-w: 180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; font-family: var(--font-family); font-size: var(--text-body);
+  line-height: var(--leading-body); color: var(--fg); background: var(--bg);
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+.sr-only, .live {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+main {
+  max-width: calc(var(--content-max) + 2 * var(--space-8)); margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-16);
+}
+
+.page-head {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.title { display: flex; align-items: baseline; gap: var(--space-3); }
+h1 { margin: 0; font-size: var(--text-display); font-weight: var(--weight-bold); line-height: var(--leading-display); }
+.count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-h); padding: 0 var(--space-4); border: 1px solid var(--line);
+  border-radius: var(--radius-control); background: var(--surface); color: var(--fg);
+  font-size: var(--text-body); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn-danger { background: var(--err); border-color: var(--err); color: var(--on-fill); }
+.btn-row { min-height: var(--row-btn-h); padding: 0 var(--space-3); font-size: var(--text-small); }
+.btn-bar { min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-label); }
+.btn-danger-text { color: var(--err); }
+@media (hover: hover) {
+  .btn:hover { background: var(--hover); }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-danger:hover { background: var(--err-hover); border-color: var(--err-hover); }
+  .btn-bar:hover { background: var(--surface); border-color: var(--field-line); }
+}
+
+.chev {
+  width: var(--chev); height: var(--chev); flex: none;
+  border-right: var(--chev-edge) solid var(--muted); border-bottom: var(--chev-edge) solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+[aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
+
+/* Toolbar */
+.toolbar {
+  display: flex; align-items: center; gap: var(--space-4); min-height: var(--control-h);
+  margin-bottom: var(--space-4);
+}
+.search { position: relative; width: var(--search-w); flex: none; }
+.search svg {
+  position: absolute; left: var(--space-3); top: 50%; transform: translateY(-50%);
+  width: var(--icon); height: var(--icon); color: var(--muted); pointer-events: none;
+}
+.field {
+  display: block; width: 100%; height: var(--control-h); padding: 0 var(--space-3);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--fg); font-size: var(--text-body);
+  transition: border-color var(--dur-fast) ease-out;
+}
+.field::placeholder { color: var(--muted); }
+.search .field { padding-left: calc(var(--space-3) + var(--icon) + var(--space-2)); }
+.search .field::-webkit-search-cancel-button { cursor: pointer; }
+.field[aria-invalid="true"] { border-color: var(--err); }
+@media (hover: hover) {
+  .field:hover { border-color: var(--field-line-hover); }
+  .field[aria-invalid="true"]:hover { border-color: var(--err); }
+}
+.filter { display: flex; align-items: center; gap: var(--space-2); }
+.filter-label { font-size: var(--text-label); color: var(--muted); }
+
+/* Select */
+.select-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  width: 100%; height: var(--control-h); padding: 0 var(--space-3);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--fg); font-size: var(--text-body); cursor: pointer;
+  text-align: left; transition: border-color var(--dur-fast) ease-out;
+}
+.filter .select-btn { width: var(--filter-w); }
+.select-btn ui-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .select-btn:hover { border-color: var(--field-line-hover); } }
+.pop {
+  margin: 0; min-width: var(--anchor-width); padding: var(--space-1);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  box-shadow: var(--shadow-pop); font-size: var(--text-body); color: var(--fg); overflow: visible;
+}
+.pop-menu { min-width: var(--menu-min-w); }
+.opt {
+  display: block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm);
+  white-space: nowrap; cursor: pointer; outline: none;
+}
+.opt[data-selected] { font-weight: var(--weight-semibold); color: var(--accent); }
+.opt[data-highlighted] { background: var(--accent); color: var(--on-fill); }
+
+/* Selection bar */
+.bulk {
+  display: flex; align-items: center; gap: var(--space-2); margin-left: auto;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  background: var(--bulk-bg); border-radius: var(--radius-box);
+}
+.bulk-count { font-weight: var(--weight-semibold); margin-right: var(--space-2); font-variant-numeric: tabular-nums; }
+
+/* Table */
+.grid-host { display: block; }
+table {
+  table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+}
+th, td {
+  padding: 0 var(--space-3); vertical-align: middle; border-bottom: 1px solid var(--line);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
+  transition: background-color var(--dur-fast) ease-out;
+}
+th {
+  height: calc(var(--head-h) + 1px); font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--muted);
+}
+td { height: var(--row-h); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius-box) - 1px); }
+tbody tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius-box) - 1px); }
+th:focus-visible, td:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: calc(-1 * var(--focus-w)); }
+.c-box { padding: 0; text-align: center; cursor: pointer; }
+.c-edit { padding-right: var(--space-1); overflow: visible; }
+.c-del { padding-left: var(--space-1); overflow: visible; }
+.c-name { font-weight: var(--weight-semibold); }
+.never { color: var(--muted); }
+.c-date { font-variant-numeric: tabular-nums; }
+@media (hover: hover) { tbody tr:hover td { background: var(--row-hover); } }
+tbody tr[aria-selected="true"] td { background: var(--row-selected); }
+
+.sort {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--row-btn-h);
+  padding: 0 var(--space-1); margin-left: calc(-1 * var(--space-1));
+  border: 0; background: none; color: inherit; font-weight: inherit; font-size: inherit; cursor: pointer;
+  transition: color var(--dur-fast) ease-out;
+}
+.sort[data-dir] { color: var(--fg); }
+.arrow { display: inline-block; width: var(--arrow-w); text-align: center; }
+.sort[data-dir="asc"] .arrow::before { content: "↑"; }
+.sort[data-dir="desc"] .arrow::before { content: "↓"; }
+.sort:not([data-dir]):focus-visible .arrow::before { content: "↕"; color: var(--muted); }
+@media (hover: hover) {
+  .sort:hover { color: var(--fg); }
+  .sort:not([data-dir]):hover .arrow::before { content: "↕"; color: var(--muted); }
+}
+
+/* Checkbox */
+ui-checkbox {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: var(--check); height: var(--check); border: var(--check-edge) solid var(--field-line);
+  border-radius: var(--radius-sm); background: var(--surface); cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out;
+}
+@media (hover: hover) { ui-checkbox[data-unchecked]:hover { border-color: var(--field-line-hover); } }
+ui-checkbox[data-checked], ui-checkbox[data-indeterminate] { background: var(--accent); border-color: var(--accent); }
+ui-checkbox-indicator { display: flex; color: var(--on-fill); }
+ui-checkbox-indicator svg { width: var(--glyph); height: var(--glyph); }
+ui-checkbox-indicator .g-dash, ui-checkbox-indicator[data-indeterminate] .g-check { display: none; }
+ui-checkbox-indicator[data-indeterminate] .g-dash { display: block; }
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; height: var(--pill-h);
+  padding: 0 var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+.pill-Lead { background: var(--status-lead-bg); color: var(--status-lead-fg); }
+.pill-Prospect { background: var(--status-prospect-bg); color: var(--status-prospect-fg); }
+.pill-Customer { background: var(--status-customer-bg); color: var(--status-customer-fg); }
+.pill-Inactive { background: var(--status-inactive-bg); color: var(--status-inactive-fg); }
+
+/* Pager */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+.range { margin: 0; font-size: var(--text-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+ui-pagination.pager { display: flex; }
+ui-pagination-list { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+ui-pagination-item { display: block; }
+.pbtn {
+  display: inline-flex; align-items: center; justify-content: center; height: var(--page-btn);
+  min-width: var(--page-btn); padding: 0 var(--space-3); border: 1px solid var(--line);
+  border-radius: var(--radius-control); background: var(--surface); color: var(--fg);
+  font-size: var(--text-body); font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+.pbtn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.pbtn[aria-disabled="true"] { background: var(--bg); border-color: var(--line); color: var(--fg-disabled); cursor: default; }
+@media (hover: hover) {
+  .pbtn:hover { background: var(--hover); }
+  .pbtn[aria-current="page"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .pbtn[aria-disabled="true"]:hover { background: var(--bg); border-color: var(--line); }
+}
+
+/* Empty box */
+.empty {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  padding: var(--space-12) var(--space-4); text-align: center;
+}
+.empty h2 { margin: 0 0 var(--space-1); font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-title); }
+.empty p { margin: 0 0 var(--space-4); color: var(--muted); }
+
+/* Dialogs */
+.dlg {
+  position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: var(--dialog-w); max-width: calc(100vw - 2 * var(--space-4)); padding: var(--space-6);
+  border: 0; border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog);
+  background: var(--surface); color: var(--fg); overflow: visible;
+}
+.dlg-confirm { width: var(--confirm-w); }
+ui-dialog-backdrop, ui-alert-dialog-backdrop { position: fixed; inset: 0; background: var(--scrim); }
+ui-dialog-title, ui-alert-dialog-title {
+  display: block; margin: 0 0 var(--space-4); font-size: var(--text-title);
+  font-weight: var(--weight-bold); line-height: var(--leading-title);
+}
+.dlg-msg { display: block; margin: 0 0 var(--space-6); }
+.alert {
+  margin-bottom: var(--space-4); padding: var(--space-2) var(--space-3); border: 1px solid var(--err);
+  border-radius: var(--radius-control); color: var(--err); font-size: var(--text-label);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.full { grid-column: 1 / -1; }
+ui-field, .form-grid ui-select { display: block; min-width: 0; }
+.flabel { display: block; margin-bottom: var(--space-1); font-size: var(--text-label); font-weight: var(--weight-medium); }
+.req { color: var(--muted); font-weight: var(--weight-regular); }
+.ferr { display: block; margin-top: var(--space-1); font-size: var(--text-small); color: var(--err); }
+.ferr:empty { display: none; }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+.dlg-confirm .actions { margin-top: 0; }
+
+/* Date field */
+.date-box {
+  display: flex; align-items: center; width: 100%; height: var(--control-h); padding: 0 var(--space-2);
+  border: 1px solid var(--field-line); border-radius: var(--radius-control); background: var(--surface);
+  cursor: text; font-variant-numeric: tabular-nums; transition: border-color var(--dur-fast) ease-out;
+}
+@media (hover: hover) { .date-box:hover { border-color: var(--field-line-hover); } }
+.date-box[data-error], .date-box[data-error]:hover { border-color: var(--err); }
+.date-box:has(input:focus-visible) { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+ui-date-picker { display: block; }
+ui-date-input { display: flex; align-items: center; }
+ui-date-input-segment { display: contents; }
+ui-date-input-segment[data-type="literal"] {
+  display: inline; color: var(--muted); padding: 0 calc(var(--space-1) / 2);
+}
+ui-date-input input {
+  width: var(--date-part-w); height: var(--date-part-h); padding: 0 var(--space-1);
+  border: 0; border-radius: var(--radius-sm); background: none; text-align: center;
+  font-size: var(--text-body); font-variant-numeric: tabular-nums; caret-color: transparent; outline: none;
+}
+ui-date-input input[data-type="year"] { width: var(--date-year-w); }
+ui-date-input input::placeholder { color: var(--muted); }
+ui-date-input input:focus-visible { outline: none; }
+ui-date-input input:focus { background: var(--accent); color: var(--on-fill); }
+ui-date-input input:focus::placeholder { color: var(--on-fill); }
+ui-date-picker-trigger { display: contents; }
+.cal-btn, .cal-nav {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--date-part-h); height: var(--date-part-h); padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--muted); cursor: pointer; transition: background-color var(--dur-fast) ease-out;
+}
+.cal-btn { margin-left: auto; margin-right: calc(var(--space-1) / -2); }
+.cal-btn[aria-expanded="true"] { background: var(--hover); }
+.cal-ico {
+  width: var(--icon); height: var(--icon); background: currentColor;
+  -webkit-mask: var(--cal-glyph) center / contain no-repeat; mask: var(--cal-glyph) center / contain no-repeat;
+  --cal-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Crect x='2' y='3' width='12' height='11' rx='1.5'/%3E%3Cpath d='M2 6.5h12M5.5 1.5v3M10.5 1.5v3'/%3E%3C/svg%3E");
+}
+.cal {
+  margin: 0; padding: var(--space-3); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box);
+  box-shadow: var(--shadow-pop); color: var(--fg); font-size: var(--text-body);
+}
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+ui-calendar-previous, ui-calendar-next { display: contents; }
+.cal-nav .chev { border-color: var(--muted); }
+.cal-prev .chev { transform: translateX(1px) rotate(135deg); }
+.cal-next .chev { transform: translateX(-1px) rotate(-45deg); }
+.cal-nav[aria-disabled="true"] { cursor: default; }
+.cal-nav[aria-disabled="true"] .chev { border-color: var(--fg-disabled); }
+/* Capped only once placed: an uncapped first placement lets a tall month flip above; once placed it keeps its side. */
+.cal[data-placed] { max-height: var(--available-height); }
+ui-calendar-heading { font-size: var(--text-body); font-weight: var(--weight-semibold); line-height: var(--leading-body); }
+ui-calendar-grid { display: block; }
+ui-calendar-weekdays, ui-calendar-weeks { display: block; }
+[data-slot="calendar-weekdays"], [data-slot="calendar-week"] {
+  display: grid; grid-template-columns: repeat(7, var(--cal-day));
+}
+ui-calendar-weekday {
+  display: flex; align-items: center; justify-content: center; height: var(--row-btn-h);
+  font-size: var(--text-small); font-weight: var(--weight-medium); color: var(--muted);
+}
+ui-calendar-day {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: var(--cal-day); height: var(--cal-day); border-radius: var(--radius-control);
+  font-size: var(--text-label); font-variant-numeric: tabular-nums; color: var(--fg); cursor: pointer;
+  transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+ui-calendar-day[data-outside] { visibility: hidden; }
+ui-calendar-day[data-today] { color: var(--accent); font-weight: var(--weight-bold); }
+ui-calendar-day[data-today]::after {
+  content: ""; position: absolute; bottom: var(--space-1); left: 50%; width: var(--today-dot); height: var(--today-dot);
+  margin-left: calc(var(--today-dot) / -2); border-radius: 50%; background: currentColor;
+}
+ui-calendar-day[data-selected] { background: var(--accent); color: var(--on-fill); font-weight: var(--weight-semibold); }
+ui-calendar-day[data-disabled] { color: var(--fg-disabled); cursor: default; }
+@media (hover: hover) {
+  .cal-btn:hover, .cal-nav:not([aria-disabled="true"]):hover { background: var(--hover); }
+  ui-calendar-day:not([data-selected], [data-disabled]):hover { background: var(--hover); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <div class="title">
+      <h1>Contacts</h1>
+      <span class="count" id="count"></span>
+    </div>
+    <ui-button><button type="button" class="btn btn-primary" id="add-btn">Add contact</button></ui-button>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11 14.5 14.5"/></svg>
+      <ui-input id="search"><input type="search" class="field" placeholder="Search name, company or email" aria-label="Search name, company or email" autocomplete="off"></ui-input>
+    </div>
+    <ui-select class="filter" id="f-status" virtual-focus default-value="all">
+      <ui-select-label class="filter-label">Status</ui-select-label>
+      <ui-select-trigger><button type="button" class="select-btn"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+      <ui-select-content class="pop" side="bottom" align="start" side-offset="4" hidden>
+        <ui-select-item class="opt" value="all">All statuses</ui-select-item>
+        <ui-select-item class="opt" value="Lead">Lead</ui-select-item>
+        <ui-select-item class="opt" value="Prospect">Prospect</ui-select-item>
+        <ui-select-item class="opt" value="Customer">Customer</ui-select-item>
+        <ui-select-item class="opt" value="Inactive">Inactive</ui-select-item>
+      </ui-select-content>
+    </ui-select>
+    <ui-select class="filter" id="f-owner" virtual-focus default-value="all">
+      <ui-select-label class="filter-label">Owner</ui-select-label>
+      <ui-select-trigger><button type="button" class="select-btn"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+      <ui-select-content class="pop" side="bottom" align="start" side-offset="4" hidden>
+        <ui-select-item class="opt" value="all">All owners</ui-select-item>
+        <ui-select-item class="opt" value="Ayesha Khan">Ayesha Khan</ui-select-item>
+        <ui-select-item class="opt" value="Daniel Ortiz">Daniel Ortiz</ui-select-item>
+        <ui-select-item class="opt" value="Mei Chen">Mei Chen</ui-select-item>
+        <ui-select-item class="opt" value="Sofia Rossi">Sofia Rossi</ui-select-item>
+      </ui-select-content>
+    </ui-select>
+    <div class="bulk" id="bulk" role="group" aria-label="Selected contacts" hidden>
+      <span class="bulk-count" id="bulk-count"></span>
+      <ui-menu id="status-menu">
+        <ui-menu-trigger><button type="button" class="btn btn-bar" id="status-trigger">Change status<span class="chev" aria-hidden="true"></span></button></ui-menu-trigger>
+        <ui-menu-content class="pop pop-menu" aria-label="Change status to" side="bottom" align="start" side-offset="4" hidden>
+          <ui-menu-item class="opt" value="Lead">Lead</ui-menu-item>
+          <ui-menu-item class="opt" value="Prospect">Prospect</ui-menu-item>
+          <ui-menu-item class="opt" value="Customer">Customer</ui-menu-item>
+          <ui-menu-item class="opt" value="Inactive">Inactive</ui-menu-item>
+        </ui-menu-content>
+      </ui-menu>
+      <ui-button><button type="button" class="btn btn-bar btn-danger-text" id="bulk-delete" aria-label="Delete selected">Delete</button></ui-button>
+      <ui-button><button type="button" class="btn btn-bar" id="bulk-clear" aria-label="Clear selection">Clear</button></ui-button>
+    </div>
+  </div>
+
+  <div id="list-area">
+    <contacts-grid class="grid-host" id="grid">
+      <table aria-label="Contacts">
+        <colgroup>
+          <col style="width:48px"><col style="width:184px"><col style="width:184px"><col>
+          <col style="width:128px"><col style="width:112px"><col style="width:144px"><col style="width:68px"><col style="width:84px">
+        </colgroup>
+        <thead>
+          <tr role="row">
+            <th role="columnheader" class="c-box" id="head-box-cell"><ui-checkbox id="head-box" aria-label="Select all contacts on this page"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox></th>
+            <th role="columnheader" data-sort-col="name"><ui-button><button type="button" class="sort" data-sort="name" aria-label="Sort by Name">Name<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+            <th role="columnheader" data-sort-col="company"><ui-button><button type="button" class="sort" data-sort="company" aria-label="Sort by Company">Company<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+            <th role="columnheader">Email</th>
+            <th role="columnheader">Owner</th>
+            <th role="columnheader">Status</th>
+            <th role="columnheader" data-sort-col="lastContacted"><ui-button><button type="button" class="sort" data-sort="lastContacted" aria-label="Sort by Last contacted">Last contacted<span class="arrow" aria-hidden="true"></span></button></ui-button></th>
+            <th role="columnheader" class="c-edit"><span class="sr-only">Edit</span></th>
+            <th role="columnheader" class="c-del"><span class="sr-only">Delete</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </contacts-grid>
+    <ui-pagination class="pager" aria-label="Pages" id="pagination" page-size="10" total="0" siblings="1000">
+      <p class="range" id="range"></p>
+        <ui-pagination-list>
+          <ui-pagination-item>
+            <ui-pagination-previous><button type="button" class="pbtn" aria-label="Previous page">Previous</button></ui-pagination-previous>
+          </ui-pagination-item>
+          <template>
+            <ui-pagination-item>
+              <ui-pagination-link><button type="button" class="pbtn"></button></ui-pagination-link>
+            </ui-pagination-item>
+          </template>
+          <ui-pagination-item>
+            <ui-pagination-next><button type="button" class="pbtn" aria-label="Next page">Next</button></ui-pagination-next>
+          </ui-pagination-item>
+        </ui-pagination-list>
+    </ui-pagination>
+  </div>
+
+  <section class="empty" id="no-match" hidden>
+    <h2>No contacts match</h2>
+    <p id="no-match-text"></p>
+    <ui-button><button type="button" class="btn" id="no-match-btn"></button></ui-button>
+  </section>
+  <section class="empty" id="no-contacts" hidden>
+    <h2>No contacts yet</h2>
+    <p>People you add show here, with their company, owner and status.</p>
+    <ui-button><button type="button" class="btn" id="first-btn">Add your first contact</button></ui-button>
+  </section>
+</main>
+
+<div class="live" role="status" id="live"></div>
+
+<ui-dialog id="contact-dialog" close-on-outside-press="false">
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-content class="dlg" initial-focus="none" final-focus="none" hidden>
+    <ui-dialog-title id="dlg-title">Add contact</ui-dialog-title>
+    <div class="alert" id="save-alert" role="alert" hidden></div>
+    <form id="contact-form" novalidate>
+      <div class="form-grid">
+        <ui-field id="fld-name">
+          <ui-field-label class="flabel">Name <span class="req">(required)</span></ui-field-label>
+          <ui-input><input class="field" id="in-name" autocomplete="off"></ui-input>
+          <ui-field-error class="ferr"></ui-field-error>
+        </ui-field>
+        <ui-field id="fld-company">
+          <ui-field-label class="flabel">Company <span class="req">(required)</span></ui-field-label>
+          <ui-input><input class="field" id="in-company" autocomplete="off"></ui-input>
+          <ui-field-error class="ferr"></ui-field-error>
+        </ui-field>
+        <ui-field id="fld-email" class="full">
+          <ui-field-label class="flabel">Email <span class="req">(required)</span></ui-field-label>
+          <ui-input><input class="field" id="in-email" type="email" spellcheck="false" autocomplete="off"></ui-input>
+          <ui-field-error class="ferr"></ui-field-error>
+        </ui-field>
+        <ui-select id="in-owner" virtual-focus default-value="Ayesha Khan">
+          <ui-select-label class="flabel">Owner</ui-select-label>
+          <ui-select-trigger><button type="button" class="select-btn"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+          <ui-select-content class="pop" side="bottom" align="start" side-offset="4" hidden>
+            <ui-select-item class="opt" value="Ayesha Khan">Ayesha Khan</ui-select-item>
+            <ui-select-item class="opt" value="Daniel Ortiz">Daniel Ortiz</ui-select-item>
+            <ui-select-item class="opt" value="Mei Chen">Mei Chen</ui-select-item>
+            <ui-select-item class="opt" value="Sofia Rossi">Sofia Rossi</ui-select-item>
+          </ui-select-content>
+        </ui-select>
+        <ui-select id="in-status" virtual-focus default-value="Lead">
+          <ui-select-label class="flabel">Status</ui-select-label>
+          <ui-select-trigger><button type="button" class="select-btn"><ui-select-value></ui-select-value><span class="chev" aria-hidden="true"></span></button></ui-select-trigger>
+          <ui-select-content class="pop" side="bottom" align="start" side-offset="4" hidden>
+            <ui-select-item class="opt" value="Lead">Lead</ui-select-item>
+            <ui-select-item class="opt" value="Prospect">Prospect</ui-select-item>
+            <ui-select-item class="opt" value="Customer">Customer</ui-select-item>
+            <ui-select-item class="opt" value="Inactive">Inactive</ui-select-item>
+          </ui-select-content>
+        </ui-select>
+        <ui-field id="fld-phone">
+          <ui-field-label class="flabel">Phone</ui-field-label>
+          <ui-input><input class="field" id="in-phone" type="tel" autocomplete="off"></ui-input>
+        </ui-field>
+        <ui-field id="fld-date">
+          <ui-field-label class="flabel">Last contacted</ui-field-label>
+          <ui-date-picker id="dp-date" locale="en-US" weekday-format="two-letter" min="1900-01-01">
+            <div class="date-box" id="date-box">
+              <ui-date-input id="in-date" locale="en-US"></ui-date-input>
+              <ui-date-picker-trigger><button type="button" class="cal-btn"><span class="cal-ico" aria-hidden="true"></span></button></ui-date-picker-trigger>
+            </div>
+            <ui-date-picker-content class="cal" id="cal" anchor="#date-box" align="end" side-offset="4" hidden>
+              <div class="cal-head">
+                <ui-calendar-previous><button type="button" class="cal-nav cal-prev"><span class="chev" aria-hidden="true"></span></button></ui-calendar-previous>
+                <ui-calendar-heading></ui-calendar-heading>
+                <ui-calendar-next><button type="button" class="cal-nav cal-next"><span class="chev" aria-hidden="true"></span></button></ui-calendar-next>
+              </div>
+              <ui-calendar-grid>
+                <ui-calendar-weekdays><template><ui-calendar-weekday></ui-calendar-weekday></template></ui-calendar-weekdays>
+                <ui-calendar-weeks><template><ui-calendar-day></ui-calendar-day></template></ui-calendar-weeks>
+              </ui-calendar-grid>
+            </ui-date-picker-content>
+          </ui-date-picker>
+          <ui-field-error class="ferr" id="date-err"></ui-field-error>
+        </ui-field>
+      </div>
+      <div class="actions">
+        <ui-dialog-close><button type="button" class="btn" id="dlg-cancel">Cancel</button></ui-dialog-close>
+        <ui-button><button type="submit" class="btn btn-primary" id="dlg-save">Add contact</button></ui-button>
+      </div>
+    </form>
+  </ui-dialog-content>
+</ui-dialog>
+
+<ui-alert-dialog id="confirm-dialog">
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content class="dlg dlg-confirm" final-focus="none" hidden>
+    <ui-alert-dialog-title id="confirm-title"></ui-alert-dialog-title>
+    <ui-alert-dialog-description class="dlg-msg" id="confirm-text"></ui-alert-dialog-description>
+    <div class="actions">
+      <ui-alert-dialog-close><button type="button" class="btn">Cancel</button></ui-alert-dialog-close>
+      <ui-alert-dialog-close value="confirm" id="confirm-yes"><button type="button" class="btn btn-danger" id="confirm-yes-btn"></button></ui-alert-dialog-close>
+    </div>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+
+<ui-alert-dialog id="agent-confirm">
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content class="dlg dlg-confirm" hidden>
+    <ui-alert-dialog-title>Allow this change?</ui-alert-dialog-title>
+    <ui-alert-dialog-description class="dlg-msg" id="agent-confirm-text"></ui-alert-dialog-description>
+    <div class="actions">
+      <ui-alert-dialog-close><button type="button" class="btn">Don’t allow</button></ui-alert-dialog-close>
+      <ui-alert-dialog-close value="confirm"><button type="button" class="btn btn-danger">Allow</button></ui-alert-dialog-close>
+    </div>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+
+<script type="module">
+import "@ui-sdk/web/button"
+import "@ui-sdk/web/input"
+import "@ui-sdk/web/field"
+import "@ui-sdk/web/select"
+import "@ui-sdk/web/menu"
+import "@ui-sdk/web/checkbox"
+import "@ui-sdk/web/pagination"
+import "@ui-sdk/web/dialog"
+import "@ui-sdk/web/date-input"
+import "@ui-sdk/web/date-picker"
+import { createConfirm } from "@ui-sdk/web/alert-dialog"
+import { createParts, wrappedChild } from "@ui-sdk/web"
+import { createAgent, registerTools } from "@ui-sdk/web/agent"
+import { createGridFocus, definePrimitive } from "@ui-sdk/core"
+
+const KEY = "contacts.v1"
+const PAGE = 10
+const COLS = 9
+const STATUSES = ["Lead", "Prospect", "Customer", "Inactive"]
+const OWNERS = ["Ayesha Khan", "Daniel Ortiz", "Mei Chen", "Sofia Rossi"]
+const SAMPLES = [
+  ["Olivia Bennett","Northwind Traders","olivia.bennett@northwind.com","+1 415 555 0142","Ayesha Khan","Customer","2026-12-04"],
+  ["Marcus Lee","Bluepeak Labs","marcus@bluepeaklabs.io","+1 312 555 0178","Daniel Ortiz","Prospect","2026-11-21"],
+  ["Sara Ahmed","Harbor & Co.","sara.ahmed@harborco.com","+1 617 555 0103","Mei Chen","Lead","2026-12-08"],
+  ["Tomás Rivera","Sandline Logistics","tomas.rivera@sandline.com","","Sofia Rossi","Customer","2026-10-15"],
+  ["Hannah Schmidt","Verde Studio","hannah@verdestudio.de","+1 718 555 0129","Ayesha Khan","Inactive","2026-02-11"],
+  ["James Whitaker","Northwind Traders","james.whitaker@northwind.com","+1 415 555 0187","Daniel Ortiz","Customer","2026-09-30"],
+  ["Priya Nair","Monsoon Analytics","priya.nair@monsoon.ai","+1 408 555 0144","Mei Chen","Prospect","2026-11-02"],
+  ["Lucas Martin","Atelier Nord","lucas.martin@ateliernord.fr","","Sofia Rossi","Lead",null],
+  ["Kenji Watanabe","Kumo Systems","kenji@kumosystems.jp","+1 206 555 0121","Ayesha Khan","Customer","2026-07-18"],
+  ["Grace Okafor","Copperleaf Software","grace.okafor@copperleaf.io","+1 646 555 0119","Daniel Ortiz","Prospect","2026-12-01"],
+  ["Erik Lindqvist","Fjordline Shipping","erik@fjordline.no","+1 907 555 0166","Mei Chen","Inactive","2026-01-06"],
+  ["Sarah Ahmad","Granite & Oak","sarah.ahmad@graniteoak.com","+1 503 555 0164","Sofia Rossi","Prospect","2026-11-27"],
+  ["Daniel Brooks","Lumen Health","daniel.brooks@lumenhealth.org","+1 617 555 0135","Ayesha Khan","Lead","2026-12-09"],
+  ["Chloé Dubois","Saltmarsh Foods","chloe.dubois@saltmarsh.co","","Daniel Ortiz","Inactive","2025-12-19"],
+  ["Ahmed Hassan","Brightwater Energy","ahmed.hassan@brightwater.com","+1 713 555 0190","Mei Chen","Customer","2026-08-25"],
+  ["Mia Thompson","Tallis Robotics","mia@tallisrobotics.com","+1 206 555 0158","Sofia Rossi","Lead","2026-11-30"],
+  ["Noah Fischer","Orchard Lane","noah.fischer@orchardlane.com","+1 720 555 0127","Ayesha Khan","Prospect","2026-10-03"],
+  ["Isabella Costa","Meridian Bank","isabella.costa@meridianbank.com","+1 305 555 0147","Daniel Ortiz","Customer","2026-06-12"],
+  ["William Chen","Pinecrest Schools","will.chen@pinecrest.edu","+1 919 555 0181","Mei Chen","Lead",null],
+  ["Amara Diallo","Quayside Events","amara@quaysideevents.com","+1 202 555 0110","Sofia Rossi","Customer","2026-05-20"],
+  ["Liam O'Connor","Redstone Mining","liam.oconnor@redstone.com","+1 775 555 0112","Ayesha Khan","Inactive","2026-03-14"],
+  ["Yuki Tanaka","Silverline Telecom","yuki.tanaka@silverline.net","","Daniel Ortiz","Lead","2026-11-12"],
+  ["Fatima Malik","Tidewater Ports","fatima.malik@tidewater.com","+1 757 555 0137","Mei Chen","Prospect","2026-09-08"],
+  ["Ben Carter","Union Square Retail","ben.carter@unionsquare.com","+1 212 555 0173","Sofia Rossi","Inactive","2026-04-22"],
+  ["Zoë Laurent","Cliffside Media","zoe.laurent@cliffside.media","+1 310 555 0188","Ayesha Khan","Lead","2026-11-18"],
+  ["Mateo García","Harlow Design","mateo@harlowdesign.com","+1 512 555 0136","Daniel Ortiz","Customer","2026-07-01"],
+  ["Emma Novak","Kestrel Aviation","emma.novak@kestrelair.com","+1 303 555 0192","Mei Chen","Lead","2026-12-02"],
+  ["Rohan Mehta","Vantage Retail Group","rohan.mehta@vantageretail.com","+1 408 555 0108","Sofia Rossi","Prospect","2026-08-07"],
+]
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const daysIn = (m, y) => new Date(y, m, 0).getDate()
+const pad = (n, w) => String(n).padStart(w, "0")
+const todayIso = () => { const d = new Date(); return `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}` }
+const showDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+const realDate = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= daysIn(m, y)
+
+function seed() {
+  return { contacts: SAMPLES.map(([name, company, email, phone, owner, status, lastContacted], i) =>
+    ({ id: i + 1, name, company, email, phone, owner, status, lastContacted })), nextId: 29 }
+}
+function valid(data) {
+  return data && typeof data === "object" && Array.isArray(data.contacts) && Number.isInteger(data.nextId) &&
+    data.contacts.every((c) => c && Number.isInteger(c.id) && ["name", "company", "email", "phone"].every((k) => typeof c[k] === "string") &&
+      OWNERS.includes(c.owner) && STATUSES.includes(c.status) && (c.lastContacted === null || (typeof c.lastContacted === "string" && ISO.test(c.lastContacted))))
+}
+function write(data) {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); return true } catch { return false }
+}
+function load() {
+  let data = null
+  try { const raw = localStorage.getItem(KEY); if (raw !== null) data = JSON.parse(raw) } catch {}
+  if (valid(data)) return data
+  data = seed()
+  write(data)
+  return data
+}
+
+let db = load()
+const view = { query: "", status: "all", owner: "all", sort: null, page: 1, selected: new Set() }
+
+let liveTimer
+function announce(text) {
+  const live = $("live")
+  live.textContent = ""
+  cancelAnimationFrame(liveTimer)
+  liveTimer = requestAnimationFrame(() => { live.textContent = text })
+}
+
+// ui-field speaks each field error in the kit's own polite region; the field's description already reads it
+// when the person reaches the field, so drop those texts there (spec §4: one message, heard once).
+// The kit's other announcements still go through.
+const fieldErrors = new Set()
+const nodeText = Object.getOwnPropertyDescriptor(Node.prototype, "textContent")
+function quietKitRegion(region) {
+  Object.defineProperty(region, "textContent", {
+    configurable: true,
+    get() { return nodeText.get.call(this) },
+    set(v) { nodeText.set.call(this, fieldErrors.has(v) ? "" : v) },
+  })
+}
+new MutationObserver((records) => {
+  for (const r of records) for (const n of r.addedNodes) if (n.matches?.('[data-ui-sdk-announcer=""]')) quietKitRegion(n)
+}).observe(document.body, { childList: true })
+
+function shown() {
+  const q = fold(view.query.trim())
+  let list = db.contacts.filter((c) =>
+    (!q || [c.name, c.company, c.email].some((v) => fold(v).includes(q))) &&
+    (view.status === "all" || c.status === view.status) &&
+    (view.owner === "all" || c.owner === view.owner))
+  if (view.sort) {
+    const { key, dir } = view.sort
+    const sign = dir === "asc" ? 1 : -1
+    list = list.map((c, i) => [c, i]).sort(([a, i], [b, j]) => {
+      let r
+      if (key === "lastContacted") {
+        const x = a.lastContacted, y = b.lastContacted
+        r = x === y ? 0 : x === null ? -1 : y === null ? 1 : x < y ? -1 : 1
+      } else r = a[key].localeCompare(b[key], "en")
+      return r * sign || i - j
+    }).map(([c]) => c)
+  }
+  return list
+}
+const pageCount = (n) => Math.max(1, Math.ceil(n / PAGE))
+function pageRows() {
+  const list = shown()
+  view.page = Math.min(view.page, pageCount(list.length))
+  return { list, rows: list.slice((view.page - 1) * PAGE, view.page * PAGE) }
+}
+
+/* ---------- Grid, from createGridFocus ---------- */
+let gridRows = 1
+const cleanups = new Map()
+const contactsGrid = definePrimitive({
+  name: "contacts-grid",
+  state: () => ({ active: { row: 0, col: 0 } }),
+  api: (context) => {
+    const grid = createGridFocus(context, {
+      key: "active",
+      rows: () => gridRows,
+      cols: () => COLS,
+      pageSize: () => PAGE,
+      onMove: () => syncTabStops(),
+    })
+    return {
+      grid,
+      focusCell: (cell) => grid.focus(cell),
+      activeCell: () => context.store.get().active,
+      setActive: (cell) => { context.store.set({ active: cell }); syncTabStops() },
+      bindCell: (el, cell) => grid.bind(el, cell),
+      placeOf: (el) => grid.placeOf(el),
+    }
+  },
+  slots: (slot) => ({
+    root: slot({
+      role: "grid",
+      keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"],
+      attrs: () => ({ "aria-multiselectable": "true" }),
+      on: { keydown: (event, { api }) => api.grid.keydown(event) },
+    }),
+  }),
+  agent: { actions: [] },
+})
+createParts(contactsGrid, {
+  root: { tag: "contacts-grid", target: wrappedChild("table"), display: "block", api: ["focusCell", "activeCell", "setActive", "bindCell", "placeOf"] },
+})
+const gridEl = $("grid")
+const gridApi = () => gridEl.api
+
+function cellTarget(row, col) {
+  const tr = row === 0 ? gridEl.querySelector("thead tr") : $("rows").children[row - 1]
+  const cell = tr?.children[col]
+  if (!cell) return null
+  return cell.querySelector("ui-checkbox, button") ?? cell
+}
+function bindCells() {
+  for (const off of cleanups.values()) off?.()
+  cleanups.clear()
+  for (let r = 0; r < gridRows; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const el = cellTarget(r, c)
+      if (el) { el.dataset.cell = `${r}:${c}`; cleanups.set(el, gridApi().bindCell(el, { row: r, col: c })) }
+    }
+  }
+  syncTabStops()
+}
+function syncTabStops() {
+  tabStopWatch.takeRecords()
+  const api = gridApi()
+  if (!api) return
+  const a = api.activeCell() ?? { row: 0, col: 0 }
+  for (const el of cleanups.keys()) {
+    const [r, c] = el.dataset.cell.split(":").map(Number)
+    const want = r === a.row && c === a.col ? "0" : "-1"
+    if (el.getAttribute("tabindex") !== want) el.setAttribute("tabindex", want)
+  }
+  tabStopWatch.takeRecords()
+}
+// ui-sdk parts write tabindex="0" on their own element as they upgrade; the grid owns the one tab stop.
+const tabStopWatch = new MutationObserver(() => syncTabStops())
+tabStopWatch.observe(gridEl, { subtree: true, attributes: true, attributeFilter: ["tabindex"] })
+const pageNames = () => {
+  for (const b of document.querySelectorAll("ui-pagination-link button")) b.setAttribute("aria-label", `Page ${b.textContent}`)
+}
+new MutationObserver(pageNames).observe($("pagination"), { subtree: true, childList: true, characterData: true })
+function focusCell(row, col) {
+  if (!cellTarget(row, col)) return false
+  return gridApi().focusCell({ row, col })
+}
+
+/* ---------- Render ---------- */
+function rowHtml(c) {
+  const sel = view.selected.has(c.id)
+  const date = c.lastContacted ? `<td role="gridcell" class="c-date">${esc(showDate(c.lastContacted))}</td>` : `<td role="gridcell" class="c-date never">Never</td>`
+  return `<tr role="row" data-id="${c.id}" aria-selected="${sel}">
+<td role="gridcell" class="c-box"><ui-checkbox aria-label="Select ${esc(c.name)}"${sel ? " default-checked" : ""}><ui-checkbox-indicator>${GLYPHS}</ui-checkbox-indicator></ui-checkbox></td>
+<td role="gridcell" class="c-name" title="${esc(c.name)}">${esc(c.name)}</td>
+<td role="gridcell" title="${esc(c.company)}">${esc(c.company)}</td>
+<td role="gridcell" title="${esc(c.email)}">${esc(c.email)}</td>
+<td role="gridcell">${esc(c.owner)}</td>
+<td role="gridcell"><span class="pill pill-${c.status}">${c.status}</span></td>
+${date}
+<td role="gridcell" class="c-edit"><ui-button><button type="button" class="btn btn-row" data-act="edit" aria-label="Edit ${esc(c.name)}">Edit</button></ui-button></td>
+<td role="gridcell" class="c-del"><ui-button><button type="button" class="btn btn-row" data-act="delete" aria-label="Delete ${esc(c.name)}">Delete</button></ui-button></td>
+</tr>`
+}
+const GLYPHS = `<svg class="g-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 L4.9 8.6 L9.5 3.8"/></svg><svg class="g-dash" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6 L9 6"/></svg>`
+$("head-box").querySelector("ui-checkbox-indicator").innerHTML = GLYPHS
+
+function render() {
+  const total = db.contacts.length
+  $("count").textContent = `${total} ${total === 1 ? "contact" : "contacts"}`
+  const { list, rows } = pageRows()
+  const none = total === 0
+  const noMatch = !none && list.length === 0
+  $("toolbar").hidden = none
+  $("list-area").hidden = none || noMatch
+  $("no-contacts").hidden = !none
+  $("no-match").hidden = !noMatch
+  if (noMatch) {
+    const q = view.query.trim()
+    const parts = []
+    if (q) parts.push(`for “${q}”`)
+    if (view.status !== "all") parts.push(`in ${view.status}`)
+    if (view.owner !== "all") parts.push(`owned by ${view.owner}`)
+    $("no-match-text").textContent = `Nothing found ${parts.join(" ")}. Try another search or filter.`
+    const filters = view.status !== "all" || view.owner !== "all"
+    $("no-match-btn").textContent = q && filters ? "Clear search and filters" : q ? "Clear search" : "Clear filters"
+  }
+
+  $("rows").innerHTML = rows.map(rowHtml).join("")
+  const start = (view.page - 1) * PAGE
+  $("range").textContent = list.length === 0 ? "" :
+    list.length === 1 ? "Showing 1 contact" :
+    rows.length === 1 ? `Showing ${start + 1} of ${list.length} contacts` :
+    `Showing ${start + 1}–${start + rows.length} of ${list.length} contacts`
+  const pager = $("pagination")
+  pager.total = list.length
+  pager.page = view.page
+
+  for (const th of gridEl.querySelectorAll("[data-sort-col]")) {
+    const key = th.dataset.sortCol
+    const btn = th.querySelector("button")
+    if (view.sort?.key === key) {
+      th.setAttribute("aria-sort", view.sort.dir === "asc" ? "ascending" : "descending")
+      btn.dataset.dir = view.sort.dir
+    } else { th.removeAttribute("aria-sort"); delete btn.dataset.dir }
+  }
+
+  gridRows = rows.length + 1
+  const api = gridApi()
+  if (api) {
+    const a = api.activeCell() ?? { row: 0, col: 0 }
+    if (a.row > rows.length) api.setActive({ row: rows.length, col: a.col })
+  }
+  bindCells()
+  renderSelection()
+}
+
+function renderSelection() {
+  const { rows } = pageRows()
+  for (const id of [...view.selected]) if (!rows.some((c) => c.id === id)) view.selected.delete(id)
+  const n = view.selected.size
+  for (const tr of $("rows").children) {
+    const on = view.selected.has(Number(tr.dataset.id))
+    tr.setAttribute("aria-selected", String(on))
+    const box = tr.querySelector("ui-checkbox")
+    if (box.checked !== on) box.checked = on
+  }
+  const head = $("head-box")
+  const want = n === 0 ? false : n === rows.length ? true : "indeterminate"
+  if (head.checked !== want) head.checked = want
+  $("bulk").hidden = n === 0
+  $("bulk-count").textContent = `${n} selected`
+  syncTabStops()
+}
+
+function setSelected(ids, say = true) {
+  view.selected = new Set(ids)
+  renderSelection()
+  if (say) announce(`${view.selected.size} selected`)
+}
+
+/* ---------- Focus after changes ---------- */
+function visible(el) { return !!el && el.isConnected && el.getClientRects().length > 0 }
+function fallbackFocus() {
+  if (!$("list-area").hidden && focusCell(0, 0)) return
+  for (const id of ["first-btn", "no-match-btn", "add-btn"]) {
+    const el = $(id)
+    if (visible(el)) { el.focus(); return }
+  }
+}
+function focusRowButton(contactId, col) {
+  const i = [...$("rows").children].findIndex((tr) => Number(tr.dataset.id) === contactId)
+  if (i < 0 || !focusCell(i + 1, col)) fallbackFocus()
+}
+
+/* ---------- Toolbar ---------- */
+$("search").addEventListener("valuechange", (e) => {
+  view.query = e.detail.value ?? ""
+  view.page = 1
+  view.selected.clear()
+  render()
+})
+for (const [id, key] of [["f-status", "status"], ["f-owner", "owner"]]) {
+  $(id).addEventListener("valuechange", (e) => {
+    view[key] = e.detail.value ?? "all"
+    view.page = 1
+    view.selected.clear()
+    render()
+  })
+}
+function resetFilters() {
+  view.query = ""; view.status = "all"; view.owner = "all"
+  $("search").value = ""
+  $("search").querySelector("input").value = ""
+  $("f-status").value = "all"
+  $("f-owner").value = "all"
+}
+$("no-match-btn").addEventListener("click", () => {
+  resetFilters()
+  view.page = 1
+  view.selected.clear()
+  render()
+  $("search").querySelector("input").focus()
+})
+
+/* ---------- Grid events ---------- */
+const table = gridEl.querySelector("table")
+table.addEventListener("focusin", (e) => {
+  const place = gridApi()?.placeOf(e.target)
+  if (!place) return
+  const a = gridApi().activeCell()
+  if (!a || a.row !== place.row || a.col !== place.col) gridApi().setActive(place)
+})
+table.addEventListener("checkedchange", (e) => {
+  const box = e.target
+  const on = e.detail.value === true
+  queueMicrotask(() => {
+    if (box.id === "head-box") setSelected(on ? pageRows().rows.map((c) => c.id) : [])
+    else selectRow(Number(box.closest("tr").dataset.id), on)
+  })
+}, true)
+function selectRow(id, on) {
+  const next = new Set(view.selected)
+  on ? next.add(id) : next.delete(id)
+  setSelected(next)
+}
+const toggleRow = (id) => selectRow(id, !view.selected.has(id))
+table.addEventListener("click", (e) => {
+  const td = e.target.closest(".c-box")
+  if (td && !e.target.closest("ui-checkbox")) {
+    const box = td.querySelector("ui-checkbox")
+    box.focus()
+    box.api.toggle({ reason: "press", event: e })
+    return
+  }
+  const btn = e.target.closest("button")
+  if (!btn) return
+  if (btn.dataset.sort) return sortBy(btn.dataset.sort)
+  const id = Number(btn.closest("tr")?.dataset.id)
+  const contact = db.contacts.find((c) => c.id === id)
+  if (!contact) return
+  if (btn.dataset.act === "edit") openEditor(contact, btn)
+  if (btn.dataset.act === "delete") askDelete([contact], btn)
+})
+table.addEventListener("keydown", (e) => {
+  if (e.key !== " " || e.target.tagName !== "TD") return
+  e.preventDefault()
+  const tr = e.target.closest("tbody tr")
+  if (tr) toggleRow(Number(tr.dataset.id))
+})
+
+const SORT_NAMES = { name: "Name", company: "Company", lastContacted: "Last contacted" }
+function sortBy(key) {
+  view.sort = view.sort?.key === key ? { key, dir: view.sort.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }
+  view.page = 1
+  view.selected.clear()
+  render()
+  const col = { name: 1, company: 2, lastContacted: 6 }[key]
+  focusCell(0, col)
+  announce(`Sorted by ${SORT_NAMES[key]}, ${view.sort.dir === "asc" ? "ascending" : "descending"}`)
+}
+
+$("pagination").addEventListener("pagechange", (e) => {
+  view.page = e.detail.value
+  view.selected.clear()
+  render()
+  announce(`Page ${view.page} of ${pageCount(shown().length)}`)
+})
+
+/* ---------- Selection bar ---------- */
+$("bulk-clear").addEventListener("click", () => {
+  setSelected([], false)
+  announce("Selection cleared")
+  fallbackFocus()
+})
+$("bulk-delete").addEventListener("click", (e) => {
+  const { rows } = pageRows()
+  askDelete(rows.filter((c) => view.selected.has(c.id)), e.currentTarget)
+})
+$("status-menu").addEventListener("action", (e) => {
+  const status = e.detail.value
+  const ids = new Set(view.selected)
+  for (const c of db.contacts) if (ids.has(c.id)) c.status = status
+  write(db)
+  view.selected.clear()
+  render()
+  announce(`${ids.size} ${ids.size === 1 ? "contact" : "contacts"} moved to ${status}`)
+  statusApplied = true
+})
+// The menu returns focus to its trigger, which the change just hid; send it to the header box once it has closed.
+let statusApplied = false
+$("status-menu").addEventListener("openchangecomplete", (e) => {
+  if (e.detail.value || !statusApplied) return
+  statusApplied = false
+  fallbackFocus()
+})
+
+/* ---------- Delete ---------- */
+const confirmEl = $("confirm-dialog")
+let deleting = null
+function names(list) {
+  const n = list.map((c) => c.name)
+  if (n.length <= 3) return n.length === 1 ? n[0] : `${n.slice(0, -1).join(", ")} and ${n.at(-1)}`
+  return `${n.slice(0, 3).join(", ")} and ${n.length - 3} more`
+}
+function askDelete(list, opener) {
+  if (!list.length) return
+  const one = list.length === 1 && opener.dataset.act === "delete"
+  deleting = { list, opener, one }
+  const count = list.length === 1 ? "1 contact" : `${list.length} contacts`
+  $("confirm-title").textContent = one ? "Delete this contact?" : `Delete ${count}?`
+  $("confirm-text").textContent = one
+    ? `${list[0].name} (${list[0].company}) will be deleted. This can’t be undone.`
+    : `${names(list)} will be deleted. This can’t be undone.`
+  const label = one ? "Delete contact" : `Delete ${count}`
+  $("confirm-yes-btn").textContent = label
+  $("confirm-yes").setAttribute("data-agent-confirm", `Deletes ${names(list)} for good`)
+  confirmEl.api.open()
+}
+confirmEl.addEventListener("openchange", (e) => {
+  if (e.detail.value || !deleting) return
+  const { list, opener, one } = deleting
+  deleting = null
+  if (e.detail.returnValue !== "confirm") {
+    queueMicrotask(() => (visible(opener) ? opener.focus() : fallbackFocus()))
+    return
+  }
+  queueMicrotask(() => removeContacts(list, one))
+})
+function removeContacts(list, one) {
+  const ids = new Set(list.map((c) => c.id))
+  const before = pageRows().rows
+  const index = before.findIndex((c) => ids.has(c.id))
+  db.contacts = db.contacts.filter((c) => !ids.has(c.id))
+  write(db)
+  for (const id of ids) view.selected.delete(id)
+  if (one) {
+    const wasLast = index === before.length - 1
+    if (before.length === 1 && view.page > 1) view.page -= 1
+    render()
+    const now = pageRows().rows
+    const target = before.length === 1 ? now.at(-1) : wasLast ? now[index - 1] : now[index]
+    if (target) focusRowButton(target.id, 8)
+    else fallbackFocus()
+    announce(`Deleted ${list[0].name}`)
+  } else {
+    render()
+    fallbackFocus()
+    announce(`Deleted ${list.length === 1 ? "1 contact" : `${list.length} contacts`}`)
+  }
+}
+
+/* ---------- Date field ---------- */
+const dateEl = $("in-date")
+const dateBox = $("date-box")
+const picker = $("dp-date")
+const PARTS = ["month", "day", "year"]
+const LEN = { month: 2, day: 2, year: 4 }
+const date = { month: "", day: "", year: "", typing: null }
+const partEl = (p) => dateEl.querySelector(`input[data-type="${p}"]`)
+const num = (p) => (date[p] === "" ? null : Number(date[p]))
+function dayMax() {
+  const m = num("month")
+  if (!m) return 31
+  return daysIn(m, num("year") || 2000)
+}
+function partRange(p) { return p === "month" ? [1, 12] : p === "day" ? [1, dayMax()] : [1, 9999] }
+function renderDate() {
+  for (const p of PARTS) {
+    const el = partEl(p)
+    if (!el) continue
+    el.value = date[p]
+    el.placeholder = { month: "mm", day: "dd", year: "yyyy" }[p]
+    el.setAttribute("aria-valuemin", "1")
+    el.setAttribute("aria-valuemax", String({ month: 12, day: 31, year: 9999 }[p]))
+    if (date[p] === "") el.removeAttribute("aria-valuenow")
+    else el.setAttribute("aria-valuenow", String(Number(date[p])))
+    el.setAttribute("aria-valuetext", date[p] || "Empty")
+  }
+  syncPicker()
+}
+function setDateIso(iso) {
+  const m = iso && /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
+  date.year = m ? m[1] : ""; date.month = m ? m[2] : ""; date.day = m ? m[3] : ""
+  date.typing = null
+  renderDate()
+}
+function focusPart(p) { partEl(p)?.focus() }
+function nextPart(p) { const i = PARTS.indexOf(p); if (i < 2) focusPart(PARTS[i + 1]) }
+function dateChanged() { renderDate(); onFieldEdit("date") }
+// The picker holds the shown date only when it is one it could pick; the parts stay the page's own.
+function syncPicker() { picker.value = readDate().value ?? null }
+function typeDigit(p, d) {
+  const max = p === "month" ? 12 : p === "day" ? 31 : 9999
+  let buf = date.typing === p ? date[p] + d : d
+  if (p !== "year") {
+    if (buf.length === 2) {
+      if (buf === "00") { date[p] = ""; date.typing = null; dateChanged(); return nextPart(p) }
+      if (Number(buf) > max) buf = d
+    }
+    if (buf.length === 1 && Number(d) > (p === "month" ? 1 : 3)) buf = "0" + d
+  } else if (buf.length > 4) buf = d
+  date[p] = buf
+  const full = buf.length === LEN[p]
+  date.typing = full ? null : p
+  dateChanged()
+  if (full) nextPart(p)
+}
+function step(p, delta, toEnd) {
+  const [min, max] = partRange(p)
+  let n = num(p)
+  if (toEnd !== undefined) n = toEnd === "first" ? min : max
+  else if (n === null) n = Number(todayIso().split("-")[{ year: 0, month: 1, day: 2 }[p]])
+  else {
+    n = Math.min(n, max) + delta
+    const span = max - min + 1
+    n = ((((n - min) % span) + span) % span) + min
+  }
+  date[p] = pad(n, LEN[p])
+  date.typing = null
+  dateChanged()
+}
+dateEl.addEventListener("keydown", (e) => {
+  const p = e.target.dataset?.type
+  if (!PARTS.includes(p) || e.ctrlKey || e.metaKey || e.altKey) return
+  const k = e.key
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation() }
+  if (/^\d$/.test(k)) { stop(); return typeDigit(p, k) }
+  if (k === "Enter") { stop(); return form.requestSubmit() }
+  if (k === "/" || k === "-" || k === ".") {
+    stop()
+    if (date[p] === "") return
+    if (p !== "year" && date[p].length === 1) date[p] = date[p] === "0" ? "" : "0" + date[p]
+    date.typing = null
+    dateChanged()
+    return nextPart(p)
+  }
+  if (k === "ArrowUp" || k === "ArrowDown") { stop(); return step(p, k === "ArrowUp" ? 1 : -1) }
+  if (k === "PageUp" || k === "PageDown") {
+    stop()
+    const by = { month: 3, day: 7, year: 5 }[p]
+    return step(p, k === "PageUp" ? by : -by)
+  }
+  if (k === "Home" || k === "End") { stop(); return step(p, 0, k === "Home" ? "first" : "last") }
+  if (k === "Backspace") {
+    stop()
+    if (date[p] === "") { const i = PARTS.indexOf(p); if (i > 0) focusPart(PARTS[i - 1]); return }
+    date[p] = date.typing === p ? date[p].slice(0, -1) : ""
+    if (date[p] === "") date.typing = null
+    return dateChanged()
+  }
+  if (k === "Delete") { stop(); date[p] = ""; date.typing = null; return dateChanged() }
+  if (k === "ArrowLeft" || k === "ArrowRight") {
+    stop()
+    const i = PARTS.indexOf(p) + (k === "ArrowLeft" ? -1 : 1)
+    if (i >= 0 && i < 3) focusPart(PARTS[i])
+    return
+  }
+  if (k.length === 1) stop()
+}, true)
+dateEl.addEventListener("beforeinput", (e) => { e.preventDefault(); e.stopImmediatePropagation() }, true)
+dateEl.addEventListener("paste", (e) => {
+  e.preventDefault(); e.stopImmediatePropagation()
+  const text = (e.clipboardData?.getData("text") ?? "").trim()
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text), y, mo, d
+  if (m) [y, mo, d] = [m[1], m[2], m[3]].map(Number)
+  else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text))) [mo, d, y] = [m[1], m[2], m[3]].map(Number)
+  if (!m || y < 1 || !realDate(y, mo, d)) return
+  date.month = pad(mo, 2); date.day = pad(d, 2); date.year = pad(y, 4); date.typing = null
+  dateChanged()
+}, true)
+dateEl.addEventListener("drop", (e) => { e.preventDefault(); e.stopImmediatePropagation() }, true)
+dateEl.addEventListener("focusin", () => { date.typing = null })
+dateEl.addEventListener("focusout", (e) => {
+  const p = e.target.dataset?.type
+  if (!PARTS.includes(p)) return
+  date.typing = null
+  if (p !== "year" && date[p] === "0") { date[p] = ""; renderDate() }
+  if (!dateEl.contains(e.relatedTarget)) onFieldLeave("date")
+})
+dateBox.addEventListener("pointerdown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.closest("ui-date-picker-trigger")) return
+  e.preventDefault()
+  let best, dist = Infinity
+  for (const p of PARTS) {
+    const r = partEl(p).getBoundingClientRect()
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right)
+    if (dx < dist) { dist = dx; best = p }
+  }
+  focusPart(best)
+})
+dateEl.addEventListener("valuechange", (e) => {
+  if (e.detail.source === "agent" || e.detail.reason === "imperative") queueMicrotask(() => setDateIso(e.detail.value))
+  else queueMicrotask(renderDate)
+})
+const cal = $("cal")
+let calTouched = false
+// A key or press inside the calendar after it opens wins over the page's open-focus below.
+for (const t of ["keydown", "pointerdown"]) cal.addEventListener(t, () => { calTouched = true }, true)
+picker.addEventListener("monthchange", (e) => { if (e.detail.source !== "programmatic") calTouched = true })
+picker.addEventListener("openchange", (e) => {
+  if (!e.detail.value) return
+  calTouched = false
+  const today = todayIso()
+  picker.max = today
+  syncPicker()
+  picker.month = (picker.value ?? today).slice(0, 7)
+})
+// Tab off the day, or Shift+Tab off the calendar button, leaves the calendar: close it once focus has moved,
+// so the kit's focus return doesn't pull focus back (focus-out alone misses it when the window has no focus).
+picker.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || !picker.open) return
+  const leaves = e.shiftKey ? e.target.closest("ui-date-picker-trigger") : e.target.matches("ui-calendar-day")
+  if (leaves) setTimeout(() => { picker.open = false })
+})
+picker.addEventListener("openchangecomplete", (e) => {
+  cal.toggleAttribute("data-placed", e.detail.value)
+  // The kit keeps the last focused day as its tab stop; the spec opens on the field's date, else today.
+  if (e.detail.value && !calTouched) picker.api.focus(picker.value ?? picker.max)
+})
+// Leaving the window closes the calendar with nothing changed; focus that was in it goes to the calendar button.
+addEventListener("blur", () => {
+  if (!picker.open) return
+  const inCal = cal.contains(document.activeElement)
+  picker.open = false
+  if (inCal) dateBox.querySelector(".cal-btn").focus()
+})
+const shiftMonth = (ym, n) => { const [y, m] = ym.split("-").map(Number), t = y * 12 + m - 1 + n; return `${pad(Math.floor(t / 12), 4)}-${pad((t % 12) + 1, 2)}` }
+// The calendar's tab stop for a month: the selected day if shown, else today if shown, else the 1st (spec.md §5).
+function calStop(ym) {
+  const v = picker.value, t = todayIso()
+  return v?.startsWith(ym) ? v : t.startsWith(ym) ? t : `${ym}-01`
+}
+// After an agent's date step has run in the kit: the parts show exactly the step's date (the kit's own value can be
+// stale, so it may not report a change), and an open calendar keeps focus on a day.
+function afterAgentDate(step) {
+  setTimeout(() => {
+    const { component: c, action: a } = step
+    if (/^(setValue|clear)$/.test(a)) {
+      const v = a === "clear" ? null : step.args?.[0] ?? null
+      if (c === "date-input" || readDate().value !== v) { setDateIso(v); onFieldEdit("date") }
+    } else if (/^(setMonth|previous|next)$/.test(a) && picker.open && !cal.contains(document.activeElement)) picker.api.focus(calStop(picker.month))
+  })
+}
+picker.addEventListener("valuechange", (e) => {
+  if (e.detail.reason !== "item-press" && e.detail.source !== "agent") return
+  queueMicrotask(() => { setDateIso(e.detail.value); onFieldEdit("date") })
+})
+function readDate() {
+  const parts = PARTS.map((p) => (p !== "year" && date[p] === "0" ? "" : date[p]))
+  const [m, d, y] = parts
+  if (!m && !d && !y) return { value: null }
+  if (!m || !d || !y) return { error: "Enter a full date or leave it empty" }
+  const [mn, dn, yn] = [m, d, y].map(Number)
+  if (yn < 1900) return { error: "Enter the year in full, like 2026" }
+  if (!realDate(yn, mn, dn)) return { error: "That date doesn’t exist" }
+  const iso = `${pad(yn, 4)}-${pad(mn, 2)}-${pad(dn, 2)}`
+  if (iso > todayIso()) return { error: "Enter today or an earlier date" }
+  return { value: iso }
+}
+
+/* ---------- Add and edit ---------- */
+const dialog = $("contact-dialog")
+const form = $("contact-form")
+const inputs = { name: $("in-name"), company: $("in-company"), email: $("in-email"), phone: $("in-phone") }
+const fields = { name: $("fld-name"), company: $("fld-company"), email: $("fld-email"), date: $("fld-date") }
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+let editing = null
+let opener = null
+let checked = false
+let saving = false
+
+const checks = {
+  name: () => (inputs.name.value.trim() ? "" : "Enter a name"),
+  company: () => (inputs.company.value.trim() ? "" : "Enter a company"),
+  email: () => {
+    const v = inputs.email.value.trim()
+    return !v ? "Enter an email address" : EMAIL.test(v) ? "" : "Enter an email address like name@company.com"
+  },
+  date: () => readDate().error ?? "",
+}
+function showError(key, message) {
+  const field = fields[key]
+  field.invalid = !!message
+  if (message) fieldErrors.add(message)
+  field.querySelector("ui-field-error").textContent = message
+  if (key === "date") {
+    dateBox.toggleAttribute("data-error", !!message)
+    for (const p of PARTS) {
+      const el = partEl(p)
+      if (message) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", "date-err") }
+      else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby") }
+    }
+  } else inputs[key].setAttribute("aria-invalid", String(!!message))
+}
+function onFieldEdit(key) {
+  if (checked && !checks[key]()) showError(key, "")
+}
+function onFieldLeave(key) {
+  if (checked) showError(key, checks[key]())
+}
+for (const key of ["name", "company", "email"]) {
+  inputs[key].closest("ui-input").addEventListener("valuechange", () => queueMicrotask(() => onFieldEdit(key)))
+  inputs[key].addEventListener("blur", () => onFieldLeave(key))
+}
+
+function openEditor(contact, from) {
+  editing = contact
+  opener = from
+  checked = false
+  $("save-alert").hidden = true
+  $("dlg-title").textContent = contact ? "Edit contact" : "Add contact"
+  $("dlg-save").textContent = contact ? "Save changes" : "Add contact"
+  for (const key of ["name", "company", "email", "phone"]) {
+    const v = contact ? contact[key] : ""
+    inputs[key].value = v
+    inputs[key].closest("ui-input").value = v
+  }
+  $("in-owner").value = contact ? contact.owner : "Ayesha Khan"
+  $("in-status").value = contact ? contact.status : "Lead"
+  setDateIso(contact?.lastContacted ?? null)
+  for (const key of Object.keys(fields)) showError(key, "")
+  dialog.api.open()
+  requestAnimationFrame(() => inputs.name.focus())
+}
+$("add-btn").addEventListener("click", (e) => openEditor(null, e.currentTarget))
+$("first-btn").addEventListener("click", (e) => openEditor(null, e.currentTarget))
+
+// The page behind a modal is inert but still in the bridge; hide it so "Status" or "Add contact" means the dialog's.
+const hidePage = (on) => document.querySelector("main").toggleAttribute("data-agent-hidden", on)
+confirmEl.addEventListener("openchange", (e) => hidePage(e.detail.value || dialog.open), true)
+dialog.addEventListener("openchange", (e) => {
+  hidePage(e.detail.value)
+  if (!e.detail.value) picker.open = false
+  if (e.detail.value || saving) return
+  const from = opener
+  queueMicrotask(() => (visible(from) ? from.focus() : fallbackFocus()))
+})
+form.addEventListener("submit", (e) => {
+  e.preventDefault()
+  checked = true
+  let first = null
+  for (const key of ["name", "company", "email", "date"]) {
+    const message = checks[key]()
+    showError(key, message)
+    if (message && !first) first = key
+  }
+  if (first) return first === "date" ? focusPart("month") : inputs[first].focus()
+  const values = {
+    name: inputs.name.value.trim(), company: inputs.company.value.trim(), email: inputs.email.value.trim(),
+    phone: inputs.phone.value.trim(), owner: $("in-owner").value, status: $("in-status").value,
+    lastContacted: readDate().value,
+  }
+  const next = structuredClone(db)
+  let saved
+  if (editing) {
+    saved = next.contacts.find((c) => c.id === editing.id)
+    if (!saved) return
+    Object.assign(saved, values)
+  } else {
+    saved = { id: next.nextId, ...values }
+    next.nextId += 1
+    next.contacts.unshift(saved)
+  }
+  if (!write(next)) {
+    $("save-alert").textContent = `The contact wasn’t saved: this browser is blocking storage for this page. Allow site data for this page, then select ${editing ? "Save changes" : "Add contact"} again.`
+    $("save-alert").hidden = false
+    $("dlg-save").focus()
+    return
+  }
+  db = next
+  const wasEdit = !!editing
+  saving = true
+  dialog.api.close()
+  saving = false
+  const fits = (c) => shown().some((s) => s.id === c.id)
+  if (!fits(saved)) resetFilters()
+  view.selected.clear()
+  const i = shown().findIndex((c) => c.id === saved.id)
+  view.page = Math.floor(i / PAGE) + 1
+  render()
+  focusRowButton(saved.id, 7)
+  announce(`${wasEdit ? "Saved" : "Added"} ${saved.name}`)
+})
+
+/* ---------- Agent bridge ---------- */
+const askAgent = createConfirm()
+const agentConfirm = $("agent-confirm")
+agentConfirm.controller = askAgent.controller
+const agent = createAgent({
+  allow: async (step, { signal }) => {
+    // shortcut: ui-sdk 0.1.0-beta.24's act never returns after Date Input or Date Picker refuses a date (31 Feb, past
+    // max), and every later act waits behind it, so refuse those here first; drop this when the kit answers on its own.
+    const v = step.args?.[0]
+    if (/^date-(input|picker)$/.test(step.component) && step.action === "setValue" && v === "") return false // clear with null
+    if (/^date-(input|picker)$/.test(step.component) && step.action === "setValue" && v != null && v !== "") {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v)
+      if (!m || +m[1] < 1 || !realDate(+m[1], +m[2], +m[3])) return false
+      if (step.component === "date-picker" && (v < picker.min || v > todayIso())) return false
+    }
+    // The same stall for a month the calendar can't show (year 0000): an agent turns only where a person can.
+    if (step.component === "date-picker" && /^(setMonth|previous|next)$/.test(step.action)) {
+      const ym = step.action === "setMonth" ? v : shiftMonth(picker.month ?? todayIso().slice(0, 7), step.action === "next" ? 1 : -1)
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(ym ?? "") || ym < picker.min.slice(0, 7) || ym > todayIso().slice(0, 7)) return false
+    }
+    if (/^date-(input|picker)$/.test(step.component)) afterAgentDate(step)
+    if (!step.confirm) return true
+    $("agent-confirm-text").textContent = `An assistant wants to do this: ${step.confirm}.`
+    signal?.addEventListener("abort", () => agentConfirm.api.close())
+    return askAgent({})
+  },
+})
+window.agent = agent
+registerTools(agent, { allow: () => true })
+
+render()
+</script>
+</body>
+</html>

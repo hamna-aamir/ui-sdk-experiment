@@ -1,0 +1,50 @@
+# contacts-date-typing-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:11:36Z
+
+## How it was reached
+From add-error-future with real keys (orca tab switch before each): Escape (dialog closes, nothing saved, still 28 contacts, focus back on Add contact), Enter (Add contact opens again, empty, no errors), type "Nadia Rahman", Tab, type "Cedar Bay Hotels", Tab, type "nadia.rahman@cedarbay.com", Tab ×4 (Owner, Status, Phone, month), type "12" (month full, moves on). Focus on the empty day part. placeholder colours: day (focused) rgb(255, 255, 255) · year rgb(102, 102, 102) · caret rgba(0, 0, 0, 0) · transition all 0s · aria: day role spinbutton valuetext Empty min 1 max 31
+
+## Focus
+focus: input "day" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now none. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+ui-date-input:has(input:focus-visible) → applies to ui-date-input { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+ui-date-input input:focus-visible → applies to the focused element { outline: none; }
+ui-date-input input:focus → applies to the focused element { background: var(--accent); color: var(--on-fill); }
+
+## Structure (orca snapshot --selector '#fld-date', first 10 lines)
+- generic
+  - StaticText "Last contacted"
+  - group "Last contacted"
+    - spinbutton "month" [ref=e1848]: 12
+      - StaticText "12"
+    - spinbutton "day" [ref=e1849]: 0
+    - spinbutton "year" [ref=e1850]: 0
+
+## Values (computed, one line per element)
+dialog: box 440,219 560x462 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · gap normal · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+date box (ringed): box 728,553 248x40 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · gap normal · radius 6 · border 1 rgb(138, 138, 138) · outline 2 rgb(43, 89, 195) off 1 · shadow none
+date month: box 737,559 34x28 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · gap normal · radius 4 · border none · outline none · shadow none
+date day (focused, empty): box 779,559 34x28 · display block · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 0 4 · gap normal · radius 4 · border none · outline none · shadow none
+date year (empty): box 822,559 48x28 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · gap normal · radius 4 · border none · outline none · shadow none
+date sep: box 771,562 8x23 · display block · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 2 · gap normal · radius 0 · border none · outline none · shadow none
+date error (none): box 0,0 0x0 · display none · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · gap normal · radius 0 · border none · outline none · shadow none
+
+## Faults (1440)
+faults:
+not a fault: div[data-ui-sdk-announcer] "Enter today or an earlier date" is ui-sdk's own visually hidden announcer (role status, position fixed, 1×1, clip-path inset(50%)); it holds the last field error it announced, never shows and never changes the page size. faults (visible): none
+
+## Compared with contacts-date-typing-web-light.jpg and spec.md
+Match. "12 / dd / yyyy"; the day part has the --accent fill with its "dd" placeholder in --on-fill (see placeholder line); the box takes the 2px --accent ring offset 1 (box edge --field-line, no error yet); year placeholder --muted; separators --muted; no error text; dialog y 219 to 681 as add-empty.
+
+## Rework 1 (2026-12-10T09:38:55Z): the date field is now a date picker
+Reached: Escape (dialog closes, nothing saved, focus Add contact), Enter; type "Nadia Rahman", Tab, "Cedar Bay Hotels", Tab, "nadia.rahman@cedarbay.com", Tab ×4 (Owner, Status, Phone, month), 1 2.
+document.hasFocus() true · active input "day" · :focus-visible true
+parts 12 / dd / yyyy · picker value null · button "Choose date" aria-expanded false aria-haspopup dialog aria-controls null · calendar closed (display none) · error "" · box data-error false
+dialog: box 440,219 560x462 · display block · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px · cursor auto
+date box: box 728,553 248x40 · display flex · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · radius 6 · border 1 rgb(138, 138, 138) · outline 2 rgb(43, 89, 195) off 1 · shadow none · cursor text
+date month: box 737,559 34x28 · display block · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · radius 4 · border none · outline none · shadow none · cursor text
+calendar button: box 941,559 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor pointer
+calendar glyph: box 947,565 16x16 · display block · vis visible · color rgb(102, 102, 102) · bg rgb(102, 102, 102) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor pointer
+date error: box 0,0 0x0 · display none · vis visible · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+faults: none
+Compared: Match. "12 / dd / yyyy", focus on the day (--accent fill), the box ringed 2px --accent offset 1 (the calendar button has no ring of its own), no error, button "Choose date".

@@ -1,0 +1,14 @@
+T-019 · rework 2 · B-O4 · leaving the window closes the calendar (spec.md §5: nothing changed; focus that was in the calendar goes to the calendar button)
+Fix: sdkcontacts.html:1267-1273 (window blur: close if open; focus to the calendar button when it was inside the calendar)
+How: Orca's tab switch fires no window blur (tried again this visit: a second tab created and switched back, no blur event, hasFocus stayed true, calendar stayed open), and switching the Mac to another app would take the person's screen, so the window's own blur event is dispatched in the page (the same event a real app or tab switch sends); calendar opened by a press on the calendar button, 1440×900, port 8104
+
+A focus in a day: open true · focus ui-calendar-day Thursday, December 10, 2026 · field _/_/_ / picker null
+  window blur → open false · focus button Choose date · field _/_/_ / picker null
+B focus on Previous month: open true · focus button Previous month
+  window blur → open false · focus button Choose date
+C focus outside (Phone) while open → open false (closes on focus leaving)
+D window blur with calendar shut → open false · focus input field (unchanged)
+B-O4 E · focus on the calendar button, calendar open true
+   window blur → open false · focus button Choose date, Friday, November 20, 2026 · field 11/20/2026 / picker 2026-11-20
+
+Unverified: a real switch to another app (not done: it moves the person's foreground app). To check: open the calendar, Cmd+Tab away and back → calendar shut, focus on the calendar button.

@@ -1,0 +1,55 @@
+# contacts-dialog-select-open-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:13:28Z
+
+## How it was reached
+From edit-filled with real keys (orca tab switch before each): Tab ×4 (Company, Email, Owner, Status), ArrowDown (opens with the chosen Customer highlighted), ArrowUp → Prospect. Trigger aria-expanded true, aria-activedescendant = Prospect, focus stays on the trigger.
+
+## Focus
+focus: button#in-status-trigger "Customer" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now 2px rgb(43, 89, 195) offset 1px. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+## Structure (orca snapshot --selector '#in-status', first 12 lines)
+- generic
+  - StaticText "Status"
+  - combobox "Status" [expanded=true, ref=e2122]: Customer
+    - StaticText "Customer"
+  - listbox "Status" [ref=e2127]
+    - option "Lead" [ref=e2128]
+    - option "Prospect" [ref=e2129]
+    - option "Customer" [selected, ref=e2130]
+    - option "Inactive" [ref=e2131]
+
+## Values (computed, one line per element)
+status trigger (open): box 728,472 248x40 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(138, 138, 138) · outline 2 rgb(43, 89, 195) off 1 · shadow none
+list: box 728,516 248x132 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 4 · gap normal · radius 8 · border 1 rgb(227, 227, 227) · outline none · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px
+opt Lead: box 733,521 238x31 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+opt Prospect (highlighted): box 733,552 238x31 · display block · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+opt Customer (chosen): box 733,582 238x31 · display block · color rgb(43, 89, 195) · bg rgba(0, 0, 0, 0) · font 15/22.5px w600 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+dialog: box 440,219 560x462 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · gap normal · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px
+save (under the list): box 847,617 129x40 · display flex · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 0 16 · gap 8px · radius 6 · border 1 rgb(43, 89, 195) · outline none · shadow none
+
+## Faults (1440)
+faults:
+covered: INPUT "month" by ui-select-item#in-status-option-Prospect.opt (the open list drawn over the date field, as in the picture)
+covered: INPUT "day" by ui-select-item#in-status-option-Prospect.opt (the open list drawn over the date field, as in the picture)
+covered: INPUT "year" by ui-select-item#in-status-option-Prospect.opt (the open list drawn over the date field, as in the picture)
+covered: BUTTON "Cancel" by ui-select-item#in-status-option-Inactive.opt
+covered: BUTTON "Save changes" by ui-select-item#in-status-option-Inactive.opt
+
+## Compared with contacts-dialog-select-open-web-light.jpg and spec.md
+Match. List x 728 y 516 (4 below the trigger), 248 wide (the trigger's width), select-list look, above the dialog's buttons as in the picture (the faults read lists Cancel and Save changes as covered by the open list; that is the drawn state, not a fault); Prospect --accent fill / --on-fill; Customer semibold --accent; ring on the trigger; chevron up.
+After: Escape → {"listOpen":"false","dialogOpen":true,"status":"Customer"} (list closed, value kept, dialog open); Escape again → {"dialogOpen":false,"focus":"Edit Olivia Bennett","stored":"Customer"} (dialog closed, nothing saved, focus back on the Edit button that opened it).
+
+## Rework 1 (2026-12-10T09:39:37Z): the date field is now a date picker
+Reached: from edit-filled: Tab ×4 (Company, Email, Owner, Status), Enter (list opens), ArrowUp (Prospect highlighted).
+document.hasFocus() true · active button "in-status-trigger" · :focus-visible true
+parts 12 / 04 / 2026 · picker value 2026-12-04 · button "Choose date, Friday, December 4, 2026" aria-expanded false aria-haspopup dialog aria-controls null · calendar closed (display none) · error "" · box data-error false
+dialog: box 440,219 560x462 · display block · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 24 · radius 10 · border none · outline none · shadow rgba(0, 0, 0, 0.2) 0px 12px 40px 0px · cursor auto
+date box: box 728,553 248x40 · display flex · vis visible · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 0 8 · radius 6 · border 1 rgb(138, 138, 138) · outline none · shadow none · cursor text
+date month: box 737,559 34x28 · display block · vis visible · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 4 · radius 4 · border none · outline none · shadow none · cursor text
+calendar button: box 941,559 28x28 · display flex · vis visible · color rgb(102, 102, 102) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 0 · radius 4 · border none · outline none · shadow none · cursor pointer
+calendar glyph: box 947,565 16x16 · display block · vis visible · color rgb(102, 102, 102) · bg rgb(102, 102, 102) · font 15/22.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor pointer
+date error: box 0,0 0x0 · display none · vis visible · color rgb(198, 40, 40) · bg rgba(0, 0, 0, 0) · font 13/19.5px w400 · pad 0 · radius 0 · border none · outline none · shadow none · cursor auto
+faults: date box covered by ui-select-item.opt; date month covered by ui-select-item.opt; calendar button covered by ui-select-item.opt; calendar glyph covered by ui-select-item.opt
+Compared: Match. Status list open over the dialog; the date field and calendar button under it as in edit-filled; calendar closed.
+not a fault: the open Status list covers the date field, as the dialog-select-open picture draws it (the list hangs over the rows below its trigger).

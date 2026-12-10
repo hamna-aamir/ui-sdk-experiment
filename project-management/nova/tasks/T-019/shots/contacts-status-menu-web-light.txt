@@ -1,0 +1,37 @@
+# contacts-status-menu-web-light · T-019 sdkcontacts.html · 1440×900 · 2026-12-10T08:08:56Z
+
+## How it was reached
+Continued from selected with real keys (orca tab switch before each): Shift+Tab ×3 (grid → Clear → Delete → Change status), ArrowDown (opens the menu, Lead focused), ArrowDown ×2 → Customer. Focus is the Customer menuitem; trigger aria-expanded true; 3 rows still selected.
+
+## Focus
+focus: ui-menu-item#status-menu-item-auto-39 "Customer" focus-visible true
+focus look: document.hasFocus() true, focused element :focus-visible true, outline now none. Rules that apply on keyboard focus: 
+:focus-visible → applies to the focused element { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+
+## Structure (orca snapshot --selector '#status-menu', first 12 lines)
+- button "Change status" [expanded=true, ref=e1565]
+- menu "Change status to"
+  - menuitem "Lead" [ref=e1568]
+  - menuitem "Prospect" [ref=e1569]
+  - menuitem "Customer" [ref=e1570]
+  - menuitem "Inactive" [ref=e1571]
+
+## Values (computed, one line per element)
+trigger (open): box 1038,100 134x32 · display flex · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 14/21px w400 · pad 0 12 · gap 8px · radius 6 · border 1 rgb(227, 227, 227) · outline none · shadow none
+chevron (open): box 1151,113 10x10 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 14/21px w400 · pad 0 · gap normal · radius 0 · border t none / b 1.5 rgb(102, 102, 102) / l none · outline none · shadow none
+menu: box 1038,136 180x132 · display block · color rgb(26, 26, 26) · bg rgb(255, 255, 255) · font 15/22.5px w400 · pad 4 · gap normal · radius 8 · border 1 rgb(227, 227, 227) · outline none · shadow rgba(0, 0, 0, 0.14) 0px 8px 24px 0px
+item Lead: box 1043,141 170x31 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+item Customer (focused): box 1043,202 170x31 · display block · color rgb(255, 255, 255) · bg rgb(43, 89, 195) · font 15/22.5px w400 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+item Inactive: box 1043,233 170x31 · display block · color rgb(26, 26, 26) · bg rgba(0, 0, 0, 0) · font 15/22.5px w400 · pad 4 12 · gap normal · radius 4 · border none · outline none · shadow none
+
+## Faults (1440)
+faults:
+covered: TH "Last contacted" by ui-menu-item#status-menu-item-auto-38.opt (the open list drawn over the table, as in the picture)
+covered: BUTTON "Last contacted" by ui-menu-item#status-menu-item-auto-38.opt (the open list drawn over the table, as in the picture)
+covered: TH "Edit" by ui-menu-item#status-menu-item-auto-38.opt (the open list drawn over the table, as in the picture)
+covered: TD "Dec 4, 2026" by ui-menu-item#status-menu-item-auto-39.opt (the open list drawn over the table, as in the picture)
+covered: TD "Edit" by ui-menu-item#status-menu-item-auto-39.opt (the open list drawn over the table, as in the picture)
+covered: BUTTON "Edit" by ui-menu-item#status-menu-item-auto-39.opt (the open list drawn over the table, as in the picture)
+
+## Compared with contacts-status-menu-web-light.jpg and spec.md
+Match. Menu x 1038 (left-aligned with Change status), y 136 (4 below), 180 wide (--menu-min-w), the select-list look (--surface, 1px --line, radius 8, --shadow-pop, padding 4), above the table; items Lead / Prospect / Customer / Inactive with no chosen mark; Customer --accent fill / --on-fill text and no ring (outline none); chevron turned up; selection and bar unchanged.
